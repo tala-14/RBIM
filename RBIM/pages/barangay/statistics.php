@@ -130,10 +130,6 @@ try {
                 <?php endforeach; ?>
               </select>
             </form>
-            <button type="button" class="btn btn-primary mgmt-add-btn" id="add-barangay-btn">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg>
-              Add New Barangay
-            </button>
             <?php endif; ?>
           </div>
 

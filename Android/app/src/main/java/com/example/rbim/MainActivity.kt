@@ -33,7 +33,7 @@ private sealed class Screen {
     ) : Screen()
 }
 
-class MainActivity : Co                                                                                                                                                                                              mponentActivity() {
+class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

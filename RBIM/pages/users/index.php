@@ -734,8 +734,8 @@ if ($muniCardsJson === false) {
           <h3 id="user-modal-title">Add User</h3>
           <p class="admin-modal-sub" id="user-modal-sub">Create a municipality or barangay administrator login.</p>
         </div>
-        <button type="button" class="admin-modal-close" id="user-modal-close" aria-label="Close">
-          <svg viewBox="0 0 24 24"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+        <button type="button" class="admin-modal-close" id="user-modal-close" aria-label="Close" style="transition:background 0.15s,color 0.15s,border-color 0.15s;" onmouseover="this.style.background='#fee2e2';this.style.color='#c0392b';this.style.borderColor='#fca5a5';" onmouseout="this.style.background='';this.style.color='';this.style.borderColor='';">
+          <svg viewBox="0 0 24 24" style="stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
         </button>
       </div>
       <div class="admin-modal-body">
@@ -814,7 +814,7 @@ if ($muniCardsJson === false) {
           </div>
 
           <div class="admin-form-actions admin-form-actions-modal">
-            <button type="button" class="btn btn-secondary" id="user-modal-cancel">Cancel</button>
+            <button type="button" class="btn btn-secondary" id="user-modal-cancel" style="transition:background 0.15s,color 0.15s,border-color 0.15s;" onmouseover="this.style.background='#fee2e2';this.style.color='#c0392b';this.style.borderColor='#fca5a5';" onmouseout="this.style.background='';this.style.color='';this.style.borderColor='';">Cancel</button>
             <button type="submit" class="btn btn-primary" id="user-modal-submit">Save account</button>
           </div>
         </form>
@@ -1082,6 +1082,11 @@ if ($muniCardsJson === false) {
       function openUserModal(mode, data) {
         if (!modal) return;
         setMode(mode || 'create', data || {});
+        // Hide the municipality modal so the user form always appears on top.
+        if (muniModal && !muniModal.hidden) {
+          muniModal.setAttribute('data-hidden-by-user-modal', '1');
+          muniModal.hidden = true;
+        }
         modal.hidden = false;
         document.body.style.overflow = 'hidden';
         usernameInput.focus();
@@ -1090,6 +1095,11 @@ if ($muniCardsJson === false) {
       function closeUserModal() {
         if (!modal) return;
         modal.hidden = true;
+        // Restore the municipality modal if it was open before.
+        if (muniModal && muniModal.getAttribute('data-hidden-by-user-modal') === '1') {
+          muniModal.removeAttribute('data-hidden-by-user-modal');
+          muniModal.hidden = false;
+        }
         if (!muniModal || muniModal.hidden) {
           document.body.style.overflow = '';
         }

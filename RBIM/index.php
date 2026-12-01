@@ -130,7 +130,7 @@ unset($_SESSION['login_error'], $_SESSION['login_username']);
 
     .brand-copy {
       position: relative;
-      z-index: 1;
+      z-head: 1;
       max-width: 36rem;
       margin-top: 3.5rem;
       opacity: 0;
