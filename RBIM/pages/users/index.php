@@ -1,4 +1,5 @@
 <?php
+// v2
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../login.php';
@@ -569,8 +570,8 @@ if ($muniCardsJson === false) {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="<?php echo htmlspecialchars($css); ?>">
-  <link rel="stylesheet" href="<?php echo htmlspecialchars($formCss); ?>">
+  <link rel="stylesheet" href="<?php echo htmlspecialchars($css); ?>?v=<?php echo filemtime(__DIR__ . '/../../assets/css/dashboard.css'); ?>">
+  <link rel="stylesheet" href="<?php echo htmlspecialchars($formCss); ?>?v=<?php echo filemtime(__DIR__ . '/../../assets/css/admin-forms.css'); ?>">
 </head>
 <body>
   <div class="overlay" id="sidebar-overlay" hidden></div>
@@ -1082,12 +1083,14 @@ if ($muniCardsJson === false) {
       function openUserModal(mode, data) {
         if (!modal) return;
         setMode(mode || 'create', data || {});
-        // Hide the municipality modal so the user form always appears on top.
+        // Hide the municipality modal so the user form always appears on top,
+        // regardless of z-index / stacking context issues.
         if (muniModal && !muniModal.hidden) {
           muniModal.setAttribute('data-hidden-by-user-modal', '1');
           muniModal.hidden = true;
         }
         modal.hidden = false;
+        modal.style.zIndex = '9999';
         document.body.style.overflow = 'hidden';
         usernameInput.focus();
       }
@@ -1095,7 +1098,8 @@ if ($muniCardsJson === false) {
       function closeUserModal() {
         if (!modal) return;
         modal.hidden = true;
-        // Restore the municipality modal if it was open before.
+        modal.style.zIndex = '';
+        // Restore the municipality modal if it was hidden by this modal.
         if (muniModal && muniModal.getAttribute('data-hidden-by-user-modal') === '1') {
           muniModal.removeAttribute('data-hidden-by-user-modal');
           muniModal.hidden = false;
