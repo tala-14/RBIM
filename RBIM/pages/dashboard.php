@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 require_once __DIR__ . '/../login.php';
 
 $user = require_login();
@@ -11,11 +11,17 @@ if ($role !== 'super_admin' && $role !== 'muni_admin' && $role !== 'admin') {
 $urlCityStats = app_url('pages/city-municipality/statistics.php');
 $urlBarangayStats = app_url('pages/barangay/statistics.php');
 $urlReportsStats = app_url('pages/reports/statistics.php');
-$urlHouseholdRegistry = app_url('pages/barangay/household_registry.php');
+$urlHouseholdRegistry = app_url(
+    $role === 'admin'
+        ? 'pages/household_list.php'
+        : 'pages/barangay/household_registry.php'
+);
 $urlTotalResidents = app_url('pages/barangay/total_residents.php');
 
 $isSuperAdmin = $role === 'super_admin';
 $isMuniAdmin = $role === 'muni_admin';
+$isBarangayAdmin = $role === 'admin';
+$showKpiModals = $isSuperAdmin || $isMuniAdmin || $isBarangayAdmin;
 $user_name = user_display_name($user);
 $user_initials = user_initials($user);
 $logo = app_url('assets/img/system-logo.jpg');
@@ -277,6 +283,48 @@ if ($isSuperAdmin) {
     $barangay = $user['barangay'] ?: 'Unassigned barangay';
     $pageHeading = 'Dashboard';
     $pageSubheading = $barangay;
+    $barangayId = (int) ($user['barangay_id'] ?? 0);
+    $brgyTotalHouseholds = 0;
+    $brgyTotalResidents = 0;
+    $brgyTotalInhabitants = 0;
+    $brgyTotalMigrants = 0;
+
+    if ($barangayId > 0) {
+        try {
+            $pdo = db();
+            $hhStmt = $pdo->prepare('SELECT COUNT(*) FROM households WHERE barangay_id = :bid');
+            $hhStmt->execute([':bid' => $barangayId]);
+            $brgyTotalHouseholds = (int) $hhStmt->fetchColumn();
+
+            $resStmt = $pdo->prepare(
+                'SELECT COUNT(*) FROM register_members rm
+                 INNER JOIN survey_session ss ON ss.session_id = rm.session_id
+                 WHERE ss.barangay_id = :bid'
+            );
+            $resStmt->execute([':bid' => $barangayId]);
+            $brgyTotalResidents = (int) $resStmt->fetchColumn();
+
+            $typeStmt = $pdo->prepare(
+                'SELECT
+                    COALESCE(SUM(CASE WHEN rm.q36_type_of_resident LIKE \'Non-Migrant%\' THEN 1 ELSE 0 END), 0) AS inhabitants,
+                    COALESCE(SUM(CASE WHEN rm.q36_type_of_resident LIKE \'Migrant%\' THEN 1 ELSE 0 END), 0) AS migrants
+                 FROM register_members rm
+                 INNER JOIN survey_session ss ON ss.session_id = rm.session_id
+                 WHERE ss.barangay_id = :bid'
+            );
+            $typeStmt->execute([':bid' => $barangayId]);
+            $typeRow = $typeStmt->fetch(PDO::FETCH_ASSOC);
+            if (is_array($typeRow)) {
+                $brgyTotalInhabitants = (int) ($typeRow['inhabitants'] ?? 0);
+                $brgyTotalMigrants = (int) ($typeRow['migrants'] ?? 0);
+            }
+        } catch (Throwable $e) {
+            $brgyTotalHouseholds = 0;
+            $brgyTotalResidents = 0;
+            $brgyTotalInhabitants = 0;
+            $brgyTotalMigrants = 0;
+        }
+    }
 }
 
 $residentInhabitants = 0;
@@ -475,6 +523,68 @@ if ($isSuperAdmin) {
                     'meta' => number_format($row['residents']) . ' residents',
                 ];
             }, $brgyRows),
+        ],
+    ];
+} elseif ($isBarangayAdmin) {
+    $brgyLabel = $barangay !== '' ? $barangay : 'Your barangay';
+    $urlResidentsInhabitant = app_url('pages/barangay/total_residents.php?' . http_build_query(['status' => 'inhabitant']));
+    $urlResidentsMigrant = app_url('pages/barangay/total_residents.php?' . http_build_query(['status' => 'migrant']));
+    $kpiModalPayload = [
+        'household' => [
+            'title' => 'Total Households',
+            'count' => $brgyTotalHouseholds,
+            'subtitle' => 'Household list · ' . $brgyLabel,
+            'href' => $urlHouseholdRegistry,
+            'accent' => 'gold',
+            'summary' => 'Registered household profiles recorded in ' . $brgyLabel . '. Open the household list to view or manage records.',
+            'metrics' => [
+                ['label' => 'Barangay', 'value' => $brgyLabel],
+                ['label' => 'Residents on record', 'value' => number_format($brgyTotalResidents)],
+            ],
+            'listTitle' => '',
+            'list' => [],
+        ],
+        'resident' => [
+            'title' => 'Total Residents',
+            'count' => $brgyTotalResidents,
+            'subtitle' => 'Registered residents · ' . $brgyLabel,
+            'href' => $urlTotalResidents,
+            'accent' => 'navy',
+            'summary' => 'All registered members in ' . $brgyLabel . ', including inhabitants and migrants.',
+            'metrics' => [
+                ['label' => 'Inhabitants', 'value' => number_format($brgyTotalInhabitants)],
+                ['label' => 'Migrants', 'value' => number_format($brgyTotalMigrants)],
+            ],
+            'listTitle' => '',
+            'list' => [],
+        ],
+        'inhabitant' => [
+            'title' => 'Total Inhabitants',
+            'count' => $brgyTotalInhabitants,
+            'subtitle' => 'Inhabitants · ' . $brgyLabel,
+            'href' => $urlResidentsInhabitant,
+            'accent' => 'blue',
+            'summary' => 'Residents classified as inhabitants (Q36 non-migrant / length of stay over 5 years) in ' . $brgyLabel . '.',
+            'metrics' => [
+                ['label' => 'Barangay', 'value' => $brgyLabel],
+                ['label' => 'All residents', 'value' => number_format($brgyTotalResidents)],
+            ],
+            'listTitle' => '',
+            'list' => [],
+        ],
+        'migrant' => [
+            'title' => 'Total Migrants',
+            'count' => $brgyTotalMigrants,
+            'subtitle' => 'Migrants · ' . $brgyLabel,
+            'href' => $urlResidentsMigrant,
+            'accent' => 'red',
+            'summary' => 'Residents classified as migrants (Q36 migrant / stay between 6 months and 5 years) in ' . $brgyLabel . '.',
+            'metrics' => [
+                ['label' => 'Barangay', 'value' => $brgyLabel],
+                ['label' => 'All residents', 'value' => number_format($brgyTotalResidents)],
+            ],
+            'listTitle' => '',
+            'list' => [],
         ],
     ];
 }
@@ -720,12 +830,66 @@ if ($isSuperAdmin) {
               </div>
             </div>
           </section>
+        <?php else: ?>
+          <section class="stats-grid kpi-4" aria-label="Barangay key performance indicators">
+            <article class="stat-card kpi-gold stat-card--interactive" data-kpi="household" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Total Households — open preview">
+              <div class="stat-top">
+                <div>
+                  <p class="stat-label">Total Households</p>
+                  <p class="stat-value"><?php echo number_format($brgyTotalHouseholds); ?></p>
+                </div>
+                <div class="stat-icon gold" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                </div>
+              </div>
+              <p class="stat-foot"><button type="button" class="stat-foot-link">Household registry · <?php echo htmlspecialchars($barangay); ?></button></p>
+            </article>
+
+            <article class="stat-card kpi-navy stat-card--interactive" data-kpi="resident" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Total Residents — open preview">
+              <div class="stat-top">
+                <div>
+                  <p class="stat-label">Total Residents</p>
+                  <p class="stat-value"><?php echo number_format($brgyTotalResidents); ?></p>
+                </div>
+                <div class="stat-icon navy" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+              </div>
+              <p class="stat-foot"><button type="button" class="stat-foot-link">Registered residents · <?php echo htmlspecialchars($barangay); ?></button></p>
+            </article>
+
+            <article class="stat-card kpi-blue stat-card--interactive" data-kpi="inhabitant" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Total Inhabitants — open preview">
+              <div class="stat-top">
+                <div>
+                  <p class="stat-label">Total Inhabitants</p>
+                  <p class="stat-value"><?php echo number_format($brgyTotalInhabitants); ?></p>
+                </div>
+                <div class="stat-icon blue" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                </div>
+              </div>
+              <p class="stat-foot"><button type="button" class="stat-foot-link">Inhabitants · <?php echo htmlspecialchars($barangay); ?></button></p>
+            </article>
+
+            <article class="stat-card kpi-red stat-card--interactive" data-kpi="migrant" role="button" tabindex="0" aria-haspopup="dialog" aria-label="Total Migrants — open preview">
+              <div class="stat-top">
+                <div>
+                  <p class="stat-label">Total Migrants</p>
+                  <p class="stat-value"><?php echo number_format($brgyTotalMigrants); ?></p>
+                </div>
+                <div class="stat-icon red" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </div>
+              </div>
+              <p class="stat-foot"><button type="button" class="stat-foot-link">Migrants · <?php echo htmlspecialchars($barangay); ?></button></p>
+            </article>
+          </section>
         <?php endif; ?>
       </main>
     </div>
   </div>
 
-  <?php if ($isSuperAdmin || $isMuniAdmin): ?>
+  <?php if ($showKpiModals): ?>
     <div class="kpi-modal-backdrop" id="kpi-modal-backdrop" hidden>
       <div class="kpi-modal" id="kpi-modal" role="dialog" aria-modal="true" aria-labelledby="kpi-modal-title">
         <div class="kpi-modal-head" id="kpi-modal-head">
@@ -747,7 +911,8 @@ if ($isSuperAdmin) {
             <ul class="kpi-modal-list" id="kpi-modal-list"></ul>
           </div>
         </div>
-        <div class="kpi-modal-foot">
+        <div class="kpi-modal-foot kpi-modal-foot--split">
+          <button type="button" class="kpi-modal-btn kpi-modal-cancel" id="kpi-modal-cancel">Cancel</button>
           <a class="kpi-modal-btn" id="kpi-modal-view" href="#">View Full Page</a>
         </div>
       </div>
@@ -762,6 +927,8 @@ if ($isSuperAdmin) {
     </script>
     <script src="<?php echo htmlspecialchars($mapLeafletJs); ?>"></script>
     <script src="<?php echo htmlspecialchars($mapJs); ?>"></script>
+  <?php endif; ?>
+  <?php if ($showKpiModals): ?>
     <script>
       window.RBIM_KPI_MODALS = <?php echo json_encode($kpiModalPayload, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
     </script>
@@ -916,6 +1083,8 @@ if ($isSuperAdmin) {
         });
 
         closeBtn.addEventListener('click', closeModal);
+        var cancelBtn = document.getElementById('kpi-modal-cancel');
+        if (cancelBtn) cancelBtn.addEventListener('click', closeModal);
         backdrop.addEventListener('click', function (e) {
           if (e.target === backdrop) closeModal();
         });

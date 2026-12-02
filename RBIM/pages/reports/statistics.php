@@ -2,11 +2,19 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../../login.php';
+require_once __DIR__ . '/../../includes/registry_helpers.php';
+require_once __DIR__ . '/report_period_helpers.php';
 
 $user = require_role('super_admin', 'muni_admin', 'admin');
 $role = (string) ($user['role'] ?? '');
 $isSuperAdmin = $role === 'super_admin';
 $isMuniAdmin = $role === 'muni_admin';
+$isBarangayAdmin = $role === 'admin';
+$isStatisticsCsvExport = isset($_GET['export']) && (string) $_GET['export'] === 'csv';
+if ($isStatisticsCsvExport) {
+    ini_set('display_errors', '0');
+    @ini_set('html_errors', '0');
+}
 $barangayId = (int) ($user['barangay_id'] ?? 0);
 $muniId = (int) ($user['city_municipality_id'] ?? 0);
 
@@ -41,6 +49,17 @@ if (!in_array($filterAge, $ageBandOptions, true)) {
     $filterAge = '';
 }
 
+$periodFilter = rpt_parse_period_from_request($_GET);
+$filterWeekRef = rpt_validate_ymd((string) ($_GET['week_ref'] ?? '')) ?? date('Y-m-d');
+$filterMonth = preg_match('/^\d{4}-\d{2}$/', (string) ($_GET['month'] ?? ''))
+    ? (string) $_GET['month']
+    : date('Y-m');
+$filterYear = (int) ($_GET['year'] ?? (int) date('Y'));
+if ($filterYear < 1900 || $filterYear > 2100) {
+    $filterYear = (int) date('Y');
+}
+$periodYearOptions = [];
+
 $totalMunicipalities = 0;
 $totalBarangays = 0;
 $totalHouseholds = 0;
@@ -54,6 +73,8 @@ $seniorResidents = 0;
 $pwdResidents = 0;
 $voters = 0;
 $soloParents = 0;
+$totalInhabitants = 0;
+$totalMigrants = 0;
 
 $ageBands = [
     '0-4', '5-9', '10-14', '15-19', '20-24', '25-29', '30-34', '35-39',
@@ -71,6 +92,7 @@ $workStatus = [];
 $waterSource = [];
 $toilet = [];
 $muniResidents = [];
+$barangayResidents = [];
 $enrolled = [];
 $schoolLevel = [];
 $monthlyIncome = [];
@@ -95,6 +117,7 @@ $cannotRead = [];
 $evacuation = [];
 $emergencyKit = [];
 $crossRecords = [];
+$residentExportRows = [];
 $crossDimensions = rpt_cross_dimensions($isSuperAdmin);
 
 function rpt_label(?string $value, string $fallback = 'Not stated'): string
@@ -157,9 +180,10 @@ function rpt_is_senior(int $age, ?string $seniorFlag): bool
     return $age >= 60 || in_array($flag, ['yes', '1', 'registered', 'oo'], true);
 }
 
-function rpt_panel(string $id, string $title): void
+function rpt_panel(string $id, string $title, bool $fsSupplemental = true): void
 {
-    echo '<article class="rpt-chart-panel">'
+    $extra = $fsSupplemental ? ' rpt-fs-supplemental' : '';
+    echo '<article class="rpt-chart-panel' . $extra . '" id="rpt-panel-' . htmlspecialchars($id) . '">'
         . '<div class="panel-header"><div><h2>' . htmlspecialchars($title) . '</h2></div></div>'
         . '<div class="rpt-chart-wrap"><canvas id="' . htmlspecialchars($id) . '"></canvas></div>'
         . '</article>';
@@ -194,6 +218,30 @@ function rpt_cross_dimensions(bool $isSuperAdmin): array
 }
 
 /** @return array<string, string> */
+/** @return array<string, string> */
+function rpt_resident_export_row(array $row, int $age, int $sex): array
+{
+  $sexLabel = $sex === 1 ? 'Male' : ($sex === 2 ? 'Female' : 'Not stated');
+
+  return [
+    'Member ID' => (string) ($row['member_id'] ?? ''),
+    'Name' => (string) ($row['name'] ?? ''),
+    'Sex' => $sexLabel,
+    'Age' => $age >= 0 ? (string) $age : '',
+    'Age group' => rpt_age_band($age) ?: '',
+    'Senior citizen' => rpt_is_senior($age, $row['q31_registered_senior'] ?? null) ? 'Yes' : 'No',
+    'Municipality' => (string) ($row['municipality'] ?? ''),
+    'Barangay' => (string) ($row['barangay'] ?? ''),
+    'Household code' => (string) ($row['household_code'] ?? ''),
+    'Survey date' => (string) ($row['session_date'] ?? ''),
+    'Marital status' => rpt_label($row['marital_status'] ?? null),
+    'Highest education' => rpt_label($row['highest_education'] ?? null),
+    'Work status' => rpt_label($row['q17_work_status'] ?? null),
+    'Type of resident' => rpt_short($row['q36_type_of_resident'] ?? null),
+  ];
+}
+
+/** @return array<string, string> */
 function rpt_cross_record(array $row, int $age, int $sex, bool $isSuperAdmin): array
 {
     $record = [
@@ -223,6 +271,11 @@ function rpt_cross_record(array $row, int $age, int $sex, bool $isSuperAdmin): a
 
 try {
     $pdo = db();
+    $periodYearOptions = rpt_period_year_options($pdo);
+    $periodParams = rpt_period_sql_params($periodFilter);
+    $periodSessionSql = $periodFilter['active'] ? rpt_period_session_sql('ss') : '';
+    $periodHouseholdSql = $periodFilter['active'] ? rpt_period_household_sql('h') : '';
+
     $scopeJoin = '';
     $scopeWhere = '';
     $scopeParams = [];
@@ -285,37 +338,52 @@ try {
             }
         }
 
-        $bc = $pdo->prepare('SELECT COUNT(*) FROM barangay WHERE city_municipality_id = :id');
-        $bc->execute([':id' => $muniId]);
-        $muniKpiBarangays = (int) $bc->fetchColumn();
+        if ($periodFilter['active']) {
+            $bc = $pdo->prepare(
+                'SELECT COUNT(DISTINCT ss.barangay_id)
+                 FROM survey_session ss
+                 INNER JOIN barangay b ON b.barangay_id = ss.barangay_id
+                 WHERE b.city_municipality_id = :id' . $periodSessionSql
+            );
+            $bc->execute(array_merge([':id' => $muniId], $periodParams));
+            $muniKpiBarangays = (int) $bc->fetchColumn();
+        } else {
+            $bc = $pdo->prepare('SELECT COUNT(*) FROM barangay WHERE city_municipality_id = :id');
+            $bc->execute([':id' => $muniId]);
+            $muniKpiBarangays = (int) $bc->fetchColumn();
+        }
 
         $hhMuni = $pdo->prepare(
             'SELECT COUNT(*) FROM households h
              INNER JOIN barangay b ON b.barangay_id = h.barangay_id
-             WHERE b.city_municipality_id = :id'
+             WHERE b.city_municipality_id = :id' . $periodHouseholdSql
         );
-        $hhMuni->execute([':id' => $muniId]);
+        $hhMuni->execute(array_merge([':id' => $muniId], $periodParams));
         $muniKpiHouseholds = (int) $hhMuni->fetchColumn();
 
         $resMuni = $pdo->prepare(
             'SELECT COUNT(*) FROM register_members rm
              INNER JOIN survey_session ss ON ss.session_id = rm.session_id
              INNER JOIN barangay b ON b.barangay_id = ss.barangay_id
-             WHERE b.city_municipality_id = :id'
+             WHERE b.city_municipality_id = :id' . $periodSessionSql
         );
-        $resMuni->execute([':id' => $muniId]);
+        $resMuni->execute(array_merge([':id' => $muniId], $periodParams));
         $muniKpiResidents = (int) $resMuni->fetchColumn();
     }
 
     if (!$isSuperAdmin && !$isMuniAdmin && $barangayId > 0) {
-        $scopeJoin = ' INNER JOIN survey_session ss ON ss.session_id = rm.session_id ';
+        $scopeJoin = ' INNER JOIN survey_session ss ON ss.session_id = rm.session_id
+                       INNER JOIN barangay b ON b.barangay_id = ss.barangay_id
+                       INNER JOIN city_municipality cm ON cm.city_municipality_id = b.city_municipality_id ';
         $whereParts[] = 'ss.barangay_id = :bid';
         $scopeParams[':bid'] = $barangayId;
 
         $totalMunicipalities = 1;
         $totalBarangays = 1;
-        $hh = $pdo->prepare('SELECT COUNT(*) FROM households WHERE barangay_id = :id');
-        $hh->execute([':id' => $barangayId]);
+        $hh = $pdo->prepare(
+            'SELECT COUNT(*) FROM households h WHERE h.barangay_id = :id' . $periodHouseholdSql
+        );
+        $hh->execute(array_merge([':id' => $barangayId], $periodParams));
         $totalHouseholds = (int) $hh->fetchColumn();
     } else {
         $scopeJoin = ' INNER JOIN survey_session ss ON ss.session_id = rm.session_id
@@ -332,23 +400,55 @@ try {
 
         if ($filterMuniId > 0) {
             $totalMunicipalities = 1;
-            $bc = $pdo->prepare('SELECT COUNT(*) FROM barangay WHERE city_municipality_id = :id');
-            $bc->execute([':id' => $filterMuniId]);
-            $totalBarangays = (int) $bc->fetchColumn();
+            if ($periodFilter['active'] && $filterBrgyId === 0) {
+                $bc = $pdo->prepare(
+                    'SELECT COUNT(DISTINCT ss.barangay_id)
+                     FROM survey_session ss
+                     INNER JOIN barangay b ON b.barangay_id = ss.barangay_id
+                     WHERE b.city_municipality_id = :id' . $periodSessionSql
+                );
+                $bc->execute(array_merge([':id' => $filterMuniId], $periodParams));
+                $totalBarangays = (int) $bc->fetchColumn();
+            } else {
+                $bc = $pdo->prepare('SELECT COUNT(*) FROM barangay WHERE city_municipality_id = :id');
+                $bc->execute([':id' => $filterMuniId]);
+                $totalBarangays = (int) $bc->fetchColumn();
+            }
             if ($filterBrgyId > 0) {
                 $totalBarangays = 1;
-                $hh = $pdo->prepare('SELECT COUNT(*) FROM households WHERE barangay_id = :id');
-                $hh->execute([':id' => $filterBrgyId]);
+                $hh = $pdo->prepare(
+                    'SELECT COUNT(*) FROM households h WHERE h.barangay_id = :id' . $periodHouseholdSql
+                );
+                $hh->execute(array_merge([':id' => $filterBrgyId], $periodParams));
                 $totalHouseholds = (int) $hh->fetchColumn();
             } else {
                 $hh = $pdo->prepare(
                     'SELECT COUNT(*) FROM households h
                      INNER JOIN barangay b ON b.barangay_id = h.barangay_id
-                     WHERE b.city_municipality_id = :id'
+                     WHERE b.city_municipality_id = :id' . $periodHouseholdSql
                 );
-                $hh->execute([':id' => $filterMuniId]);
+                $hh->execute(array_merge([':id' => $filterMuniId], $periodParams));
                 $totalHouseholds = (int) $hh->fetchColumn();
             }
+        } elseif ($periodFilter['active']) {
+            $muniCnt = $pdo->prepare(
+                'SELECT COUNT(DISTINCT b.city_municipality_id)
+                 FROM survey_session ss
+                 INNER JOIN barangay b ON b.barangay_id = ss.barangay_id
+                 WHERE 1=1' . $periodSessionSql
+            );
+            $muniCnt->execute($periodParams);
+            $totalMunicipalities = (int) $muniCnt->fetchColumn();
+
+            $brgyCnt = $pdo->prepare(
+                'SELECT COUNT(DISTINCT ss.barangay_id) FROM survey_session ss WHERE 1=1' . $periodSessionSql
+            );
+            $brgyCnt->execute($periodParams);
+            $totalBarangays = (int) $brgyCnt->fetchColumn();
+
+            $hh = $pdo->prepare('SELECT COUNT(*) FROM households h WHERE 1=1' . $periodHouseholdSql);
+            $hh->execute($periodParams);
+            $totalHouseholds = (int) $hh->fetchColumn();
         } else {
             $totalMunicipalities = (int) $pdo->query('SELECT COUNT(*) FROM city_municipality')->fetchColumn();
             $totalBarangays = (int) $pdo->query('SELECT COUNT(*) FROM barangay')->fetchColumn();
@@ -362,10 +462,21 @@ try {
     }
 
     $scopeWhere = $whereParts ? (' WHERE ' . implode(' AND ', $whereParts)) : '';
+    if ($periodFilter['active']) {
+        $periodClause = 'COALESCE(ss.date_encoded, ss.visit_date) BETWEEN :pstart AND :pend';
+        $scopeWhere .= ($scopeWhere === '' ? ' WHERE ' : ' AND ') . $periodClause;
+        $scopeParams = array_merge($scopeParams, $periodParams);
+    }
 
     $sql = "SELECT
+                rm.member_id,
+                rm.name,
                 rm.sex,
                 rm.age,
+                ss.household_code,
+                COALESCE(ss.date_encoded, ss.visit_date) AS session_date,
+                b.barangay,
+                cm.name AS municipality,
                 rm.marital_status,
                 rm.highest_education,
                 rm.currently_enrolled,
@@ -396,9 +507,8 @@ try {
                 rm.q59_hunger_experience,
                 rm.q60_cannot_read,
                 rm.q61_evacuation_center,
-                rm.q62_emergency_kit"
-        . ($isSuperAdmin ? ", cm.name AS municipality" : "")
-        . " FROM register_members rm {$scopeJoin} {$scopeWhere}";
+                rm.q62_emergency_kit
+            FROM register_members rm {$scopeJoin} {$scopeWhere}";
 
     $stmt = $pdo->prepare($sql);
     $stmt->execute($scopeParams);
@@ -424,6 +534,15 @@ try {
 
         if ($isSenior) {
             $seniorResidents++;
+        }
+
+        if ($isBarangayAdmin) {
+            $residentCategory = registry_resident_category($row['q36_type_of_resident'] ?? null);
+            if ($residentCategory === 'inhabitant') {
+                $totalInhabitants++;
+            } elseif ($residentCategory === 'migrant') {
+                $totalMigrants++;
+            }
         }
 
         $dis = strtolower(trim((string) ($row['q29_disability'] ?? '')));
@@ -477,8 +596,10 @@ try {
         if ($isSuperAdmin) {
             rpt_bump($muniResidents, rpt_label($row['municipality'] ?? null, 'Unassigned'));
         }
+        rpt_bump($barangayResidents, rpt_label($row['barangay'] ?? null, 'Unassigned'));
 
         $crossRecords[] = rpt_cross_record($row, $age, $sex, $isSuperAdmin);
+        $residentExportRows[] = rpt_resident_export_row($row, $age, $sex);
     }
 
     foreach ($pyramid as $counts) {
@@ -516,11 +637,19 @@ try {
     if ($isSuperAdmin) {
         ksort($muniResidents);
     }
+    $barangayResidents = rpt_top($barangayResidents, 12);
+    ksort($barangayResidents, SORT_NATURAL | SORT_FLAG_CASE);
 } catch (Throwable $e) {
     $rows = [];
 }
 
-$filtersActive = $filterMuniId > 0 || $filterBrgyId > 0 || $filterSex !== '' || $filterAge !== '';
+$filtersActive = $filterMuniId > 0
+    || $filterBrgyId > 0
+    || $filterSex !== ''
+    || $filterAge !== ''
+    || $periodFilter['active'];
+
+$periodYearOptions = $periodYearOptions ?: rpt_period_year_options(db());
 
 $pyramidTotal = $maleResidents + $femaleResidents;
 $maleShare = $pyramidTotal > 0 ? round(($maleResidents / $pyramidTotal) * 100, 1) : 0;
@@ -538,6 +667,7 @@ $chartPayload = [
         'values' => [$maleResidents, $femaleResidents],
     ],
     'muni' => rpt_set($muniResidents),
+    'barangay' => rpt_set($barangayResidents),
     'sectors' => [
         'labels' => ['Solo parents', 'Seniors', 'Registered voters', 'PWD'],
         'values' => [$soloParents, $seniorResidents, $voters, $pwdResidents],
@@ -566,6 +696,69 @@ $chartPayload = [
     'evacuation' => rpt_set($evacuation),
     'emergencyKit' => rpt_set($emergencyKit),
 ];
+
+$filterMuniLabel = 'All';
+foreach ($municipalities as $munRow) {
+    if ($filterMuniId > 0 && (int) ($munRow['city_municipality_id'] ?? 0) === $filterMuniId) {
+        $filterMuniLabel = (string) ($munRow['name'] ?? $filterMuniLabel);
+        break;
+    }
+}
+$filterBrgyLabel = 'All';
+foreach ($barangays as $brgyRow) {
+    if ($filterBrgyId > 0 && (int) ($brgyRow['barangay_id'] ?? 0) === $filterBrgyId) {
+        $filterBrgyLabel = (string) ($brgyRow['barangay'] ?? $filterBrgyLabel);
+        break;
+    }
+}
+
+$rptFilterMeta = [
+    'Time period' => $periodFilter['label'],
+    'Period mode' => $periodFilter['mode'] !== '' ? ucfirst($periodFilter['mode']) : 'All',
+    'Municipality' => $filterMuniLabel,
+    'Barangay' => $filterBrgyLabel,
+    'Sex' => $filterSex === '1' ? 'Male' : ($filterSex === '2' ? 'Female' : 'All'),
+    'Age group' => $filterAge !== '' ? $filterAge : 'All',
+];
+
+$rptKpiExport = [
+    ['label' => 'Total Residents', 'value' => $totalResidents],
+    ['label' => 'Total Male Residents', 'value' => $maleResidents],
+    ['label' => 'Total Female Residents', 'value' => $femaleResidents],
+    ['label' => 'Total Senior Citizens', 'value' => $seniorResidents],
+];
+if ($isSuperAdmin) {
+    array_unshift(
+        $rptKpiExport,
+        ['label' => 'Total Municipalities', 'value' => $totalMunicipalities],
+        ['label' => 'Total Barangays', 'value' => $totalBarangays],
+        ['label' => 'Total Households', 'value' => $totalHouseholds]
+    );
+} elseif ($isMuniAdmin) {
+    array_unshift(
+        $rptKpiExport,
+        ['label' => 'Total Barangays', 'value' => $muniKpiBarangays],
+        ['label' => 'Total Households', 'value' => $muniKpiHouseholds]
+    );
+} else {
+    array_unshift(
+        $rptKpiExport,
+        ['label' => 'Total Households', 'value' => $totalHouseholds]
+    );
+    $rptKpiExport[] = ['label' => 'Total Inhabitants', 'value' => $totalInhabitants];
+    $rptKpiExport[] = ['label' => 'Total Migrants', 'value' => $totalMigrants];
+}
+
+$statisticsCsvQuery = http_build_query(array_merge($_GET, ['export' => 'csv']));
+$statisticsCsvHref = 'statistics.php?' . $statisticsCsvQuery;
+
+if ($isStatisticsCsvExport) {
+    while (ob_get_level() > 0) {
+        ob_end_clean();
+    }
+    rpt_send_statistics_csv($rptFilterMeta, $rptKpiExport, $pyramidRows, $chartPayload, $residentExportRows);
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -589,9 +782,29 @@ $chartPayload = [
       <?php require __DIR__ . '/../../includes/topbar.php'; ?>
 
       <main class="content">
-        <section class="rpt-dash">
+        <section class="rpt-dash" id="rpt-statistics-live">
+          <script type="application/json" id="rpt-statistics-meta"><?php
+            echo json_encode([
+              'chartPayload' => $chartPayload,
+              'crossRecords' => $crossRecords,
+              'crossDimensions' => $crossDimensions,
+              'isSuperAdmin' => $isSuperAdmin,
+              'exportHref' => $statisticsCsvHref,
+            ], JSON_UNESCAPED_UNICODE);
+          ?></script>
           <div class="rpt-page-header">
             <?php require __DIR__ . '/partials/statistics_filters.php'; ?>
+            <?php if ($periodFilter['error']): ?>
+              <p class="rpt-period-alert" role="alert"><?php echo htmlspecialchars($periodFilter['error']); ?></p>
+            <?php elseif ($periodFilter['active']): ?>
+              <p class="rpt-period-banner">Showing statistics for <strong><?php echo htmlspecialchars($periodFilter['label']); ?></strong> (registration / visit dates on survey records; households by <code>created_at</code>).</p>
+            <?php endif; ?>
+          </div>
+
+          <div class="rpt-print-only rpt-print-meta" aria-hidden="true">
+            <h1>Statistics Reports</h1>
+            <p>Time period: <?php echo htmlspecialchars($periodFilter['label']); ?></p>
+            <p>Filters: Sex <?php echo htmlspecialchars($rptFilterMeta['Sex']); ?> · Age <?php echo htmlspecialchars($rptFilterMeta['Age group']); ?></p>
           </div>
 
           <div class="rpt-kpis">
@@ -670,7 +883,7 @@ $chartPayload = [
               <?php endif; ?>
             </section>
 
-            <section class="stats-grid kpi-compact kpi-compact-4" aria-label="Population totals">
+            <section class="stats-grid kpi-compact kpi-compact-<?php echo $isBarangayAdmin ? '6' : '4'; ?>" aria-label="Population totals">
               <article class="stat-card kpi-navy">
                 <div class="stat-top">
                   <div>
@@ -715,10 +928,34 @@ $chartPayload = [
                   </div>
                 </div>
               </article>
+              <?php if ($isBarangayAdmin): ?>
+              <article class="stat-card kpi-blue">
+                <div class="stat-top">
+                  <div>
+                    <p class="stat-label">Total Inhabitants</p>
+                    <p class="stat-value"><?php echo number_format($totalInhabitants); ?></p>
+                  </div>
+                  <div class="stat-icon blue" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+                  </div>
+                </div>
+              </article>
+              <article class="stat-card kpi-red">
+                <div class="stat-top">
+                  <div>
+                    <p class="stat-label">Total Migrants</p>
+                    <p class="stat-value"><?php echo number_format($totalMigrants); ?></p>
+                  </div>
+                  <div class="stat-icon red" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </div>
+                </div>
+              </article>
+              <?php endif; ?>
             </section>
           </div>
 
-          <div class="rpt-cross-backdrop" id="cross-graph-modal" hidden>
+          <div class="rpt-cross-backdrop rpt-fs-supplemental" id="cross-graph-modal" hidden>
             <div class="rpt-cross-modal" role="dialog" aria-modal="true" aria-labelledby="cross-graph-title">
               <div class="rpt-cross-modal-head">
                 <div class="rpt-cross-modal-head-main">
@@ -792,7 +1029,7 @@ $chartPayload = [
             </div>
           </div>
 
-          <section class="panel pyramid-panel">
+          <section class="panel pyramid-panel" id="rpt-panel-pyramid">
             <div class="panel-header">
               <div>
                 <h2>Population pyramid</h2>
@@ -850,18 +1087,31 @@ $chartPayload = [
             </div>
           </section>
 
-          <section class="rpt-charts">
-            <article class="rpt-chart-panel">
+          <section class="rpt-charts equal rpt-fs-only" id="rpt-fs-barangay-section" aria-label="Residents by barangay (fullscreen)">
+            <article class="rpt-chart-panel" id="rpt-panel-chart-barangay">
               <div class="panel-header">
                 <div>
-                  <h2><?php echo $isSuperAdmin ? 'Residents by municipality' : 'Highest education completed'; ?></h2>
+                  <h2>Residents by barangay</h2>
+                </div>
+              </div>
+              <div class="rpt-chart-wrap tall">
+                <canvas id="chart-barangay"></canvas>
+              </div>
+            </article>
+          </section>
+
+          <section class="rpt-charts">
+            <article class="rpt-chart-panel<?php echo $isSuperAdmin ? ' rpt-fs-supplemental' : ''; ?>" id="rpt-panel-chart-primary">
+              <div class="panel-header">
+                <div>
+                  <h2><?php echo $isSuperAdmin ? 'Residents by municipality' : 'Highest educational attainment'; ?></h2>
                 </div>
               </div>
               <div class="rpt-chart-wrap tall">
                 <canvas id="chart-primary"></canvas>
               </div>
             </article>
-            <article class="rpt-chart-panel">
+            <article class="rpt-chart-panel" id="rpt-panel-chart-sex">
               <div class="panel-header">
                 <div>
                   <h2>Sex distribution</h2>
@@ -874,20 +1124,20 @@ $chartPayload = [
           </section>
 
           <section class="rpt-charts equal">
-            <article class="rpt-chart-panel">
+            <article class="rpt-chart-panel<?php echo $isSuperAdmin ? '' : ' rpt-fs-supplemental'; ?>" id="rpt-panel-chart-education">
               <div class="panel-header">
                 <div>
-                  <h2><?php echo $isSuperAdmin ? 'Highest education completed' : 'Marital status'; ?></h2>
+                  <h2><?php echo $isSuperAdmin ? 'Highest educational attainment' : 'Marital status'; ?></h2>
                 </div>
               </div>
               <div class="rpt-chart-wrap">
                 <canvas id="chart-education"></canvas>
               </div>
             </article>
-            <article class="rpt-chart-panel">
+            <article class="rpt-chart-panel" id="rpt-panel-chart-work">
               <div class="panel-header">
                 <div>
-                  <h2>Work status</h2>
+                  <h2>Employment status</h2>
                 </div>
               </div>
               <div class="rpt-chart-wrap">
@@ -896,7 +1146,7 @@ $chartPayload = [
             </article>
           </section>
 
-          <section class="rpt-charts equal">
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <article class="rpt-chart-panel">
               <div class="panel-header">
                 <div>
@@ -919,7 +1169,7 @@ $chartPayload = [
             </article>
           </section>
 
-          <section class="rpt-charts equal">
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <article class="rpt-chart-panel">
               <div class="panel-header">
                 <div>
@@ -942,61 +1192,61 @@ $chartPayload = [
             </article>
           </section>
 
-          <p class="rpt-section-label">Demographic characteristics</p>
+          <p class="rpt-section-label rpt-fs-supplemental">Demographic characteristics</p>
           <section class="rpt-charts equal">
             <?php rpt_panel('chart-enrolled', 'Currently enrolled'); ?>
             <?php rpt_panel('chart-school', 'School level'); ?>
-            <?php rpt_panel('chart-resident-type', 'Type of resident'); ?>
+            <?php rpt_panel('chart-resident-type', 'Resident classification (inhabitants &amp; migrants)', false); ?>
           </section>
 
-          <p class="rpt-section-label">Economic activity</p>
-          <section class="rpt-charts equal">
+          <p class="rpt-section-label rpt-fs-supplemental">Economic activity</p>
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <?php rpt_panel('chart-income', 'Monthly income'); ?>
             <?php rpt_panel('chart-income-source', 'Source of income'); ?>
           </section>
 
-          <p class="rpt-section-label">Health information</p>
-          <section class="rpt-charts equal">
+          <p class="rpt-section-label rpt-fs-supplemental">Health information</p>
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <?php rpt_panel('chart-insurance', 'Health insurance'); ?>
             <?php rpt_panel('chart-facility', 'Health facility visited'); ?>
           </section>
           <section class="rpt-charts equal">
             <?php rpt_panel('chart-visit-reason', 'Reason for visit'); ?>
-            <?php rpt_panel('chart-disability', 'Disability'); ?>
+            <?php rpt_panel('chart-disability', 'Residents with disabilities', false); ?>
           </section>
 
-          <p class="rpt-section-label">Maternal &amp; child health</p>
-          <section class="rpt-charts equal">
+          <p class="rpt-section-label rpt-fs-supplemental">Maternal &amp; child health</p>
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <?php rpt_panel('chart-delivery', 'Place of delivery'); ?>
             <?php rpt_panel('chart-attendant', 'Birth attendant'); ?>
           </section>
-          <section class="rpt-charts equal">
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <?php rpt_panel('chart-fp', 'Family planning method'); ?>
             <?php rpt_panel('chart-fp-intention', 'Intention to use FP'); ?>
           </section>
 
-          <p class="rpt-section-label">Socio-civic participation</p>
-          <section class="rpt-charts equal">
+          <p class="rpt-section-label rpt-fs-supplemental">Socio-civic participation</p>
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <?php rpt_panel('chart-ctc', 'CTC possession'); ?>
             <?php rpt_panel('chart-housing', 'Housing tenure'); ?>
           </section>
 
-          <p class="rpt-section-label">Housing &amp; environment</p>
-          <section class="rpt-charts equal">
+          <p class="rpt-section-label rpt-fs-supplemental">Housing &amp; environment</p>
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <?php rpt_panel('chart-lot', 'Lot tenure'); ?>
             <?php rpt_panel('chart-building', 'Type of building'); ?>
           </section>
-          <section class="rpt-charts equal">
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <?php rpt_panel('chart-wall', 'Outer wall material'); ?>
             <?php rpt_panel('chart-garbage', 'Garbage segregation'); ?>
           </section>
 
-          <p class="rpt-section-label">Community needs</p>
-          <section class="rpt-charts equal">
+          <p class="rpt-section-label rpt-fs-supplemental">Community needs</p>
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <?php rpt_panel('chart-hunger', 'Hunger experience'); ?>
             <?php rpt_panel('chart-literacy', 'Cannot read (age 8+)'); ?>
           </section>
-          <section class="rpt-charts equal">
+          <section class="rpt-charts equal rpt-fs-supplemental">
             <?php rpt_panel('chart-evac', 'Knows evacuation center'); ?>
             <?php rpt_panel('chart-kit', 'Has emergency kit'); ?>
           </section>
@@ -1009,8 +1259,6 @@ $chartPayload = [
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script>
     (function () {
-      var data = <?php echo json_encode($chartPayload, JSON_UNESCAPED_UNICODE); ?>;
-      var isSuper = <?php echo $isSuperAdmin ? 'true' : 'false'; ?>;
       var font = "'Plus Jakarta Sans', sans-serif";
       var colors = ['#0038a8', '#ce1126', '#fcd116', '#0f766e', '#6d28d9', '#b45309', '#0369a1', '#64748b'];
 
@@ -1080,53 +1328,85 @@ $chartPayload = [
         });
       }
 
-      if (isSuper) bar('chart-primary', data.muni, true);
-      else bar('chart-primary', data.education, true);
-      doughnut('chart-sex', data.sex);
-      bar('chart-education', isSuper ? data.education : data.marital, true);
-      bar('chart-work', data.work, true);
-      bar('chart-water', data.water, true);
-      bar('chart-toilet', data.toilet, true);
-      bar('chart-sectors', data.sectors, true);
-      doughnut('chart-marital', data.marital, colors);
-
-      doughnut('chart-enrolled', data.enrolled, colors);
-      bar('chart-school', data.schoolLevel, true);
-      bar('chart-income', data.monthlyIncome, true);
-      doughnut('chart-income-source', data.incomeSource, colors);
-      bar('chart-insurance', data.healthInsurance, true);
-      bar('chart-facility', data.facilityVisited, true);
-      doughnut('chart-visit-reason', data.visitReason, colors);
-      doughnut('chart-disability', data.disability, colors);
-      doughnut('chart-delivery', data.placeOfDelivery, colors);
-      doughnut('chart-attendant', data.birthAttendant, colors);
-      bar('chart-fp', data.fpMethod, true);
-      doughnut('chart-fp-intention', data.fpIntention, colors);
-      doughnut('chart-resident-type', data.residentType, colors);
-      doughnut('chart-ctc', data.ctcPossession, colors);
-      doughnut('chart-housing', data.housingTenure, colors);
-      doughnut('chart-lot', data.lotTenure, colors);
-      bar('chart-building', data.buildingType, true);
-      bar('chart-wall', data.wallMaterial, true);
-      doughnut('chart-garbage', data.garbageSegregation, colors);
-      doughnut('chart-hunger', data.hunger, colors);
-      doughnut('chart-literacy', data.cannotRead, colors);
-      doughnut('chart-evac', data.evacuation, colors);
-      doughnut('chart-kit', data.emergencyKit, colors);
-
-      var crossRecords = <?php echo json_encode($crossRecords, JSON_UNESCAPED_UNICODE); ?>;
-      var crossLabels = <?php echo json_encode($crossDimensions, JSON_UNESCAPED_UNICODE); ?>;
+      var crossRecords = [];
+      var crossLabels = {};
       var crossChart = null;
-      var crossCaption = document.getElementById('cross-graph-caption');
-      var crossResultHint = document.getElementById('cross-result-hint');
-      var crossDimX = document.getElementById('cross-dim-x');
-      var crossDimY = document.getElementById('cross-dim-y');
-      var crossModal = document.getElementById('cross-graph-modal');
-      var crossOpenBtn = document.getElementById('cross-graph-open');
-      var crossCloseBtn = document.getElementById('cross-graph-close');
-      var crossGenerateBtn = document.getElementById('cross-graph-generate');
-      var crossPlaceholder = document.getElementById('cross-chart-placeholder');
-      var crossChartHost = document.getElementById('cross-chart-host');
+
+      function readStatisticsMeta() {
+        var metaEl = document.getElementById('rpt-statistics-meta');
+        if (!metaEl) return null;
+        try {
+          return JSON.parse(metaEl.textContent || '');
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function destroyLiveCharts() {
+        if (typeof Chart === 'undefined') return;
+        var live = document.getElementById('rpt-statistics-live');
+        if (!live) return;
+        live.querySelectorAll('canvas').forEach(function (canvas) {
+          var chart = Chart.getChart(canvas);
+          if (chart) chart.destroy();
+        });
+        if (crossChart) {
+          crossChart.destroy();
+          crossChart = null;
+        }
+      }
+
+      function mountDashboardCharts() {
+        if (typeof Chart === 'undefined') return;
+        var meta = readStatisticsMeta();
+        if (!meta || !meta.chartPayload) return;
+
+        destroyLiveCharts();
+
+        var data = meta.chartPayload;
+        var isSuper = !!meta.isSuperAdmin;
+        crossRecords = meta.crossRecords || [];
+        crossLabels = meta.crossDimensions || {};
+
+        if (isSuper) bar('chart-primary', data.muni, true);
+        else bar('chart-primary', data.education, true);
+        bar('chart-barangay', data.barangay, true);
+        doughnut('chart-sex', data.sex);
+        bar('chart-education', isSuper ? data.education : data.marital, true);
+        bar('chart-work', data.work, true);
+        bar('chart-water', data.water, true);
+        bar('chart-toilet', data.toilet, true);
+        bar('chart-sectors', data.sectors, true);
+        doughnut('chart-marital', data.marital, colors);
+
+        doughnut('chart-enrolled', data.enrolled, colors);
+        bar('chart-school', data.schoolLevel, true);
+        bar('chart-income', data.monthlyIncome, true);
+        doughnut('chart-income-source', data.incomeSource, colors);
+        bar('chart-insurance', data.healthInsurance, true);
+        bar('chart-facility', data.facilityVisited, true);
+        doughnut('chart-visit-reason', data.visitReason, colors);
+        doughnut('chart-disability', data.disability, colors);
+        doughnut('chart-delivery', data.placeOfDelivery, colors);
+        doughnut('chart-attendant', data.birthAttendant, colors);
+        bar('chart-fp', data.fpMethod, true);
+        doughnut('chart-fp-intention', data.fpIntention, colors);
+        doughnut('chart-resident-type', data.residentType, colors);
+        doughnut('chart-ctc', data.ctcPossession, colors);
+        doughnut('chart-housing', data.housingTenure, colors);
+        doughnut('chart-lot', data.lotTenure, colors);
+        bar('chart-building', data.buildingType, true);
+        bar('chart-wall', data.wallMaterial, true);
+        doughnut('chart-garbage', data.garbageSegregation, colors);
+        doughnut('chart-hunger', data.hunger, colors);
+        doughnut('chart-literacy', data.cannotRead, colors);
+        doughnut('chart-evac', data.evacuation, colors);
+        doughnut('chart-kit', data.emergencyKit, colors);
+      }
+
+      window.RBIM_mountStatisticsDashboard = mountDashboardCharts;
+      window.RBIM_destroyStatisticsCharts = destroyLiveCharts;
+      mountDashboardCharts();
 
       function topKeys(counts, limit) {
         var entries = Object.keys(counts).map(function (k) {
@@ -1201,8 +1481,37 @@ $chartPayload = [
         };
       }
 
+      function crossChartHost() {
+        return document.getElementById('cross-chart-host');
+      }
+
+      function crossPlaceholder() {
+        return document.getElementById('cross-chart-placeholder');
+      }
+
+      function crossCaptionEl() {
+        return document.getElementById('cross-graph-caption');
+      }
+
+      function crossResultHintEl() {
+        return document.getElementById('cross-result-hint');
+      }
+
+      function crossDimXEl() {
+        return document.getElementById('cross-dim-x');
+      }
+
+      function crossDimYEl() {
+        return document.getElementById('cross-dim-y');
+      }
+
+      function crossModalEl() {
+        return document.getElementById('cross-graph-modal');
+      }
+
       function ensureCrossCanvas() {
-        if (!crossChartHost) return null;
+        var host = crossChartHost();
+        if (!host) return null;
         return document.getElementById('chart-cross');
       }
 
@@ -1217,6 +1526,7 @@ $chartPayload = [
       }
 
       function setCrossHint(message, isInfo) {
+        var crossResultHint = crossResultHintEl();
         if (!crossResultHint) return;
         if (!message) {
           crossResultHint.hidden = true;
@@ -1230,25 +1540,30 @@ $chartPayload = [
       }
 
       function showCrossPlaceholder() {
-        if (crossChartHost) {
-          crossChartHost.hidden = true;
-          crossChartHost.style.minHeight = '';
-          crossChartHost.style.height = '';
+        var host = crossChartHost();
+        var placeholder = crossPlaceholder();
+        if (host) {
+          host.hidden = true;
+          host.style.minHeight = '';
+          host.style.height = '';
         }
-        if (crossPlaceholder) crossPlaceholder.hidden = false;
+        if (placeholder) placeholder.hidden = false;
       }
 
       function showCrossCanvas() {
-        if (crossPlaceholder) crossPlaceholder.hidden = true;
-        if (crossChartHost) {
-          crossChartHost.hidden = false;
-          crossChartHost.style.minHeight = '';
-          crossChartHost.style.height = '';
+        var placeholder = crossPlaceholder();
+        var host = crossChartHost();
+        if (placeholder) placeholder.hidden = true;
+        if (host) {
+          host.hidden = false;
+          host.style.minHeight = '';
+          host.style.height = '';
         }
         return ensureCrossCanvas();
       }
 
       function openCrossModal() {
+        var crossModal = crossModalEl();
         if (!crossModal) return;
         crossModal.hidden = false;
         document.body.style.overflow = 'hidden';
@@ -1259,12 +1574,16 @@ $chartPayload = [
       }
 
       function closeCrossModal() {
+        var crossModal = crossModalEl();
         if (!crossModal) return;
         crossModal.hidden = true;
         document.body.style.overflow = '';
       }
 
       function renderCrossGraph() {
+        var crossDimX = crossDimXEl();
+        var crossDimY = crossDimYEl();
+        var crossCaption = crossCaptionEl();
         var dimX = crossDimX ? crossDimX.value : 'education';
         var dimY = crossDimY ? crossDimY.value : 'sex';
 
@@ -1379,32 +1698,224 @@ $chartPayload = [
         });
       }
 
-      if (crossOpenBtn) crossOpenBtn.addEventListener('click', openCrossModal);
-      if (crossCloseBtn) crossCloseBtn.addEventListener('click', closeCrossModal);
-      if (crossModal) {
-        crossModal.addEventListener('click', function (e) {
-          if (e.target === crossModal) closeCrossModal();
+      if (!window.RBIM_statisticsCrossUiBound) {
+        window.RBIM_statisticsCrossUiBound = true;
+        document.addEventListener('click', function (e) {
+          if (e.target.closest('#cross-graph-open')) openCrossModal();
+          if (e.target.closest('#cross-graph-close')) closeCrossModal();
+          if (e.target.closest('#cross-graph-generate')) renderCrossGraph();
+          var crossModal = crossModalEl();
+          if (crossModal && e.target === crossModal) closeCrossModal();
+        });
+        document.addEventListener('keydown', function (e) {
+          var crossModal = crossModalEl();
+          if (e.key === 'Escape' && crossModal && !crossModal.hidden) closeCrossModal();
         });
       }
-      if (crossGenerateBtn) crossGenerateBtn.addEventListener('click', renderCrossGraph);
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && crossModal && !crossModal.hidden) closeCrossModal();
-      });
     })();
   </script>
   <script>
     (function () {
+      var fsRoot = document.getElementById('rpt-fullscreen-root');
       var form = document.getElementById('rpt-cross-filter');
-      if (!form) return;
-      var muni = document.getElementById('filter-muni');
-      var brgy = document.getElementById('filter-brgy');
+      var filterBusy = false;
 
-      form.querySelectorAll('select').forEach(function (el) {
-        el.addEventListener('change', function () {
-          if (el === muni && brgy) brgy.value = '0';
-          form.submit();
+      function getFullscreenElement() {
+        return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+      }
+
+      function isStatisticsFullscreen() {
+        return !!(fsRoot && getFullscreenElement() === fsRoot);
+      }
+
+      function markFullscreenReload() {
+        try {
+          if (sessionStorage.getItem('rpt-fs-persist') === '1') {
+            sessionStorage.setItem('rpt-fs-reload', '1');
+          }
+        } catch (err) {
+          /* ignore */
+        }
+      }
+
+      function filterUrlFromForm(targetForm) {
+        var params = new URLSearchParams(new FormData(targetForm));
+        var action = targetForm.getAttribute('action') || window.location.pathname;
+        var base = action.split('?')[0];
+        return base + '?' + params.toString();
+      }
+
+      function syncExportLink(meta) {
+        var exportLink = document.getElementById('rpt-export-csv');
+        if (exportLink && meta && meta.exportHref) {
+          exportLink.href = meta.exportHref;
+        }
+      }
+
+      function statisticsDefaultUrl() {
+        var clear = document.querySelector('#rpt-filter-clear-all, .rpt-filter-reset');
+        var href = clear && clear.getAttribute('href');
+        if (href) {
+          try {
+            return new URL(href, window.location.href).pathname;
+          } catch (err) {
+            /* ignore */
+          }
+        }
+        var path = window.location.pathname || '';
+        if (path.indexOf('statistics.php') !== -1) {
+          return path.split('?')[0];
+        }
+        return path.replace(/[^/]+$/, '') + 'statistics.php';
+      }
+
+      function reloadStatisticsFromUrl(url) {
+        var current = document.getElementById('rpt-statistics-live');
+        if (!current || filterBusy) return;
+        filterBusy = true;
+
+        fetch(url, { credentials: 'same-origin', headers: { Accept: 'text/html' } })
+          .then(function (res) {
+            if (!res.ok) throw new Error('fetch failed');
+            return res.text();
+          })
+          .then(function (html) {
+            var doc = new DOMParser().parseFromString(html, 'text/html');
+            var incoming = doc.getElementById('rpt-statistics-live');
+            var liveNow = document.getElementById('rpt-statistics-live');
+            if (!incoming || !liveNow) {
+              if (!isStatisticsFullscreen()) {
+                window.location.assign(url);
+              }
+              return;
+            }
+            if (typeof window.RBIM_destroyStatisticsCharts === 'function') {
+              window.RBIM_destroyStatisticsCharts();
+            }
+            liveNow.replaceWith(incoming);
+            window.history.replaceState(null, '', url);
+            var metaEl = document.getElementById('rpt-statistics-meta');
+            if (metaEl) {
+              try {
+                syncExportLink(JSON.parse(metaEl.textContent || ''));
+              } catch (parseErr) {
+                /* ignore */
+              }
+            }
+            if (typeof window.RBIM_mountStatisticsDashboard === 'function') {
+              window.RBIM_mountStatisticsDashboard();
+            }
+            bindStatisticsFilters();
+            document.dispatchEvent(new CustomEvent('rpt-statistics-updated'));
+          })
+          .catch(function () {
+            if (!isStatisticsFullscreen()) {
+              window.location.assign(url);
+            }
+          })
+          .finally(function () {
+            filterBusy = false;
+          });
+      }
+
+      function applyFiltersWithoutReload(trigger) {
+        var activeForm = document.getElementById('rpt-cross-filter');
+        if (!activeForm) return;
+
+        var muni = document.getElementById('filter-muni');
+        var brgy = document.getElementById('filter-brgy');
+        if (trigger === muni && brgy) brgy.value = '0';
+
+        reloadStatisticsFromUrl(filterUrlFromForm(activeForm));
+      }
+
+      function submitFilters(trigger) {
+        var activeForm = document.getElementById('rpt-cross-filter');
+        if (!activeForm) return;
+        if (isStatisticsFullscreen()) {
+          applyFiltersWithoutReload(trigger);
+          return;
+        }
+        var muni = document.getElementById('filter-muni');
+        var brgy = document.getElementById('filter-brgy');
+        if (trigger === muni && brgy) brgy.value = '0';
+        markFullscreenReload();
+        activeForm.submit();
+      }
+
+      function bindStatisticsFilters() {
+        form = document.getElementById('rpt-cross-filter');
+        if (!form) return;
+
+        var muni = document.getElementById('filter-muni');
+        var brgy = document.getElementById('filter-brgy');
+        var period = document.getElementById('filter-period');
+
+        function syncPeriodPanels() {
+          if (!period) return;
+          var mode = period.value || '';
+          form.querySelectorAll('.rpt-period-field').forEach(function (el) {
+            var panel = el.getAttribute('data-period-panel') || '';
+            el.hidden = panel !== mode;
+          });
+        }
+
+        if (form.dataset.rptFilterBound === '1') {
+          syncPeriodPanels();
+          return;
+        }
+        form.dataset.rptFilterBound = '1';
+
+        form.addEventListener('submit', function (e) {
+          if (isStatisticsFullscreen()) {
+            e.preventDefault();
+            applyFiltersWithoutReload(null);
+            return;
+          }
+          markFullscreenReload();
         });
-      });
+
+        syncPeriodPanels();
+
+        if (period) {
+          period.addEventListener('change', function () {
+            syncPeriodPanels();
+            if (period.value === '' || period.value === 'weekly' || period.value === 'monthly' || period.value === 'yearly') {
+              submitFilters(period);
+            }
+          });
+        }
+
+        form.querySelectorAll('select').forEach(function (el) {
+          if (el === period) return;
+          el.addEventListener('change', function () {
+            submitFilters(el);
+          });
+        });
+
+        form.querySelectorAll('input[type="date"], input[type="month"]').forEach(function (el) {
+          el.addEventListener('mousedown', function (e) {
+            e.stopPropagation();
+          });
+          el.addEventListener('change', function () {
+            submitFilters(el);
+          });
+        });
+
+      }
+
+      window.RBIM_bindStatisticsFilters = bindStatisticsFilters;
+      bindStatisticsFilters();
+
+      if (!window.RBIM_statisticsClearBound) {
+        window.RBIM_statisticsClearBound = true;
+        document.addEventListener('click', function (e) {
+          var clearLink = e.target.closest('#rpt-filter-clear-all, a.rpt-filter-reset');
+          if (!clearLink) return;
+          e.preventDefault();
+          reloadStatisticsFromUrl(statisticsDefaultUrl());
+        });
+      }
     })();
   </script>
   <script>
@@ -1418,9 +1929,23 @@ $chartPayload = [
       var labelEl = btn.querySelector('.topbar-fs-label');
       var labelEnter = 'Fullscreen';
       var labelExit = 'Exit fullscreen';
+      var userRequestedExit = false;
+      var restoreTimer = null;
 
       function getFullscreenElement() {
         return document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+      }
+
+      function setFsPersist(on) {
+        try {
+          if (on) {
+            sessionStorage.setItem('rpt-fs-persist', '1');
+          } else {
+            sessionStorage.removeItem('rpt-fs-persist');
+          }
+        } catch (err) {
+          /* ignore */
+        }
       }
 
       function requestFs(el) {
@@ -1456,20 +1981,106 @@ $chartPayload = [
       }
 
       function onFullscreenChange() {
+        var active = getFullscreenElement() === root;
+        root.classList.toggle('is-rpt-fullscreen', active);
+        document.body.classList.toggle('rpt-fullscreen-active', active);
+        if (active) {
+          userRequestedExit = false;
+          setFsPersist(true);
+          var overlay = document.getElementById('sidebar-overlay');
+          if (overlay) overlay.hidden = true;
+        } else if (!userRequestedExit) {
+          try {
+            if (sessionStorage.getItem('rpt-fs-persist') === '1') {
+              if (restoreTimer) window.clearTimeout(restoreTimer);
+              restoreTimer = window.setTimeout(function () {
+                if (!userRequestedExit && getFullscreenElement() !== root) {
+                  requestFs(root).catch(function () {});
+                }
+              }, 80);
+            }
+          } catch (err) {
+            /* ignore */
+          }
+        }
         syncBtn();
         window.setTimeout(resizeCharts, 120);
+        window.setTimeout(resizeCharts, 320);
       }
 
       btn.addEventListener('click', function () {
         if (getFullscreenElement() === root) {
+          userRequestedExit = true;
+          setFsPersist(false);
           exitFs().catch(function () {});
         } else {
-          requestFs(root).catch(function () {});
+          userRequestedExit = false;
+          requestFs(root).then(function () {
+            setFsPersist(true);
+          }).catch(function () {});
         }
       });
 
       document.addEventListener('fullscreenchange', onFullscreenChange);
       document.addEventListener('webkitfullscreenchange', onFullscreenChange);
+
+      try {
+        if (sessionStorage.getItem('rpt-fs-reload') === '1') {
+          sessionStorage.removeItem('rpt-fs-reload');
+          setFsPersist(true);
+          userRequestedExit = false;
+          requestFs(root).catch(function () {});
+        }
+      } catch (err) {
+        /* ignore */
+      }
+
+      document.addEventListener('rpt-statistics-updated', function () {
+        window.setTimeout(resizeCharts, 80);
+        window.setTimeout(resizeCharts, 320);
+      });
+
+      function printStatisticsReport() {
+        var wasFullscreen = getFullscreenElement() === root;
+        var restoreAfterPrint = wasFullscreen;
+
+        function openPrintDialog() {
+          resizeCharts();
+          window.setTimeout(function () {
+            resizeCharts();
+            window.print();
+          }, 120);
+        }
+
+        window.addEventListener(
+          'afterprint',
+          function () {
+            if (restoreAfterPrint && !userRequestedExit) {
+              requestFs(root).catch(function () {});
+            }
+          },
+          { once: true }
+        );
+
+        if (wasFullscreen) {
+          exitFs()
+            .then(openPrintDialog)
+            .catch(openPrintDialog);
+        } else {
+          openPrintDialog();
+        }
+      }
+
+      window.addEventListener('beforeprint', function () {
+        resizeCharts();
+      });
+
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest('#rpt-print-report')) return;
+        e.preventDefault();
+        printStatisticsReport();
+      });
+
       syncBtn();
     })();
   </script>

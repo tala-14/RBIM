@@ -23,7 +23,7 @@ $logout = app_url('logout.php');
 $activeNav = 'household_registry';
 $pageHeading = 'Household Registry';
 $pageSubheading = $isBarangayAdmin
-    ? ('Barangay ' . (string) ($user['barangay'] ?? ''))
+    ? (string) ($user['barangay'] ?? 'Manage and view household records with family members')
     : 'Manage and view household records with family members';
 
 $filterMuniId = $isSuperAdmin ? max(0, (int) ($_GET['muni'] ?? 0)) : ($isMuniAdmin ? $muniId : 0);
@@ -258,7 +258,7 @@ $addHouseholdUrl = app_url('pages/household_list.php');
                   <span class="mgmt-search-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
                   </span>
-                  <input type="search" id="reg-hh-search" class="mgmt-search-input" placeholder="Search household ID, barangay, status…" autocomplete="off">
+                  <input type="search" id="reg-hh-search" class="mgmt-search-input" placeholder="<?php echo $isBarangayAdmin ? 'Search household ID, status…' : 'Search household ID, barangay, status…'; ?>" autocomplete="off">
                 </div>
                 <?php if ($isSuperAdmin || $isMuniAdmin): ?>
                 <form method="get" class="reg-filters" action="household_registry.php">
@@ -312,7 +312,9 @@ $addHouseholdUrl = app_url('pages/household_list.php');
                 <thead>
                   <tr>
                     <th>Household ID</th>
+                    <?php if (!$isBarangayAdmin): ?>
                     <th>Barangay</th>
+                    <?php endif; ?>
                     <th>Members</th>
                     <th>Status</th>
                     <th>Date Created</th>
@@ -321,7 +323,7 @@ $addHouseholdUrl = app_url('pages/household_list.php');
                 <tbody>
                   <?php if (empty($households)): ?>
                     <tr class="reg-empty-row">
-                      <td colspan="5" class="hh-empty">No household records found for this scope.</td>
+                      <td colspan="<?php echo $isBarangayAdmin ? 4 : 5; ?>" class="hh-empty">No household records found for this scope.</td>
                     </tr>
                   <?php else: ?>
                     <?php foreach ($households as $hh): ?>
@@ -329,16 +331,17 @@ $addHouseholdUrl = app_url('pages/household_list.php');
                         $hhId = (string) ($hh['household_id'] ?? '—');
                         $statusLabel = (string) ($hh['registry_status'] ?? 'Pending');
                         $statusClass = $statusLabel === 'Completed' ? 'completed' : 'pending';
-                        $searchBlob = strtolower(implode(' ', [
-                            $hhId,
-                            (string) ($hh['barangay'] ?? ''),
-                            $statusLabel,
-                            (string) ($hh['date_created'] ?? ''),
-                        ]));
+                        $searchParts = [$hhId, $statusLabel, (string) ($hh['date_created'] ?? '')];
+                        if (!$isBarangayAdmin) {
+                            $searchParts[] = (string) ($hh['barangay'] ?? '');
+                        }
+                        $searchBlob = strtolower(implode(' ', $searchParts));
                       ?>
                       <tr class="reg-hh-row" data-search="<?php echo htmlspecialchars($searchBlob, ENT_QUOTES, 'UTF-8'); ?>">
                         <td class="reg-household-id"><?php echo htmlspecialchars($hhId); ?></td>
+                        <?php if (!$isBarangayAdmin): ?>
                         <td><?php echo htmlspecialchars((string) ($hh['barangay'] ?? '—')); ?></td>
+                        <?php endif; ?>
                         <td class="reg-num"><?php echo number_format((int) ($hh['total_members'] ?? 0)); ?></td>
                         <td>
                           <span class="reg-status reg-status--<?php echo htmlspecialchars($statusClass); ?>"><?php echo htmlspecialchars($statusLabel); ?></span>
