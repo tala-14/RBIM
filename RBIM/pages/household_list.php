@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../login.php';
+require_once __DIR__ . '/../includes/registry_helpers.php';
 
 $user = require_role('admin');
 $page_title = 'Household List';
@@ -55,6 +56,7 @@ function loadHouseholdList(PDO $pdo, int $barangayId): array
         'SELECT
             ss.session_id,
             ss.household_number,
+            ss.household_code,
             ss.barangay,
             ss.address,
             ss.respondent_name,
@@ -78,6 +80,8 @@ function loadHouseholdList(PDO $pdo, int $barangayId): array
 
 try {
     $pdo = db();
+    registry_ensure_household_code_schema($pdo);
+    registry_backfill_household_codes($pdo);
 
     if ($barangayId > 0) {
         $locStmt = $pdo->prepare(
@@ -144,14 +148,18 @@ try {
 
                 $pdo->beginTransaction();
 
+                registry_backfill_household_codes($pdo);
+                $creationDate = $form['visit_date'] !== '' ? $form['visit_date'] : $dateEncoded;
+                $householdCode = registry_allocate_household_code($pdo, $creationDate);
+
                 $sessionStmt = $pdo->prepare(
                     'INSERT INTO survey_session (
-                        household_number, province, city_municipality, barangay, barangay_id,
+                        household_number, household_code, province, city_municipality, barangay, barangay_id,
                         address, respondent_name, household_head, total_members, visit_number,
                         visit_date, start_time, end_time, result, next_visit_date,
                         interviewer_name, supervisor_name, date_encoded, encoder_name, encoding_supervisor
                     ) VALUES (
-                        :household_number, :province, :city_municipality, :barangay, :barangay_id,
+                        :household_number, :household_code, :province, :city_municipality, :barangay, :barangay_id,
                         :address, :respondent_name, :household_head, :total_members, :visit_number,
                         :visit_date, :start_time, :end_time, :result, :next_visit_date,
                         :interviewer_name, :supervisor_name, :date_encoded, :encoder_name, :encoding_supervisor
@@ -160,6 +168,7 @@ try {
 
                 $sessionStmt->execute([
                     ':household_number' => $householdNumber,
+                    ':household_code' => $householdCode,
                     ':province' => $province,
                     ':city_municipality' => $municipality,
                     ':barangay' => $barangayName,
@@ -196,10 +205,10 @@ try {
                     (int) $user['admin_id'],
                     (string) $user['username'],
                     'add_household',
-                    'Household #' . str_pad((string) $householdNumber, 6, '0', STR_PAD_LEFT) . ' in ' . $barangayName
+                    'Household ' . $householdCode . ' in ' . $barangayName
                 );
 
-                header('Location: ' . app_url('pages/household_list.php?saved=' . $householdNumber));
+                header('Location: ' . app_url('pages/household_list.php?saved=' . rawurlencode($householdCode)));
                 exit;
             }
         }
@@ -242,7 +251,7 @@ try {
         <div class="hh-page">
           <?php if ($savedHousehold !== ''): ?>
             <div class="admin-alert ok" role="status">
-              Household registered successfully — <strong>H<?php echo htmlspecialchars($savedHousehold); ?></strong>
+              Household registered successfully — <strong><?php echo htmlspecialchars($savedHousehold); ?></strong>
             </div>
           <?php endif; ?>
 
@@ -294,12 +303,15 @@ try {
                   <?php else: ?>
                     <?php foreach ($households as $hh): ?>
                       <?php
-                        $hhNum = (int) ($hh['household_number'] ?? 0);
-                        $hhLabel = 'H' . $hhNum;
                         $sessionId = (int) ($hh['session_id'] ?? 0);
+                        $hhLabel = registry_display_household_id($hh['household_code'] ?? null);
+                        if ($hhLabel === '—') {
+                            $hhNum = (int) ($hh['household_number'] ?? 0);
+                            $hhLabel = $hhNum > 0 ? 'H' . $hhNum : '—';
+                        }
                       ?>
                       <tr class="household-row"
-                          data-number="<?php echo htmlspecialchars($hhLabel); ?>"
+                          data-number="<?php echo htmlspecialchars(strtolower($hhLabel)); ?>"
                           data-barangay="<?php echo htmlspecialchars(strtolower((string) ($hh['barangay'] ?? $barangayName))); ?>"
                           data-address="<?php echo htmlspecialchars(strtolower((string) ($hh['address'] ?? ''))); ?>"
                           data-head="<?php echo htmlspecialchars(strtolower((string) ($hh['household_head'] ?? ''))); ?>"

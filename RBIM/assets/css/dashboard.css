@@ -985,6 +985,302 @@ ul { list-style: none; }
   color: var(--bp-blue-deep);
 }
 
+.stat-card--interactive {
+  cursor: pointer;
+}
+
+.stat-card--interactive:focus-visible {
+  outline: 2px solid var(--bp-blue-soft);
+  outline-offset: 3px;
+}
+
+/* KPI preview modal */
+.kpi-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.28s var(--ease), visibility 0.28s var(--ease);
+}
+
+.kpi-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.kpi-modal-backdrop[hidden] {
+  display: none !important;
+}
+
+body.kpi-modal-open {
+  overflow: hidden;
+}
+
+.kpi-modal {
+  width: min(480px, 100%);
+  max-height: min(88vh, 640px);
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 56, 168, 0.1);
+  box-shadow: 0 28px 64px rgba(15, 23, 42, 0.28);
+  overflow: hidden;
+  transform: translateY(14px) scale(0.97);
+  opacity: 0;
+  transition: transform 0.32s var(--ease), opacity 0.32s var(--ease);
+}
+
+.kpi-modal-backdrop.is-open .kpi-modal {
+  transform: none;
+  opacity: 1;
+}
+
+.kpi-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1.1rem 1.2rem 1rem;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #f8fafc, #fff);
+  flex-shrink: 0;
+}
+
+.kpi-modal-head--blue { border-top: 3px solid var(--bp-blue); }
+.kpi-modal-head--red { border-top: 3px solid var(--bp-red); }
+.kpi-modal-head--gold { border-top: 3px solid var(--bp-gold-deep); }
+.kpi-modal-head--navy { border-top: 3px solid var(--bp-blue-deep); }
+
+.kpi-modal-kicker {
+  font-size: 0.68rem;
+  font-weight: 750;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bp-blue);
+  margin-bottom: 0.2rem;
+}
+
+.kpi-modal-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.kpi-modal-sub {
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.kpi-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #475569;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.kpi-modal-close:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: var(--ink);
+}
+
+.kpi-modal-close svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.kpi-modal-body {
+  overflow-y: auto;
+  padding: 1rem 1.2rem 1.1rem;
+  background: #f4f7fb;
+  flex: 1;
+  min-height: 0;
+}
+
+.kpi-modal-count {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.55rem;
+  color: var(--ink);
+}
+
+.kpi-modal-count--blue { color: var(--bp-blue); }
+.kpi-modal-count--red { color: var(--bp-red); }
+.kpi-modal-count--gold { color: #9a7a00; }
+.kpi-modal-count--navy { color: var(--bp-blue-deep); }
+
+.kpi-modal-summary {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: #475569;
+  margin-bottom: 0.95rem;
+}
+
+.kpi-modal-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem 0.75rem;
+  margin: 0 0 1rem;
+  padding: 0.75rem 0.85rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.kpi-modal-metrics[hidden] {
+  display: none;
+}
+
+.kpi-modal-metrics dt {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.kpi-modal-metrics dd {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0.12rem 0 0.35rem;
+}
+
+.kpi-modal-list-title {
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.45rem;
+}
+
+.kpi-modal-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.kpi-modal-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.kpi-modal-list li:last-child {
+  border-bottom: none;
+}
+
+.kpi-modal-list strong {
+  font-weight: 700;
+  color: var(--ink);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kpi-modal-list span {
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+.kpi-modal-list-more {
+  justify-content: center !important;
+  font-size: 0.74rem !important;
+  font-weight: 600 !important;
+  color: var(--bp-blue) !important;
+  background: var(--bp-blue-pale);
+}
+
+.kpi-modal-foot {
+  padding: 0.85rem 1.2rem 1.1rem;
+  border-top: 1px solid var(--line);
+  background: #fff;
+  flex-shrink: 0;
+}
+
+.kpi-modal-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+  border-radius: 11px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(145deg, var(--bp-blue) 0%, var(--bp-blue-soft) 100%);
+  box-shadow: 0 6px 18px rgba(0, 56, 168, 0.22);
+  transition: transform 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+
+.kpi-modal-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(0, 56, 168, 0.28);
+}
+
+@media (max-width: 480px) {
+  .kpi-modal {
+    width: 100%;
+    max-height: min(92vh, 720px);
+    border-radius: 16px;
+  }
+
+  .kpi-modal-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .kpi-modal-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .kpi-modal-list span {
+    white-space: normal;
+  }
+}
+
 .stat-foot::before {
   content: "";
   width: 7px;
@@ -1984,4 +2280,206 @@ table.data tbody tr:hover td { background: #fafbfc; }
   .actions-grid { grid-template-columns: 1fr; }
   .content { padding: 1rem; }
   .topbar { padding: 0 1rem; }
+}
+
+/* —— Barangay registry pages —— */
+.reg-page .reg-kpi {
+  margin-bottom: 1rem;
+}
+
+.reg-toolbar {
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 0.65rem;
+  margin-bottom: 0.5rem;
+}
+
+.reg-toolbar .mgmt-search {
+  flex: 1 1 220px;
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.reg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.reg-panel-head {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+.reg-results {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.reg-type-hint {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 1rem;
+  padding: 0.65rem 0.85rem;
+  background: var(--bp-blue-pale);
+  border-radius: 10px;
+  border: 1px solid rgba(0, 56, 168, 0.08);
+}
+
+.reg-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.reg-badge--inhabitant {
+  color: var(--bp-blue-deep);
+  background: var(--bp-blue-pale);
+}
+
+.reg-badge--migrant {
+  color: #7a5e00;
+  background: #fff8dd;
+}
+
+.reg-badge--unclassified {
+  color: #64748b;
+  background: #f1f5f9;
+}
+
+@media (max-width: 720px) {
+  .reg-filters {
+    width: 100%;
+  }
+
+  .reg-filters .mgmt-select {
+    flex: 1 1 100%;
+  }
+}
+
+.reg-table-wrap {
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.reg-table thead th {
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.reg-num {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.reg-household-id {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+
+.reg-cell-link {
+  color: var(--bp-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.reg-cell-link:hover {
+  text-decoration: underline;
+}
+
+.reg-row-link {
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.reg-row-link:hover {
+  background: rgba(0, 56, 168, 0.04);
+}
+
+.reg-row-link:focus-visible {
+  outline: 2px solid var(--bp-blue-soft);
+  outline-offset: -2px;
+}
+
+.reg-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.reg-status--active {
+  color: #0f5c2e;
+  background: #e8f8ef;
+}
+
+.reg-status--inactive {
+  color: #7f1d1d;
+  background: #feecec;
+}
+
+@media (max-width: 640px) {
+  .reg-table thead {
+    display: none;
+  }
+
+  .reg-table tbody tr.reg-hh-row,
+  .reg-table tbody tr.reg-res-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.35rem 0.75rem;
+    padding: 0.85rem 0.75rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .reg-table tbody tr.reg-empty-row {
+    display: table-row;
+  }
+
+  .reg-table tbody tr.reg-hh-row td,
+  .reg-table tbody tr.reg-res-row td {
+    border: none;
+    padding: 0.15rem 0;
+  }
+
+  .reg-table tbody tr.reg-hh-row td::before,
+  .reg-table tbody tr.reg-res-row td::before {
+    display: block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.12rem;
+  }
+
+  .reg-household-table td:nth-child(1)::before,
+  #reg-household-table td:nth-child(1)::before { content: 'Household ID'; }
+  #reg-household-table td:nth-child(2)::before { content: 'Barangay'; }
+  #reg-household-table td:nth-child(3)::before { content: 'Members'; }
+  #reg-household-table td:nth-child(4)::before { content: 'Status'; }
+  #reg-household-table td:nth-child(5)::before { content: 'Date Created'; }
+
+  #reg-residents-table td:nth-child(1)::before { content: 'Household ID'; }
+  #reg-residents-table td:nth-child(2)::before { content: 'Name'; }
+  #reg-residents-table td:nth-child(3)::before { content: 'Status'; }
+  #reg-residents-table td:nth-child(4)::before { content: 'Barangay'; }
+  #reg-residents-table td:nth-child(5)::before { content: 'Date Created'; }
 }

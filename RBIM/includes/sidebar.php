@@ -34,15 +34,17 @@ $isMuniAdmin = $navRole === 'muni_admin';
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         City/Municipality
       </a>
+
+      <p class="nav-label">Barangay</p>
       <a class="nav-link<?php echo $activeNav === 'barangay_statistics' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/barangay/statistics.php')); ?>">
         <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
         Barangay Statistics
       </a>
-      <a class="nav-link<?php echo $activeNav === 'household_registry' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/households/index.php')); ?>">
-        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+      <a class="nav-link<?php echo $activeNav === 'household_registry' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/barangay/household_registry.php')); ?>">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/><path d="M14 2H6a2 2 0 0 0-2 2v4"/><path d="M14 2v6h6"/></svg>
         Household Registry
       </a>
-      <a class="nav-link<?php echo $activeNav === 'total_residents' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/residents/index.php')); ?>">
+      <a class="nav-link<?php echo $activeNav === 'total_residents' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/barangay/total_residents.php')); ?>">
         <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         Total Residents
       </a>
@@ -70,9 +72,19 @@ $isMuniAdmin = $navRole === 'muni_admin';
         <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-6"/></svg>
         Statistics Reports
       </a>
+
+      <p class="nav-label">Barangay</p>
       <a class="nav-link<?php echo $activeNav === 'barangay_statistics' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/barangay/statistics.php')); ?>">
         <svg viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg>
         Barangay Statistics
+      </a>
+      <a class="nav-link<?php echo $activeNav === 'household_registry' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/barangay/household_registry.php')); ?>">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/><path d="M14 2H6a2 2 0 0 0-2 2v4"/><path d="M14 2v6h6"/></svg>
+        Household Registry
+      </a>
+      <a class="nav-link<?php echo $activeNav === 'total_residents' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/barangay/total_residents.php')); ?>">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Total Residents
       </a>
 
       <p class="nav-label">Tools</p>
@@ -89,6 +101,16 @@ $isMuniAdmin = $navRole === 'muni_admin';
       <a class="nav-link<?php echo $activeNav === 'statistics_reports' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/reports/statistics.php')); ?>">
         <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 16V9"/><path d="M12 16V5"/><path d="M17 16v-6"/></svg>
         Statistics Reports
+      </a>
+
+      <p class="nav-label">Barangay</p>
+      <a class="nav-link<?php echo $activeNav === 'household_registry' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/barangay/household_registry.php')); ?>">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/><path d="M14 2H6a2 2 0 0 0-2 2v4"/><path d="M14 2v6h6"/></svg>
+        Household Registry
+      </a>
+      <a class="nav-link<?php echo $activeNav === 'total_residents' ? ' active' : ''; ?>" href="<?php echo htmlspecialchars(app_url('pages/barangay/total_residents.php')); ?>">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Total Residents
       </a>
 
       <p class="nav-label">Households</p>
