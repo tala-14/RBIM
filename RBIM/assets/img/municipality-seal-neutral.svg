@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Municipality seal placeholder">
+  <circle cx="48" cy="48" r="44" fill="#f8fafc" stroke="#001a72" stroke-width="3"/>
+  <circle cx="48" cy="48" r="34" fill="none" stroke="#f5ad3c" stroke-width="2" opacity="0.85"/>
+  <path fill="#001a72" d="M48 26c-8.8 0-16 7.2-16 16 0 11 16 28 16 28s16-17 16-28c0-8.8-7.2-16-16-16zm0 22a6 6 0 1 1 0-12 6 6 0 0 1 0 12z"/>
+</svg>

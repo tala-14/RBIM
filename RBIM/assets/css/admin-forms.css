@@ -1550,58 +1550,18 @@ a.hh-add-btn {
   }
 }
 
-/* User management */
+/* User management — RBIM / CPD theme */
 .um-page {
   max-width: 1280px;
 }
 
-.um-kpi-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.85rem;
-  margin-bottom: 1.15rem;
-}
-
-.um-kpi-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 1rem 1.1rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
-}
-
-.um-kpi-card--blue { border-top: 3px solid var(--bp-blue); }
-.um-kpi-card--navy { border-top: 3px solid var(--bp-blue-deep); }
-.um-kpi-card--gold { border-top: 3px solid var(--bp-gold-deep); }
-
-.um-kpi-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.35rem;
-}
-
-.um-kpi-value {
-  font-size: 1.65rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: var(--ink);
-}
-
-.um-kpi-card--blue .um-kpi-value { color: var(--bp-blue); }
-.um-kpi-card--navy .um-kpi-value { color: var(--bp-blue-deep); }
-.um-kpi-card--gold .um-kpi-value { color: #9a7a00; }
-
 .um-toolbar-panel {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
-  margin-bottom: 1.35rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  margin-bottom: 1.15rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  border-radius: 16px;
+  background: linear-gradient(110deg, #fff 0%, #fbfcff 55%, rgba(245, 173, 60, 0.06) 100%);
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
 }
 
 .um-page .mgmt-toolbar {
@@ -1639,54 +1599,50 @@ a.hh-add-btn {
   margin-bottom: 1.5rem;
 }
 
-.um-section-title {
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.75rem;
-}
-
 .um-card-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.9rem;
+  gap: 1rem;
 }
 
 .um-grid-empty {
   grid-column: 1 / -1;
 }
 
-.um-muni-card {
-  --um-accent: var(--bp-blue);
-  --um-accent-bg: var(--bp-blue-pale);
+.um-page .um-muni-card {
+  --um-accent: var(--cpd-navy, #001a72);
+  --um-accent-bg: rgba(0, 26, 114, 0.08);
   position: relative;
   display: block;
   width: 100%;
   text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: var(--white);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+  padding: 0;
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
   overflow: hidden;
   cursor: pointer;
-  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+  transition: transform 0.2s var(--ease), border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
-.um-muni-card--blue { --um-accent: var(--bp-blue); --um-accent-bg: var(--bp-blue-pale); }
-.um-muni-card--red { --um-accent: var(--bp-red); --um-accent-bg: var(--bp-red-pale); }
-.um-muni-card--gold { --um-accent: var(--bp-gold-deep); --um-accent-bg: var(--bp-gold-pale); }
-.um-muni-card--navy { --um-accent: var(--bp-blue-deep); --um-accent-bg: #e8edf5; }
+.um-page .um-muni-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cpd-navy, #001a72), var(--cpd-gold, #f5ad3c));
+}
 
-.um-muni-card:hover {
-  border-color: color-mix(in srgb, var(--um-accent) 35%, var(--line));
-  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+.um-page .um-muni-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 26, 114, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 26, 114, 0.12);
 }
 
 .um-muni-card-inner {
-  padding: 1rem 1.05rem 0.95rem;
-  border-top: 3px solid var(--um-accent);
+  padding: 1.1rem 1.15rem 1rem;
 }
 
 .um-muni-card-top {
@@ -1701,35 +1657,36 @@ a.hh-add-btn {
   min-width: 0;
 }
 
-.um-muni-avatar {
-  width: 46px;
-  height: 46px;
-  border-radius: 11px;
+.um-page .um-muni-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 0.88rem;
+  font-size: 0.9rem;
   font-weight: 800;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   flex-shrink: 0;
-  background: var(--um-accent-bg);
-  color: var(--um-accent);
-  border: 1px solid color-mix(in srgb, var(--um-accent) 18%, transparent);
+  background: linear-gradient(145deg, #fff 0%, rgba(245, 173, 60, 0.12) 100%);
+  color: var(--cpd-navy, #001a72);
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  box-shadow: 0 6px 14px rgba(0, 26, 114, 0.08);
 }
 
-.um-muni-kicker {
+.um-page .um-muni-kicker {
   font-size: 0.66rem;
-  font-weight: 750;
-  letter-spacing: 0.07em;
+  font-weight: 800;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--cpd-gold, #f5ad3c);
   margin-bottom: 0.15rem;
 }
 
-.um-muni-name {
-  font-size: 1.02rem;
+.um-page .um-muni-name {
+  font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: var(--ink);
+  color: var(--cpd-navy, #001a72);
   line-height: 1.25;
 }
 
@@ -1747,11 +1704,11 @@ a.hh-add-btn {
   margin-bottom: 0.75rem;
 }
 
-.um-muni-metric {
-  background: #f8fafc;
-  border: 1px solid #edf2f7;
-  border-radius: 9px;
-  padding: 0.5rem 0.6rem;
+.um-page .um-muni-metric {
+  background: linear-gradient(180deg, #fbfcff 0%, #f8faff 100%);
+  border: 1px solid rgba(0, 26, 114, 0.08);
+  border-radius: 10px;
+  padding: 0.55rem 0.65rem;
 }
 
 .um-muni-metric span {
@@ -1776,24 +1733,31 @@ a.hh-add-btn {
 
 .um-muni-card-foot {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  margin-top: 0.75rem;
+  margin-top: 0.85rem;
 }
 
-.um-muni-open {
+.um-page .um-muni-open.cm-view-btn {
   display: inline-flex;
+  width: 100%;
+  min-height: 38px;
   align-items: center;
-  gap: 0.3rem;
-  color: var(--um-accent);
-  font-size: 0.76rem;
-  font-weight: 800;
-  white-space: nowrap;
+  justify-content: center;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid rgba(245, 173, 60, 0.35);
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(180deg, var(--cpd-navy, #001a72), #001456);
+  box-shadow: 0 8px 18px rgba(0, 26, 114, 0.22);
+  pointer-events: none;
 }
 
-.um-muni-open svg {
-  width: 14px;
-  height: 14px;
+.um-page .um-muni-open.cm-view-btn svg {
+  width: 16px;
+  height: 16px;
   stroke: currentColor;
   fill: none;
   stroke-width: 2.2;
@@ -2084,10 +2048,6 @@ a.hh-add-btn {
 }
 
 @media (max-width: 1100px) {
-  .um-kpi-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .um-card-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2113,7 +2073,6 @@ a.hh-add-btn {
 }
 
 @media (max-width: 640px) {
-  .um-kpi-grid,
   .um-card-grid {
     grid-template-columns: 1fr;
   }

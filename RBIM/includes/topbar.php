@@ -2,12 +2,14 @@
 /**
  * Shared topbar + user menu.
  * Expects: $pageHeading, $pageSubheading, $user_name, $user_initials, $role_label, $user, $logout
- * Optional: $backUrl, $backLabel, $showFullscreenBtn, $showCrossGraphBtn, $topbarWithFilters, $topbarFiltersPartial
+ * Optional: $backUrl, $backLabel, $topbarMuniLogoUrl, $topbarMuniLogoAlt, $showFullscreenBtn, $showCrossGraphBtn, $topbarWithFilters, $topbarFiltersPartial
  */
 $pageHeading = $pageHeading ?? 'Dashboard';
 $pageSubheading = $pageSubheading ?? '';
 $backUrl = $backUrl ?? null;
 $backLabel = $backLabel ?? 'Back';
+$topbarMuniLogoUrl = $topbarMuniLogoUrl ?? null;
+$topbarMuniLogoAlt = $topbarMuniLogoAlt ?? 'Municipality official logo';
 $showFullscreenBtn = $showFullscreenBtn ?? false;
 $showCrossGraphBtn = $showCrossGraphBtn ?? false;
 $topbarWithFilters = $topbarWithFilters ?? false;
@@ -15,14 +17,22 @@ $topbarFiltersPartial = $topbarFiltersPartial ?? null;
 ?>
 <header class="topbar<?php echo $topbarWithFilters ? ' topbar--with-filters' : ''; ?>">
   <div class="topbar-left">
-    <button type="button" class="menu-btn" id="menu-btn" aria-label="Open menu">
-      <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-    </button>
     <?php if (!empty($backUrl)): ?>
       <a href="<?php echo htmlspecialchars($backUrl); ?>" class="topbar-back" title="<?php echo htmlspecialchars($backLabel); ?>">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
         <span><?php echo htmlspecialchars($backLabel); ?></span>
       </a>
+    <?php endif; ?>
+    <?php if (!empty($topbarMuniLogoUrl)): ?>
+      <div class="topbar-muni-logo" title="<?php echo htmlspecialchars($topbarMuniLogoAlt); ?>">
+        <img
+          src="<?php echo htmlspecialchars($topbarMuniLogoUrl); ?>"
+          alt="<?php echo htmlspecialchars($topbarMuniLogoAlt); ?>"
+          width="44"
+          height="44"
+          decoding="async"
+        >
+      </div>
     <?php endif; ?>
     <div class="page-heading"<?php echo $pageHeading === '' ? ' hidden' : ''; ?>>
       <h1><?php echo htmlspecialchars($pageHeading); ?></h1>
@@ -52,27 +62,13 @@ $topbarFiltersPartial = $topbarFiltersPartial ?? null;
         <span class="topbar-fs-label">Fullscreen</span>
       </button>
     <?php endif; ?>
-    <div class="user-menu" id="user-menu">
-      <button type="button" class="user-menu-toggle" id="user-menu-toggle" aria-expanded="false" aria-haspopup="true" aria-controls="user-menu-dropdown">
-        <div class="user-avatar"><?php echo htmlspecialchars($user_initials); ?></div>
-        <div class="user-meta">
-          <strong><?php echo htmlspecialchars($user_name); ?></strong>
-          <span><?php echo htmlspecialchars($role_label); ?></span>
-        </div>
-        <span class="user-menu-chevron" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
-        </span>
-      </button>
-      <div class="user-menu-dropdown" id="user-menu-dropdown" role="menu">
-        <div class="user-menu-header">
-          <strong><?php echo htmlspecialchars($user['username']); ?></strong>
-          <span><?php echo htmlspecialchars($role_label); ?></span>
-        </div>
-        <a class="user-menu-item user-menu-logout" href="<?php echo htmlspecialchars($logout); ?>">
-          <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
-          Sign out
-        </a>
-      </div>
-    </div>
+    <a class="topbar-logout-btn" href="<?php echo htmlspecialchars($logout); ?>">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+        <path d="M16 17l5-5-5-5"/>
+        <path d="M21 12H9"/>
+      </svg>
+      Log out
+    </a>
   </div>
 </header>
