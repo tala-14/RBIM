@@ -224,7 +224,13 @@ function app_url(string $path = ''): string
 
 function dashboard_path_for_role(string $role): string
 {
-    return app_url('pages/dashboard.php');
+    $paths = [
+        'super_admin' => 'pages/super_admin_dashboard.php',
+        'muni_admin' => 'pages/municipality_admin_dashboard.php',
+        'admin' => 'pages/barangay_admin_dashboard.php',
+    ];
+
+    return app_url($paths[$role] ?? 'pages/dashboard.php');
 }
 
 function redirect(string $path): void
