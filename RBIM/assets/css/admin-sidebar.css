@@ -1152,3 +1152,30 @@ body.rbim-barangay-dashboard {
   stroke-width: 2;
   stroke-linecap: round;
 }
+/* Barangay Admin sidebar background correction */
+.sidebar--brgy-admin {
+  background-color: var(--rbim-brgy-shell-surface);
+  background-image:
+    radial-gradient(ellipse 90% 42% at 50% 100%, rgba(0, 56, 168, 0.05) 0%, transparent 70%),
+    url("../img/admin-sidebar-community-silhouette.svg?v=2");
+  background-position: center bottom, center bottom;
+  background-size: auto, min(280px, 108%) auto;
+  background-repeat: no-repeat;
+}
+
+.sidebar--brgy-admin::before {
+  content: none;
+  display: none;
+}
+
+.sidebar.collapsed.sidebar--brgy-admin {
+  background-size: auto, min(220px, 120%) auto;
+}
+
+.sidebar--brgy-admin .sidebar-nav {
+  padding-bottom: 5.5rem;
+}
+
+.sidebar.collapsed.sidebar--brgy-admin .sidebar-nav {
+  padding-bottom: 3.75rem;
+}

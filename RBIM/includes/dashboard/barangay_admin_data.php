@@ -229,8 +229,7 @@ require __DIR__ . '/../barangay_admin_topbar_vars.php';
 $barangayLogo = $topbarBrgyLogoUrl;
 $barangayLogoCsrf = rbim_barangay_logo_csrf_token();
 $topbarMuniLogoUrl = null;
-$topbarHeadingIcon = true;
-$topbarHeadingIconVariant = 'dashboard';
+$topbarHeadingIcon = false;
 
 $barangayLabel = $barangay !== '' ? $barangay : 'your barangay';
 $scopeLabel = 'Barangay ' . $barangayLabel;
