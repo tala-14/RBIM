@@ -1,0 +1,2104 @@
+/**
+ * RBIM landing page layout (Stage 2) â€” scoped to body.rbim-landing
+ */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* RBIM-owned landing design tokens */
+body.rbim-landing {
+  --rbim-landing-radius: 0.75rem;
+  --rbim-bp-blue: #0038a8;
+  --rbim-bp-blue-deep: #00287a;
+  --rbim-bp-red: #ce1126;
+  --rbim-bp-gold: #fcd116;
+  --rbim-bp-gold-deep: #e0b800;
+  --rbim-panel: #f1f5f9;
+  --rbim-ink: #0f172a;
+  --rbim-muted: #64748b;
+  --rbim-line: #e2e8f0;
+  --rbim-shadow: 0 4px 20px rgba(0, 56, 168, 0.08);
+  --rbim-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --rbim-cpd-navy: #001a72;
+  --rbim-cpd-navy-mid: #1e3a8a;
+  --rbim-cpd-red: #c41e3a;
+  --rbim-cpd-gold: #f5ad3c;
+  --rbim-landing-page-bg: var(--rbim-cpd-navy);
+  --rbim-landing-section-bg: var(--rbim-cpd-navy);
+  --rbim-landing-header-offset: 5.5rem;
+  font-family: Arial, "Segoe UI", sans-serif;
+  color: rgba(255, 255, 255, 0.92);
+  background: var(--rbim-landing-page-bg);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--rbim-landing-header-offset);
+}
+
+body.rbim-landing .page-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+body.rbim-landing a { color: inherit; }
+
+body.rbim-landing .navbar-nav .nav-link {
+  font-weight: 600;
+  color: var(--rbim-ink);
+}
+
+body.rbim-landing .navbar-nav .nav-link:hover,
+body.rbim-landing .navbar-nav .nav-link:focus-visible {
+  color: var(--rbim-bp-blue);
+}
+
+body.rbim-landing .navbar-nav .nav-link.is-active {
+  color: var(--rbim-cpd-navy);
+  box-shadow: inset 0 -2px 0 var(--rbim-cpd-gold);
+}
+
+body.rbim-landing .rbim-landing-header .btn.header-sign-in {
+  font-weight: 700;
+}
+
+@media (max-width: 767.98px) {
+  body.rbim-landing .rbim-landing-header .btn.header-sign-in {
+    width: 100%;
+    margin-top: 0.35rem;
+  }
+}
+
+body.rbim-landing .header-sign-in svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+body.rbim-landing *,
+
+body.rbim-landing *::before,
+body.rbim-landing *::after {
+  box-sizing: border-box;
+}
+
+/* â€”â€” Header â€”â€” */
+body.rbim-landing .rbim-landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  isolation: isolate;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  border-radius: 0;
+  min-height: 5.5rem;
+  background: linear-gradient(
+    100deg,
+    rgba(6, 26, 66, 0.62),
+    rgba(11, 47, 109, 0.58) 50%,
+    rgba(6, 26, 66, 0.62)
+  );
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow:
+    0 8px 22px rgba(0, 8, 40, 0.22),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  padding: 0;
+}
+
+body.rbim-landing .rbim-landing-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 9% 50%, rgba(245, 173, 60, 0.14), transparent 31%),
+    radial-gradient(ellipse at 92% 38%, rgba(86, 139, 232, 0.22), transparent 27%),
+    linear-gradient(115deg, rgba(255, 255, 255, 0.065), transparent 42%, rgba(255, 255, 255, 0.035));
+  pointer-events: none;
+}
+
+body.rbim-landing .rbim-landing-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    var(--rbim-bp-blue) 0 60%,
+    var(--rbim-bp-gold) 60% 85%,
+    var(--rbim-bp-red) 85% 100%
+  );
+}
+
+/* RBIM native shared container */
+body.rbim-landing .container-xl {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+}
+body.rbim-landing .rbim-landing-header .container-xl {
+  width: 100%;
+  max-width: 1320px;
+  min-height: 5.45rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+}
+
+body.rbim-landing .header-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 5.1rem;
+  font-weight: 800;
+  color: var(--rbim-bp-blue-deep);
+  text-decoration: none;
+  letter-spacing: -0.015em;
+}
+
+body.rbim-landing .header-brand img {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: radial-gradient(circle at 34% 26%, #ffffff 0%, #fbfcff 54%, #e5edff 100%);
+  border: 2px solid rgba(245, 173, 60, 0.78);
+  padding: 2px;
+  box-shadow:
+    0 6px 16px rgba(0, 26, 114, 0.2),
+    0 0 0 4px rgba(183, 208, 255, 0.1),
+    0 0 18px rgba(49, 92, 201, 0.2),
+    inset 0 1px 3px rgba(0, 56, 168, 0.12);
+  filter: drop-shadow(0 0 4px rgba(49, 92, 201, 0.24));
+  transition: box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+body.rbim-landing .header-brand:hover img,
+body.rbim-landing .header-brand:focus-visible img {
+  box-shadow:
+    0 7px 18px rgba(0, 26, 114, 0.24),
+    0 0 0 4px rgba(183, 208, 255, 0.16),
+    0 0 22px rgba(49, 92, 201, 0.28),
+    inset 0 1px 3px rgba(0, 56, 168, 0.12);
+  filter: drop-shadow(0 0 6px rgba(49, 92, 201, 0.32));
+}
+
+body.rbim-landing .header-brand-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+}
+
+body.rbim-landing .header-brand-name {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+body.rbim-landing .header-brand-tagline {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.65rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+
+body.rbim-landing .rbim-landing-nav {
+  align-items: center;
+  gap: 0.45rem;
+}
+
+body.rbim-landing .rbim-landing-header .navbar-nav {
+  padding: 0.32rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    0 6px 18px rgba(0, 8, 40, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.rbim-landing .rbim-landing-header .navbar-nav .nav-link {
+  min-height: 2.9rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.62rem 0.9rem;
+  border-radius: 0.72rem;
+  color: rgba(255, 255, 255, 0.84);
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+body.rbim-landing .rbim-landing-header .navbar-nav .nav-link:hover,
+body.rbim-landing .rbim-landing-header .navbar-nav .nav-link:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+body.rbim-landing .rbim-landing-header .navbar-nav .nav-link.is-active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 -2px 0 var(--rbim-cpd-gold);
+}
+
+body.rbim-landing .rbim-landing-header .btn.header-sign-in {
+  min-height: 2.9rem;
+  padding: 0.6rem 1.15rem;
+  border: 1px solid #d88a2f;
+  border-radius: 0.72rem;
+  background: linear-gradient(135deg, #fcd116 0%, #f5ad3c 62%, #ed9137 100%);
+  box-shadow: 0 5px 14px rgba(190, 111, 32, 0.24);
+  color: var(--rbim-cpd-navy);
+  font-size: 0.86rem;
+  font-weight: 800;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+body.rbim-landing .rbim-landing-header .btn.header-sign-in:hover,
+body.rbim-landing .rbim-landing-header .btn.header-sign-in:focus-visible {
+  background: linear-gradient(135deg, #f5ad3c 0%, #ed9137 68%, #dc7830 100%);
+  box-shadow: 0 7px 17px rgba(190, 111, 32, 0.3);
+  color: var(--rbim-cpd-navy);
+  transform: translateY(-1px);
+}
+
+body.rbim-landing .rbim-landing-header .btn.header-sign-in svg {
+  width: 1rem;
+  height: 1rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+
+/* RBIM native page grid — replaces framework grid utilities */
+body.rbim-landing .landing-hero-content,
+body.rbim-landing .landing-about-content > .row {
+  display: grid;
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+body.rbim-landing .landing-about-focus {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+body.rbim-landing .landing-about-focus > .col-md-4,
+body.rbim-landing .rbim-feature-grid > li {
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+body.rbim-landing .landing-features-content > .rbim-feature-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.7rem;
+}
+
+@media (min-width: 768px) {
+  body.rbim-landing .landing-about-focus {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  body.rbim-landing .landing-features-content > .rbim-feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
+  }
+}
+
+/* End native page grid */
+/* RBIM native responsive navigation */
+body.rbim-landing .rbim-landing-header > .container-xl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+body.rbim-landing .rbim-landing-nav {
+  display: flex;
+  margin-left: auto;
+}
+
+body.rbim-landing .rbim-landing-nav > ul {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin: 0;
+  list-style: none;
+}
+
+body.rbim-landing .navbar-toggler {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0.5rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+body.rbim-landing .navbar-toggler-icon {
+  display: block;
+  width: 1.35rem;
+  height: 1.35rem;
+  background: none;
+  position: relative;
+}
+
+body.rbim-landing .navbar-toggler-icon::before {
+  content: "☰";
+  position: absolute;
+  inset: -0.1rem 0 0;
+  color: #fff;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+@media (max-width: 767.98px) {
+  body.rbim-landing .navbar-toggler {
+    display: inline-flex;
+  }
+
+  body.rbim-landing .rbim-landing-nav {
+    display: none;
+    width: 100%;
+    margin: 0;
+  }
+
+  body.rbim-landing .rbim-landing-nav.is-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  body.rbim-landing .rbim-landing-nav > ul {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.35rem;
+  }
+}
+body.rbim-landing .navbar-toggler {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+body.rbim-landing .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+body.rbim-landing .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(245, 173, 60, 0.24);
+}
+
+/* â€”â€” Main sections â€”â€” */
+body.rbim-landing .auth-layout.is-landing,
+body.rbim-landing .brand-panel,
+body.rbim-landing .rbim-landing-main {
+  background: var(--rbim-landing-page-bg);
+}
+
+body.rbim-landing .rbim-landing-main {
+  flex: 1;
+}
+
+body.rbim-landing .landing-hero,
+body.rbim-landing .landing-page-section {
+  scroll-margin-top: var(--rbim-landing-header-offset, 5.5rem);
+}
+
+/* Full-viewport panels: home, about, key features (one screen each; scroll inside panel) */
+body.rbim-landing .landing-hero-page {
+  z-index: 1;
+  contain: paint;
+}
+
+body.rbim-landing .landing-about-page {
+  z-index: 2;
+}
+
+body.rbim-landing .landing-features-page {
+  z-index: 3;
+}
+
+body.rbim-landing .landing-hero-page,
+body.rbim-landing .landing-about-page,
+body.rbim-landing .landing-features-page {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  box-sizing: border-box;
+  height: calc(100dvh - var(--rbim-landing-header-offset, 5.5rem));
+  height: calc(100svh - var(--rbim-landing-header-offset, 5.5rem));
+  min-height: calc(100dvh - var(--rbim-landing-header-offset, 5.5rem));
+  min-height: calc(100svh - var(--rbim-landing-header-offset, 5.5rem));
+  max-height: calc(100dvh - var(--rbim-landing-header-offset, 5.5rem));
+  max-height: calc(100svh - var(--rbim-landing-header-offset, 5.5rem));
+  padding: 0;
+  overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background:
+    linear-gradient(118deg, rgba(255, 255, 255, 0.075), transparent 34%, rgba(255, 255, 255, 0.025) 68%, transparent),
+    radial-gradient(ellipse at 12% 10%, rgba(245, 173, 60, 0.13), transparent 36%),
+    radial-gradient(ellipse at 88% 86%, rgba(49, 92, 201, 0.24), transparent 46%),
+    linear-gradient(135deg, #001a72 0%, #00287a 52%, #00145c 100%);
+}
+
+body.rbim-landing .landing-panel-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: clamp(1rem, 2.5vw, 2rem) 0 clamp(1.25rem, 2.5vw, 2rem);
+}
+
+/* Home panel: fill the viewport (no large empty gaps) */
+body.rbim-landing .landing-hero-page .landing-panel-scroll {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0 0.55rem;
+  overflow: hidden;
+}
+
+body.rbim-landing .landing-hero-page .landing-panel-scroll > .container-xl {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+body.rbim-landing .landing-hero-page .landing-hero-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-items: flex-start;
+  column-gap: 0.35rem;
+  row-gap: 0.5rem;
+  margin-bottom: 0;
+}
+
+body.rbim-landing .landing-hero-page .brand-copy {
+  --hero-logo-size: clamp(108px, 13vw, 152px);
+  --hero-title-gap: clamp(0.65rem, 1.5vw, 1rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  padding-top: 0;
+  transform: translateY(clamp(-1.1rem, -1.4vh, -0.7rem));
+}
+
+body.rbim-landing .landing-hero-page .landing-hero-content > .landing-map-col {
+  height: auto;
+  align-self: center;
+}
+
+@media (min-width: 992px) {
+  body.rbim-landing .landing-hero-page .landing-hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, clamp(20.5rem, 56vmin, 38rem));
+    align-items: center;
+    column-gap: 0.5rem;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-hero-content > .brand-copy,
+  body.rbim-landing .landing-hero-page .landing-hero-content > .landing-map-col {
+    width: auto;
+    max-width: none;
+    flex: none;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  body.rbim-landing .landing-hero-page .brand-copy {
+    align-self: center;
+    justify-self: center;
+    width: min(100%, 36rem);
+    padding-right: clamp(0.5rem, 2vw, 1.5rem);
+    padding-top: 0;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-hero-content > .landing-map-col {
+    justify-self: start;
+    align-self: center;
+  }
+}
+
+body.rbim-landing .landing-hero-page .landing-title {
+  gap: var(--hero-title-gap);
+  margin-bottom: 0.4rem;
+}
+
+body.rbim-landing .landing-hero-page .landing-title h1 {
+  font-size: clamp(2.05rem, 4.25vw + 0.35rem, 3.45rem);
+  line-height: 1.14;
+}
+
+body.rbim-landing .landing-hero-page .landing-title-phrase {
+  display: block;
+  white-space: nowrap;
+  color: var(--rbim-cpd-gold);
+  text-shadow: 0 0 20px rgba(245, 173, 60, 0.16);
+}
+
+body.rbim-landing .landing-hero-page .landing-title-line2 {
+  display: block;
+  margin-top: 0.12em;
+  color: #ffffff;
+  font-size: 0.94em;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+body.rbim-landing .landing-hero-page .landing-title-line3 {
+  display: block;
+  color: #ffffff;
+  font-size: 0.94em;
+  line-height: 1.18;
+  white-space: nowrap;
+}
+
+body.rbim-landing .landing-hero-page .landing-title img {
+  width: var(--hero-logo-size);
+  height: var(--hero-logo-size);
+  padding: 5px;
+  border-width: 2px;
+  animation: rbim-hero-logo-float 3.8s ease-in-out infinite;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.32),
+    0 6px 16px rgba(245, 173, 60, 0.22);
+}
+
+@keyframes rbim-hero-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+body.rbim-landing .landing-hero-page .agency {
+  margin: 0;
+  margin-left: calc(var(--hero-logo-size) + var(--hero-title-gap));
+  max-width: calc(100% - var(--hero-logo-size) - var(--hero-title-gap));
+  font-size: clamp(0.82rem, 1.05vw, 0.98rem);
+  line-height: 1.45;
+  text-align: justify;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+
+@media (max-width: 575.98px) {
+  body.rbim-landing .landing-hero-page .landing-title-phrase,
+  body.rbim-landing .landing-hero-page .landing-title-line2,
+  body.rbim-landing .landing-hero-page .landing-title-line3 {
+    white-space: normal;
+  }
+}
+
+body.rbim-landing .landing-hero-page .landing-map-locations {
+  position: relative;
+  z-index: 0;
+  flex-shrink: 0;
+  margin: 0;
+}
+
+@media (min-width: 992px) {
+  body.rbim-landing .landing-hero-page .landing-map-locations {
+    margin-bottom: clamp(1.25rem, 3.5vh, 2rem);
+  }
+}
+
+@media (max-width: 991.98px) {
+  body.rbim-landing .landing-hero-page .landing-panel-scroll {
+    overflow-y: auto;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-panel-scroll > .container-xl {
+    height: auto;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-hero-content {
+    flex: none;
+  }
+}
+
+body.rbim-landing .landing-title {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.85rem, 2vw, 1.35rem);
+  margin-bottom: 1rem;
+}
+
+body.rbim-landing .landing-title img {
+  width: clamp(68px, 9vw, 96px);
+  height: clamp(68px, 9vw, 96px);
+  flex-shrink: 0;
+  border-radius: 50%;
+  object-fit: contain;
+  background: #fff;
+  padding: 4px;
+  border: 2px solid rgba(252, 209, 22, 0.65);
+  box-shadow: var(--rbim-shadow);
+}
+
+body.rbim-landing .landing-title h1 {
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+body.rbim-landing .landing-title-phrase {
+  display: block;
+  color: var(--rbim-cpd-gold);
+}
+
+body.rbim-landing .agency {
+  margin: 0;
+  max-width: 36rem;
+  font-size: clamp(0.92rem, 1.2vw, 1.05rem);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.55;
+}
+
+/* â€”â€” About â€”â€” */
+
+body.rbim-landing .rbim-landing-card-icon svg,
+body.rbim-landing .rbim-landing-feature-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body.rbim-landing .landing-about-eyebrow,
+body.rbim-landing .landing-features-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--rbim-cpd-gold);
+  margin-bottom: 0.5rem;
+}
+
+body.rbim-landing .landing-about-title {
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.85rem;
+  color: #ffffff;
+}
+
+body.rbim-landing .landing-about-title::after {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  height: 0.18rem;
+  margin: 0.55rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3974d8, #f5ad3c 52%, #c41e3a);
+}
+
+body.rbim-landing .landing-about-title span {
+  color: var(--rbim-cpd-gold);
+}
+
+body.rbim-landing .landing-description {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 40rem;
+  margin-bottom: 0;
+}
+
+@media (min-width: 992px) {
+  body.rbim-landing .landing-about-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+  }
+}
+
+body.rbim-landing .landing-about-intro {
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid rgba(245, 173, 60, 0.3);
+  border-left: 3px solid var(--rbim-cpd-gold);
+  border-radius: 0.9rem;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.07), rgba(0, 18, 68, 0.28));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+body.rbim-landing .rbim-landing-card {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.1), transparent 44%),
+    linear-gradient(145deg, rgba(0, 56, 168, 0.55), rgba(0, 15, 62, 0.94));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  height: 100%;
+  overflow: hidden;
+  backdrop-filter: blur(14px) saturate(125%);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  transition: transform 0.2s var(--rbim-ease), box-shadow 0.2s var(--rbim-ease);
+}
+
+body.rbim-landing .rbim-landing-card--red {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.09), transparent 48%),
+    linear-gradient(145deg, rgba(196, 30, 58, 0.44), rgba(0, 15, 62, 0.94));
+}
+
+body.rbim-landing .rbim-landing-card--gold {
+  background:
+    linear-gradient(125deg, rgba(255, 255, 255, 0.12), transparent 48%),
+    linear-gradient(145deg, rgba(245, 173, 60, 0.34), rgba(0, 15, 62, 0.94));
+}
+
+body.rbim-landing .rbim-landing-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 56, 168, 0.1);
+}
+
+body.rbim-landing .rbim-landing-card::before {
+  content: "";
+  display: block;
+  height: 3px;
+  background: var(--rbim-cpd-navy);
+}
+
+body.rbim-landing .rbim-landing-card--red::before {
+  background: var(--rbim-cpd-red);
+}
+
+body.rbim-landing .rbim-landing-card--gold::before {
+  background: var(--rbim-cpd-gold);
+}
+
+body.rbim-landing .rbim-landing-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+body.rbim-landing .rbim-landing-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.65rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--rbim-cpd-gold);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+body.rbim-landing .rbim-landing-card--red .rbim-landing-card-icon {
+  background: rgba(196, 30, 58, 0.2);
+  color: #ffd2d8;
+}
+
+body.rbim-landing .rbim-landing-card--gold .rbim-landing-card-icon {
+  background: rgba(245, 173, 60, 0.2);
+  color: #ffe0a2;
+}
+
+body.rbim-landing .rbim-landing-card-index {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+body.rbim-landing .rbim-landing-card h3 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 0.45rem;
+  color: #ffffff;
+}
+
+body.rbim-landing .rbim-landing-card p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+/* â€”â€” Features â€”â€” */
+
+body.rbim-landing .landing-features-title {
+  position: relative;
+  font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 0.55rem;
+  color: #ffffff;
+  text-align: center;
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.2);
+}
+
+body.rbim-landing .landing-features-title-accent {
+  color: #ffe0a2;
+  text-shadow: 0 0 18px rgba(245, 173, 60, 0.22);
+}
+
+body.rbim-landing .landing-features-title::after {
+  content: "";
+  display: block;
+  width: 3.25rem;
+  height: 0.18rem;
+  margin: 0.45rem auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3974d8, #f5ad3c 52%, #c41e3a);
+}
+
+body.rbim-landing .landing-features-eyebrow {
+  display: table;
+  margin: 0 auto 0.5rem;
+  padding: 0.32rem 0.75rem;
+  border: 1px solid rgba(245, 173, 60, 0.3);
+  border-radius: 999px;
+  background: rgba(245, 173, 60, 0.08);
+  color: #ffe0a2;
+  text-align: center;
+}
+
+body.rbim-landing .landing-features-description {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 42rem;
+  margin: 0 auto 1rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+body.rbim-landing .rbim-feature-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  row-gap: 0.7rem;
+}
+
+body.rbim-landing .rbim-feature-grid > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+  min-height: 7.25rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+  --feature-accent: #ffd166;
+  transition: border-color 0.18s ease;
+}
+
+body.rbim-landing .rbim-feature-grid > li:hover {
+  border-top-color: var(--feature-accent);
+}
+
+body.rbim-landing .rbim-feature-grid > li:hover .rbim-landing-feature-icon {
+  border-color: var(--feature-accent);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 768px) {
+  body.rbim-landing .rbim-feature-grid > li:nth-child(even) {
+    padding-left: 1.35rem;
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+  }
+}
+
+body.rbim-landing .rbim-feature-grid > li:nth-child(1) {
+  --feature-accent: #ffd166;
+}
+
+body.rbim-landing .rbim-feature-grid > li:nth-child(2) {
+  --feature-accent: #b7d0ff;
+}
+
+body.rbim-landing .rbim-feature-grid > li:nth-child(3) {
+  --feature-accent: #f0b4bd;
+}
+
+body.rbim-landing .rbim-feature-grid > li:nth-child(4) {
+  --feature-accent: #ffd166;
+}
+
+body.rbim-landing .rbim-feature-grid > li:nth-child(5) {
+  --feature-accent: #b7d0ff;
+}
+
+body.rbim-landing .rbim-feature-grid > li:nth-child(6) {
+  --feature-accent: #f0b4bd;
+}
+
+body.rbim-landing .rbim-feature-mark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  margin-bottom: 0.45rem;
+}
+
+body.rbim-landing .rbim-landing-feature-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--feature-accent, #b7ccff);
+}
+
+body.rbim-landing .feature-number {
+  margin: 0;
+  color: var(--feature-accent, #b7ccff);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+body.rbim-landing .feature-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+body.rbim-landing .feature-copy h3 {
+  margin: 0 0 0.3rem;
+  color: #ffffff;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+body.rbim-landing .feature-copy p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+body.rbim-landing .feature-context {
+  display: inline-block;
+  margin-top: 0.4rem;
+  color: var(--feature-accent, #b7ccff);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+/* â€”â€” Footer â€”â€” */
+body.rbim-landing .site-footer,
+body.rbim-landing .landing-panel-footer {
+  margin-top: auto;
+  padding: 1.25rem clamp(1rem, 4vw, 2rem);
+  background: #fff;
+  border-top: 1px solid var(--rbim-line);
+}
+
+body.rbim-landing .landing-panel-footer {
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+body.rbim-landing .landing-features-page .landing-panel-footer {
+  margin-top: 1rem;
+}
+
+body.rbim-landing.rbim-features-visible .landing-features-content {
+  padding-bottom: 6rem;
+}
+
+body.rbim-landing.rbim-features-visible .landing-features-page .landing-panel-footer {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1025;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: 0 1rem calc(0.75rem + env(safe-area-inset-bottom));
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.rbim-landing.rbim-features-visible .landing-features-page .site-footer::before {
+  height: 3px;
+  width: min(18rem, 58vw);
+  margin: 0 auto 0.38rem;
+  border-radius: 999px;
+  box-shadow: 0 0 14px rgba(245, 173, 60, 0.28);
+}
+
+body.rbim-landing.rbim-features-visible .landing-features-page .footer-copy {
+  gap: 0.25rem 0.75rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.45rem 1.1rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(circle at 12% 0%, rgba(49, 92, 201, 0.24), transparent 14rem),
+    linear-gradient(145deg, rgba(10, 34, 79, 0.92), rgba(3, 16, 48, 0.94));
+  box-shadow:
+    0 12px 30px rgba(0, 8, 40, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(18px) saturate(155%);
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+body.rbim-landing.rbim-features-visible .landing-features-page .footer-org {
+  padding: 0.18rem 0.58rem;
+  border: 1px solid rgba(245, 173, 60, 0.38);
+  border-radius: 999px;
+  background: rgba(245, 173, 60, 0.14);
+  color: #ffe7b5;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+body.rbim-landing.rbim-features-visible .landing-features-page .footer-year {
+  color: #d7e3ff;
+  font-weight: 800;
+}
+
+body.rbim-landing.rbim-features-visible .landing-features-page .footer-rights {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+body.rbim-landing .site-footer::before {
+  content: "";
+  display: block;
+  height: 3px;
+  margin: -1.25rem 0 1rem;
+  background: linear-gradient(
+    90deg,
+    var(--rbim-bp-blue) 0 60%,
+    var(--rbim-bp-gold) 60% 85%,
+    var(--rbim-bp-red) 85% 100%
+  );
+}
+
+body.rbim-landing .footer-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem 0.85rem;
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--rbim-muted);
+  font-weight: 600;
+}
+
+body.rbim-landing .footer-org {
+  color: var(--rbim-bp-blue-deep);
+  font-weight: 800;
+}
+
+/* â€”â€” Sign-in dialog â€”â€” */
+body.rbim-landing .signin-dialog {
+  padding: 0;
+  border: none;
+  border-radius: var(--rbim-landing-radius);
+  max-width: min(420px, calc(100vw - 2rem));
+  width: 100%;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.rbim-landing .signin-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+}
+
+body.rbim-landing .signin-dialog .auth-layout.is-signin {
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+}
+
+body.rbim-landing .signin-dialog .login-panel {
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+body.rbim-landing .signin-dialog .login-card {
+  position: relative;
+  padding: 1.75rem 1.5rem 1.5rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--rbim-landing-radius);
+  background:
+    radial-gradient(circle at 82% 12%, rgba(196, 30, 58, 0.1), transparent 13rem),
+    linear-gradient(145deg, rgba(24, 40, 90, 0.42), rgba(9, 21, 47, 0.52));
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.28);
+}
+
+body.rbim-landing .modal-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--rbim-line);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--rbim-muted);
+  cursor: pointer;
+}
+
+body.rbim-landing .modal-close:hover {
+  color: var(--rbim-ink);
+  border-color: #cbd5e1;
+}
+
+body.rbim-landing .modal-close svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+body.rbim-landing .login-logo img {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 0.75rem;
+  border: 2px solid rgba(252, 209, 22, 0.5);
+  animation: rbim-signin-logo-float 3.8s ease-in-out infinite;
+}
+
+@keyframes rbim-signin-logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+body.rbim-landing .login-kicker {
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--rbim-bp-blue);
+  margin-bottom: 0.35rem;
+}
+
+body.rbim-landing .signin-dialog #signin-title {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+body.rbim-landing .signin-dialog .subtitle {
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--rbim-muted);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+body.rbim-landing .signin-dialog .alert-error {
+  margin-bottom: 1rem;
+}
+
+body.rbim-landing .signin-dialog .form-group {
+  margin-bottom: 1rem;
+}
+
+body.rbim-landing .signin-dialog .form-group label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+body.rbim-landing .signin-dialog .input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+body.rbim-landing .signin-dialog .leading-icon {
+  position: absolute;
+  left: 0.75rem;
+  z-index: 2;
+  display: flex;
+  color: var(--rbim-muted);
+  pointer-events: none;
+}
+
+body.rbim-landing .signin-dialog .leading-icon svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.1;
+}
+
+body.rbim-landing .signin-dialog .input-wrap input.form-control {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  padding-left: 2.5rem;
+  padding-right: 2.75rem;
+}
+
+body.rbim-landing .signin-dialog .input-wrap input[type="password"]::-ms-reveal,
+body.rbim-landing .signin-dialog .input-wrap input[type="password"]::-ms-clear {
+  display: none;
+}
+
+body.rbim-landing .signin-dialog .input-wrap input[type="password"]::-webkit-textfield-decoration-container {
+  display: none;
+}
+
+body.rbim-landing .signin-dialog .trailing-btn {
+  position: absolute;
+  right: 0.35rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--rbim-muted);
+  cursor: pointer;
+  border-radius: 0.4rem;
+}
+
+body.rbim-landing .signin-dialog .password-toggle-btn {
+  overflow: hidden;
+}
+
+body.rbim-landing .signin-dialog .password-toggle-btn .eye-icon {
+  display: block;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex-shrink: 0;
+}
+
+body.rbim-landing .signin-dialog .password-toggle-btn .eye-path-hide {
+  display: none;
+}
+
+body.rbim-landing .signin-dialog .password-toggle-btn.is-revealed .eye-path-show {
+  display: none;
+}
+
+body.rbim-landing .signin-dialog .password-toggle-btn.is-revealed .eye-path-hide {
+  display: inline;
+}
+
+/* Hide browser-built password reveal so only RBIM toggle shows */
+body.rbim-landing .signin-dialog .input-wrap input[type="password"]::-ms-reveal,
+body.rbim-landing .signin-dialog .input-wrap input[type="password"]::-ms-clear {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body.rbim-landing .signin-dialog .input-wrap input[type="password"]::-webkit-textfield-decoration-container {
+  display: none;
+}
+
+body.rbim-landing .signin-dialog .trailing-btn:hover {
+  color: var(--rbim-bp-blue);
+  background: rgba(0, 56, 168, 0.06);
+}
+
+body.rbim-landing .signin-dialog .trailing-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2.1;
+  pointer-events: none;
+}
+
+body.rbim-landing .signin-dialog .form-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+body.rbim-landing .signin-dialog .forgot-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--rbim-bp-blue);
+  text-decoration: none;
+}
+
+body.rbim-landing .signin-dialog .forgot-link:hover {
+  text-decoration: underline;
+}
+
+body.rbim-landing .signin-dialog .btn-primary {
+  width: 100%;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+body.rbim-landing .signin-dialog .btn-primary svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+}
+
+@media (max-width: 991.98px) {
+  body.rbim-landing {
+    --rbim-landing-header-offset: 5.15rem;
+  }
+
+  body.rbim-landing .rbim-landing-header {
+    min-height: 5.15rem;
+  }
+
+  /* RBIM native shared container */
+body.rbim-landing .container-xl {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+}
+body.rbim-landing .rbim-landing-header .container-xl {
+    min-height: 5.05rem;
+  }
+
+  body.rbim-landing .header-brand {
+    min-height: 4.8rem;
+  }
+
+  body.rbim-landing .header-brand img {
+    width: 48px;
+    height: 48px;
+  }
+
+  body.rbim-landing .rbim-landing-nav {
+    width: 100%;
+  }
+
+  body.rbim-landing .rbim-landing-header .navbar-nav {
+    width: 100%;
+    margin-top: 0.65rem;
+    padding: 0.45rem;
+    border-color: rgba(255, 255, 255, 0.14);
+    background: rgba(6, 26, 66, 0.76);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: 0 8px 20px rgba(0, 8, 40, 0.32);
+  }
+
+  body.rbim-landing .rbim-landing-header .navbar-nav .nav-link,
+  body.rbim-landing .rbim-landing-header .btn.header-sign-in {
+    width: 100%;
+  }
+
+  body.rbim-landing .landing-hero-page,
+  body.rbim-landing .landing-about-page,
+  body.rbim-landing .landing-features-page {
+    height: auto;
+    min-height: calc(100dvh - var(--rbim-landing-header-offset));
+    max-height: none;
+  }
+
+  body.rbim-landing .landing-panel-scroll,
+  body.rbim-landing .landing-hero-page .landing-panel-scroll {
+    display: block;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding: 1.25rem 0 1.5rem;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-panel-scroll > .container-xl {
+    height: auto;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-hero-content {
+    display: block;
+  }
+
+  body.rbim-landing .landing-hero-page .brand-copy {
+    height: auto;
+    width: 100%;
+    max-width: none;
+    transform: none;
+    padding: 0;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-title {
+    max-width: 38rem;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-title h1 {
+    font-size: clamp(1.65rem, 6vw, 2.35rem);
+  }
+
+  body.rbim-landing .landing-hero-page .agency {
+    margin-left: 0;
+    max-width: 38rem;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-map-col {
+    margin-top: 1.25rem;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-map-card--hero {
+    width: min(100%, 34rem);
+  }
+
+  body.rbim-landing .landing-hero-page .landing-map-locations {
+    margin-top: 0.25rem;
+  }
+
+  body.rbim-landing .landing-about-page .landing-panel-scroll,
+  body.rbim-landing .landing-features-page .landing-panel-scroll {
+    overflow: visible;
+  }
+
+  body.rbim-landing .landing-about-content,
+  body.rbim-landing .landing-features-content {
+    padding-inline: 0.75rem;
+  }
+}
+
+@media (max-width: 575.98px) {
+  body.rbim-landing {
+    --rbim-landing-header-offset: 4.65rem;
+  }
+
+  body.rbim-landing .container-xl {
+    padding-inline: 0.85rem;
+  }
+
+  /* RBIM native shared container */
+body.rbim-landing .container-xl {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+}
+body.rbim-landing .rbim-landing-header .container-xl {
+    padding-inline: 0.75rem;
+  }
+
+  body.rbim-landing .rbim-landing-header {
+    min-height: 4.65rem;
+  }
+
+  /* RBIM native shared container */
+body.rbim-landing .container-xl {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 2.5vw, 2rem);
+}
+body.rbim-landing .rbim-landing-header .container-xl {
+    min-height: 4.55rem;
+  }
+
+  body.rbim-landing .header-brand {
+    gap: 0.5rem;
+    min-height: 4.25rem;
+  }
+
+  body.rbim-landing .header-brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  body.rbim-landing .header-brand-name {
+    font-size: 1rem;
+  }
+
+  body.rbim-landing .header-brand-tagline {
+    max-width: 15.5rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.035em;
+  }
+
+
+body.rbim-landing .navbar-toggler {
+    padding: 0.4rem 0.55rem;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-title {
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-title img {
+    --hero-logo-size: 68px;
+    width: 68px;
+    height: 68px;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-title h1 {
+    font-size: clamp(1.35rem, 7vw, 1.75rem);
+  }
+
+  body.rbim-landing .landing-hero-page .agency {
+    margin-top: 0.75rem;
+    font-size: 0.78rem;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-map-col {
+    margin-top: 1rem;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-map-card--hero {
+    width: 100%;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-map-frame {
+    max-width: 28rem;
+  }
+
+  body.rbim-landing .landing-map-locations {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.rbim-landing .landing-map-location-coordinates {
+    display: none;
+  }
+
+  body.rbim-landing .landing-about-content .row,
+  body.rbim-landing .landing-features-content .row {
+    column-gap: 0.75rem;
+  }
+
+  body.rbim-landing .rbim-feature-grid > li {
+    width: 100%;
+  }
+
+  body.rbim-landing .signin-dialog {
+    max-width: calc(100vw - 1.5rem);
+  }
+
+  body.rbim-landing .signin-dialog .login-card {
+    padding: 1.25rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body.rbim-landing .rbim-landing-card:hover,
+  body.rbim-landing .landing-map-location:hover {
+    transform: none;
+  }
+
+  body.rbim-landing .landing-hero-page .landing-title img {
+    animation: none;
+  }
+
+  body.rbim-landing .landing-hero-page .brand-copy {
+    transform: none;
+  }
+
+  body.rbim-landing .signin-dialog .login-logo img {
+    animation: none;
+  }
+}
+
+/* â€”â€” Reference-inspired finish â€”â€” */
+body.rbim-landing .rbim-landing-main {
+  overflow-x: hidden;
+}
+
+body.rbim-landing .landing-hero-page,
+body.rbim-landing .landing-about-page,
+body.rbim-landing .landing-features-page {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(245, 173, 60, 0.09), transparent 19rem),
+    radial-gradient(circle at 78% 72%, rgba(49, 92, 201, 0.18), transparent 28rem),
+    linear-gradient(135deg, #001966 0%, #002475 48%, #001350 100%);
+}
+
+body.rbim-landing .landing-hero-page::before,
+body.rbim-landing .landing-about-page::before,
+body.rbim-landing .landing-features-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.32;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.65), transparent 90%);
+}
+
+@media (min-width: 1200px) {
+  body.rbim-landing .landing-hero-page::after {
+    content: "";
+    position: absolute;
+    left: clamp(6rem, 10vw, 9rem);
+    bottom: clamp(6rem, 13vh, 8rem);
+    z-index: -1;
+    width: min(25vw, 22rem);
+    height: min(25vh, 13rem);
+    background: url("../img/landing-community-orange-silhouette.svg") left bottom / contain no-repeat;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+}
+
+body.rbim-landing .landing-hero-page .landing-title h1 {
+  text-shadow: 0 12px 28px rgba(0, 10, 50, 0.24);
+}
+
+body.rbim-landing .landing-hero-page .landing-map-card--hero {
+  border-radius: 1rem;
+}
+
+body.rbim-landing .landing-hero-page .landing-map-frame {
+  filter: drop-shadow(0 18px 30px rgba(0, 10, 54, 0.22));
+}
+
+body.rbim-landing .landing-about-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 0;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0;
+  text-align: center;
+  background: transparent;
+  box-shadow: none;
+}
+
+body.rbim-landing .landing-about-copy {
+  max-width: 58rem;
+}
+
+body.rbim-landing .landing-about-intro .landing-description {
+  max-width: 52rem;
+  margin-inline: auto;
+}
+
+body.rbim-landing .landing-about-card,
+body.rbim-landing .landing-about-card.rbim-landing-card--red,
+body.rbim-landing .landing-about-card.rbim-landing-card--gold {
+  border: 1px solid rgba(107, 149, 255, 0.42);
+  background: #002878;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 8, 40, 0.24);
+}
+
+body.rbim-landing .landing-about-card.rbim-landing-card--red {
+  border-color: rgba(232, 87, 108, 0.5);
+  background: #4a1838;
+}
+
+body.rbim-landing .landing-about-card.rbim-landing-card--gold {
+  border-color: rgba(245, 173, 60, 0.5);
+  background: #3a3018;
+}
+
+body.rbim-landing .landing-about-card:not(.rbim-landing-card--red):not(.rbim-landing-card--gold)::before {
+  height: 4px;
+  background: #4a7ae8;
+}
+
+body.rbim-landing .landing-about-card.rbim-landing-card--red::before {
+  height: 4px;
+  background: #ce1126;
+}
+
+body.rbim-landing .landing-about-card.rbim-landing-card--gold::before {
+  height: 4px;
+  background: #f5ad3c;
+}
+
+body.rbim-landing .landing-about-card:not(.rbim-landing-card--red):not(.rbim-landing-card--gold) .landing-about-card-icon {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #0038a8;
+  color: #fff;
+}
+
+body.rbim-landing .landing-about-card.rbim-landing-card--red .landing-about-card-icon {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: #ce1126;
+  color: #fff;
+}
+
+body.rbim-landing .landing-about-card.rbim-landing-card--gold .landing-about-card-icon {
+  border: 1px solid rgba(0, 26, 114, 0.15);
+  background: #f5ad3c;
+  color: #001a72;
+}
+
+body.rbim-landing .landing-about-card h3 {
+  font-size: 1.12rem;
+  letter-spacing: -0.02em;
+}
+
+body.rbim-landing .landing-about-card.rbim-landing-card--gold h3 {
+  color: #ffe8b8;
+}
+
+body.rbim-landing .landing-about-card .card-body {
+  padding: 1.15rem;
+}
+
+body.rbim-landing .landing-about-card-index {
+  padding: 0.28rem 0.55rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.18);
+  color: rgba(255, 255, 255, 0.88);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+}
+
+body.rbim-landing .landing-about-card {
+  min-height: 15.25rem;
+}
+
+body.rbim-landing .landing-about-card .card-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+body.rbim-landing .landing-about-card .rbim-landing-card-top {
+  margin-bottom: 0;
+}
+
+body.rbim-landing .landing-about-card p,
+body.rbim-landing .feature-copy p {
+  text-wrap: pretty;
+}
+
+@media (min-width: 992px) and (max-height: 800px) {
+  body.rbim-landing .landing-features-page .landing-panel-scroll {
+    padding: 1rem 0 0.5rem;
+  }
+
+  body.rbim-landing.rbim-features-visible .landing-features-content {
+    padding-bottom: 4rem;
+  }
+
+  body.rbim-landing .landing-features-page .rbim-feature-grid {
+    row-gap: 0.5rem;
+    row-gap: 0.5rem;
+  }
+
+  body.rbim-landing .landing-features-page .rbim-feature-grid > li {
+    min-height: 6.25rem;
+    padding-top: 0.65rem;
+  }
+
+  body.rbim-landing .landing-features-page .feature-number {
+    font-size: 1.25rem;
+  }
+
+  body.rbim-landing .landing-features-page .rbim-landing-feature-icon {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+
+  body.rbim-landing .landing-features-page .rbim-feature-mark {
+    margin-bottom: 0.5rem;
+  }
+
+  body.rbim-landing .landing-features-page .feature-copy h3 {
+    font-size: 1rem;
+  }
+
+  body.rbim-landing .landing-features-page .feature-copy p {
+    font-size: 0.82rem;
+  }
+
+  body.rbim-landing .landing-features-page .feature-context {
+    display: none;
+  }
+}
+
+body.rbim-landing .landing-about-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 34px rgba(0, 8, 40, 0.32);
+}
+
+body.rbim-landing .landing-about-card.rbim-landing-card--red:hover {
+  border-color: rgba(255, 130, 150, 0.65);
+}
+
+body.rbim-landing .landing-about-card.rbim-landing-card--gold:hover {
+  border-color: rgba(255, 200, 100, 0.65);
+}
+
+body.rbim-landing .landing-about-card:not(.rbim-landing-card--red):not(.rbim-landing-card--gold):hover {
+  border-color: rgba(140, 175, 255, 0.6);
+}
+
+body.rbim-landing .landing-about-focus > .col-md-4:nth-child(2) {
+  position: relative;
+  z-index: 1;
+}
+
+body.rbim-landing .landing-about-focus > .col-md-4:nth-child(2) h3 {
+  color: #ffd8de;
+}
+
+body.rbim-landing .landing-about-focus > .col-md-4:nth-child(2) .landing-about-card-index {
+  border-color: rgba(255, 180, 190, 0.35);
+  background: rgba(0, 0, 0, 0.22);
+  color: #ffd8de;
+}
+
+@media (min-width: 768px) {
+  body.rbim-landing .landing-about-focus > .col-md-4:nth-child(2) .landing-about-card {
+    transform: translateY(-0.55rem) scale(1.025);
+  }
+}
+
+body.rbim-landing .signin-dialog {
+  max-width: min(390px, calc(100vw - 2rem));
+  overflow: visible;
+  background: transparent;
+}
+
+body.rbim-landing .signin-dialog::backdrop {
+  background:
+    radial-gradient(circle at 50% 44%, rgba(196, 30, 58, 0.06), transparent 34rem),
+    rgba(0, 10, 48, 0.2);
+  backdrop-filter: blur(3px) saturate(125%);
+  -webkit-backdrop-filter: blur(3px) saturate(125%);
+}
+
+body.rbim-landing .signin-dialog .login-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 1.1rem;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(196, 30, 58, 0.04), transparent 45%),
+    radial-gradient(circle at 0% 100%, rgba(49, 92, 201, 0.1), transparent 52%),
+    linear-gradient(145deg, rgba(12, 42, 94, 0.86), rgba(4, 17, 48, 0.82));
+  backdrop-filter: blur(3px) saturate(125%);
+  -webkit-backdrop-filter: blur(3px) saturate(125%);
+  box-shadow:
+    0 32px 84px rgba(0, 5, 30, 0.48),
+    0 12px 30px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  color: #fff;
+}
+
+body.rbim-landing .signin-dialog .login-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--rbim-cpd-gold), #d8b55a 48%, var(--rbim-cpd-red));
+}
+
+body.rbim-landing .signin-dialog .modal-close {
+  z-index: 3;
+  border-color: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+body.rbim-landing .signin-dialog .modal-close:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+body.rbim-landing .signin-dialog .login-logo img {
+  width: 82px;
+  height: 82px;
+  margin-bottom: 0.55rem;
+  border: 3px solid rgba(245, 173, 60, 0.82);
+  box-shadow:
+    0 10px 26px rgba(0, 0, 0, 0.32),
+    0 0 0 6px rgba(255, 255, 255, 0.04);
+}
+
+body.rbim-landing .signin-dialog .login-kicker {
+  color: #f2d58c;
+}
+
+body.rbim-landing .signin-dialog #signin-title {
+  color: #fff;
+  font-size: 1.45rem;
+}
+
+body.rbim-landing .signin-dialog .subtitle {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+body.rbim-landing .signin-dialog .form-group label {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+body.rbim-landing .signin-dialog .leading-icon {
+  color: #e6a52f;
+}
+
+body.rbim-landing .signin-dialog .leading-icon svg,
+body.rbim-landing .signin-dialog .trailing-btn svg {
+  filter: drop-shadow(0 0 3px rgba(230, 165, 47, 0.32));
+}
+
+body.rbim-landing .signin-dialog .input-wrap input.form-control {
+  min-height: 3rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.09);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+body.rbim-landing .signin-dialog .input-wrap input.form-control::placeholder {
+  color: rgba(255, 255, 255, 0.48);
+}
+
+body.rbim-landing .signin-dialog .input-wrap input.form-control:focus {
+  border-color: rgba(245, 173, 60, 0.75);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 0 0 3px rgba(245, 173, 60, 0.12);
+}
+
+body.rbim-landing .signin-dialog .trailing-btn {
+  color: #e6a52f;
+}
+
+body.rbim-landing .signin-dialog .trailing-btn:hover {
+  background: rgba(255, 209, 102, 0.16);
+  color: #fff0c2;
+}
+
+body.rbim-landing .signin-dialog .forgot-link {
+  color: #f2d58c;
+}
+
+body.rbim-landing .signin-dialog .btn-primary {
+  min-height: 3rem;
+  border: 1px solid #b98f34;
+  background: linear-gradient(135deg, #0038a8 0%, #315cc9 100%);
+  box-shadow: 0 10px 24px rgba(0, 10, 48, 0.32);
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease,
+    color 0.18s ease;
+}
+
+body.rbim-landing .signin-dialog .btn-primary:hover,
+body.rbim-landing .signin-dialog .btn-primary:focus-visible {
+  border-color: #d88a2f;
+  background: linear-gradient(135deg, #1e3a8a 0%, var(--rbim-bp-blue) 68%, #2456c5 100%);
+  box-shadow: 0 12px 26px rgba(190, 111, 32, 0.3);
+  color: var(--rbim-cpd-navy);
+  transform: translateY(-2px);
+}
+
+/* Render fast: avoid expensive full-panel blur effects on low-power devices. */
+body.rbim-landing .rbim-landing-card,
+body.rbim-landing .landing-about-intro,
+body.rbim-landing .navbar-nav,
+body.rbim-landing .rbim-landing-header .navbar-nav {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+body.rbim-landing .rbim-landing-card {
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}

@@ -3,7 +3,8 @@
  * Dashboard HTML shell end (closes layout, KPI modal, scripts).
  */
 $dashboardIncludeMap = !empty($dashboardIncludeMap);
-$dashboardBarangayScripts = !empty($dashboardBarangayScripts);
+$dashboardIncludeBarangayPurokMap = !empty($dashboardIncludeBarangayPurokMap);
+$dashboardIncludeBarangayPurokPanel = !empty($dashboardIncludeBarangayPurokPanel);
 ?>
       </main>
     </div>
@@ -15,54 +16,6 @@ $dashboardBarangayScripts = !empty($dashboardBarangayScripts);
 
   <?php require __DIR__ . '/../scripts.php'; ?>
 
-  <?php if ($dashboardBarangayScripts): ?>
-    <script src="<?php echo htmlspecialchars($barangayLogoJs); ?>"></script>
-    <script>
-      if (window.bindBarangayLogoSingle) {
-        bindBarangayLogoSingle({
-          uploadUrl: <?php echo json_encode($barangayLogoUploadUrl); ?>,
-          barangayId: <?php echo (int) $barangayId; ?>,
-          onSuccess: function () { window.location.reload(); }
-        });
-      }
-    </script>
-    <script>
-      (function () {
-        var root = document.getElementById('rpt-fullscreen-root');
-        var button = document.getElementById('rpt-fullscreen-toggle');
-        if (!root || !button) return;
-        var enterIcon = button.querySelector('.topbar-fs-icon-enter');
-        var exitIcon = button.querySelector('.topbar-fs-icon-exit');
-        var label = button.querySelector('.topbar-fs-label');
-        function active() {
-          return document.fullscreenElement === root || document.webkitFullscreenElement === root;
-        }
-        function update() {
-          var isActive = active();
-          button.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-          button.setAttribute('aria-label', isActive ? 'Exit fullscreen' : 'Enter fullscreen');
-          button.title = isActive ? 'Exit fullscreen' : 'Fullscreen';
-          if (label) label.textContent = isActive ? 'Exit fullscreen' : 'Fullscreen';
-          if (enterIcon) enterIcon.hidden = isActive;
-          if (exitIcon) exitIcon.hidden = !isActive;
-        }
-        button.addEventListener('click', function () {
-          if (active()) {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-          } else if (root.requestFullscreen) {
-            root.requestFullscreen();
-          } else if (root.webkitRequestFullscreen) {
-            root.webkitRequestFullscreen();
-          }
-        });
-        document.addEventListener('fullscreenchange', update);
-        document.addEventListener('webkitfullscreenchange', update);
-        update();
-      })();
-    </script>
-  <?php endif; ?>
-
   <?php if ($dashboardIncludeMap): ?>
     <script>
       window.RBIM_SIQUIJOR_GEOJSON = <?php echo $mapGeoJsonInline; ?>;
@@ -70,6 +23,26 @@ $dashboardBarangayScripts = !empty($dashboardBarangayScripts);
     </script>
     <script src="<?php echo htmlspecialchars($mapLeafletJs); ?>"></script>
     <script src="<?php echo htmlspecialchars($mapJs); ?>"></script>
+  <?php endif; ?>
+
+  <?php if ($dashboardIncludeBarangayPurokMap): ?>
+    <script>
+      window.RBIM_BARANGAY_PUROK_BOUNDARY = <?php echo $barangayPurokMapGeoJsonInline; ?>;
+      window.RBIM_BARANGAY_PUROK_STREETS = <?php echo $barangayPurokStreetsInline ?? '[]'; ?>;
+      window.RBIM_BARANGAY_PUROK_LIST = <?php echo $barangayPurokListInline ?? '[]'; ?>;
+      window.RBIM_BARANGAY_MAP_STATS = <?php echo $barangayMapStatsInline ?? '{"puroks":0,"households":0,"residents":0}'; ?>;
+      window.RBIM_BARANGAY_MAP_VIEW = <?php echo $barangayMapViewInline ?? '{"lat":9.2,"lng":123.5,"zoom":17}'; ?>;
+    </script>
+    <script src="<?php echo htmlspecialchars($mapLeafletJs); ?>"></script>
+    <script src="<?php echo htmlspecialchars($barangayPurokMapJs); ?>"></script>
+  <?php endif; ?>
+
+  <?php if ($dashboardIncludeBarangayPurokPanel): ?>
+    <script>
+      window.RBIM_BARANGAY_PUROK_LIST = <?php echo $barangayPurokListInline ?? '[]'; ?>;
+      window.RBIM_BARANGAY_MAP_STATS = <?php echo $barangayMapStatsInline ?? '{"puroks":0,"households":0,"residents":0}'; ?>;
+    </script>
+    <script src="<?php echo htmlspecialchars($barangayPurokPanelJs); ?>"></script>
   <?php endif; ?>
 
   <?php if (!empty($kpiModalPayload)): ?>

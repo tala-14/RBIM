@@ -1,0 +1,1154 @@
+/**
+ * RBIM Admin Sidebar — Authoritative Stylesheet
+ * Unified sidebar design for Super Admin, Municipality Admin, and Barangay Admin.
+ * Load AFTER all other stylesheets that may contain sidebar rules.
+ */
+
+/* ==========================================================
+   1. RBIM Branding and Design Tokens
+   ========================================================== */
+
+:root {
+  --rbim-sidebar-navy: #001a72;
+  --rbim-sidebar-blue: #0038a8;
+  --rbim-sidebar-deep-blue: #00287a;
+  --rbim-sidebar-red: #ce1126;
+  --rbim-sidebar-gold: #fcd116;
+  --rbim-sidebar-white: #ffffff;
+  --rbim-sidebar-neutral: #f4f6fa;
+  --rbim-sidebar-text: #263248;
+  --rbim-sidebar-w: 260px;
+  --rbim-sidebar-collapsed-w: 76px;
+  --rbim-sidebar-topbar-h: 68px;
+  --rbim-sidebar-radius: 10px;
+  --rbim-sidebar-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================
+   2. Sidebar Container
+   ========================================================== */
+
+html, body {
+  overflow-x: hidden;
+  touch-action: pan-y;
+  overscroll-behavior-x: none;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rbim-sidebar-w);
+  overflow: hidden;
+  overflow-x: hidden;
+  touch-action: pan-y;
+  overscroll-behavior-x: contain;
+  border-right: 1px solid rgba(0, 26, 114, 0.08);
+  background: #FFFFFF;
+  color: #263248;
+  display: flex;
+  flex-direction: column;
+  z-index: 40;
+  transition: transform 0.3s var(--rbim-sidebar-ease), width 0.3s var(--rbim-sidebar-ease);
+}
+
+.sidebar.open {
+  transform: translateX(0);
+}
+
+.sidebar.collapsed {
+  width: var(--rbim-sidebar-collapsed-w);
+}
+
+/* ==========================================================
+   3. Logo and Branding Area
+   ========================================================== */
+
+.sidebar-brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex: 0 0 auto;
+  padding: 1.15rem 1rem 1.05rem;
+  overflow-x: hidden;
+  border-bottom: 1px solid rgba(0, 26, 114, 0.08);
+  background: #F4F6FA;
+}
+
+.sidebar-brand img {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: var(--rbim-sidebar-white);
+  border: 1px solid rgba(0, 26, 114, 0.15);
+}
+
+.sidebar-brand img.sidebar-brand-logo--seal {
+  border-radius: 50%;
+  object-fit: contain;
+  background: transparent;
+}
+
+.sidebar-brand-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.sidebar-brand-text strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #001A72;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sidebar-brand-text span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: rgba(0, 26, 114, 0.55);
+  margin-top: 0.15rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ==========================================================
+   4. Section Labels
+   ========================================================== */
+
+.nav-label {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #001A72;
+  padding: 0;
+  margin: 1.25rem 1rem 0.5rem;
+  border-bottom: 1px solid rgba(0, 26, 114, 0.08);
+  cursor: default;
+}
+
+.nav-label--overview,
+.nav-label--barangay,
+.nav-label--households,
+.nav-label--tools {
+  display: block;
+  margin: 1.25rem 1rem 0.5rem;
+  padding: 0 0 0.5rem;
+  border-bottom: 1px solid rgba(0, 26, 114, 0.08);
+  background: none;
+  border-radius: 0;
+  color: #001A72;
+  cursor: default;
+}
+
+.nav-label-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  color: #001A72;
+}
+
+.nav-label--overview .nav-label-icon { color: #001A72; }
+.nav-label--barangay .nav-label-icon { color: #001A72; }
+.nav-label--tools .nav-label-icon { color: #001A72; }
+
+/* ==========================================================
+   5. Navigation Layout
+   ========================================================== */
+
+.sidebar-nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0.85rem 0.6rem;
+  overflow-x: hidden;
+  overflow-y: auto;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  scrollbar-color: transparent transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar:horizontal {
+  display: none;
+  height: 0;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 0;
+}
+
+.sidebar-nav-bottom {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  max-width: 100%;
+  overflow-x: hidden;
+  touch-action: pan-y;
+}
+
+.sidebar-nav-bottom--brgy-logo {
+  overflow-x: hidden;
+  overflow-y: visible;
+  touch-action: pan-y;
+}
+
+.sidebar-nav-bottom--brgy-logo .nav-link--button {
+  width: auto;
+  max-width: 100%;
+  overflow-x: hidden;
+  white-space: normal;
+}
+
+.sidebar-nav-bottom::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+.sidebar-nav-bottom::-webkit-scrollbar:horizontal {
+  display: none;
+  height: 0;
+}
+
+.sidebar-nav-bottom--brgy-logo::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  background: transparent;
+}
+
+.sidebar-nav-bottom--brgy-logo::-webkit-scrollbar:horizontal {
+  display: none;
+  height: 0;
+}
+
+/* Layout Overflow Safeguards — clamp every layout wrapper so no element
+   can scroll horizontally and trigger sideways drag on the page. */
+.app {
+  overflow-x: hidden;
+}
+
+/* Prevent horizontal scrolling in the content area. .content sets
+   overflow-y: auto in dashboard.css which implies overflow-x: auto;
+   we must explicitly clamp it to stop sideways drag/scroll. */
+.content {
+  overflow-x: hidden;
+}
+
+/* Belt-and-suspenders: .main is the flex wrapper around .content.
+   Keep it from scrolling horizontally too. Ensure content starts
+   after the sidebar on all pages that load dashboard.css. */
+.main {
+  overflow-x: hidden;
+  margin-left: var(--sidebar-w);
+}
+
+/* Restore natural document scrolling on pages that do not load
+   rbim-admin-scroll.css (e.g. barangay/statistics.php).
+   CSS spec: overflow-x:hidden forces overflow-y:auto, trapping the
+   scrollport inside .main/.content so the page cannot be scrolled.
+   overflow:clip does NOT force the other axis, so horizontal overflow
+   is still clipped while the document scrolls normally. */
+@supports (overflow: clip) {
+  html {
+    overflow-x: clip;
+    overflow-y: auto;
+  }
+
+  body {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .app,
+  .main,
+  .content {
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+}
+
+/* ==========================================================
+   5b. Table Scroll Containment
+   ========================================================== */
+
+/* Consistent horizontal scrolling across table systems.
+   dashboard-shared.css provides this on the Dashboard page;
+   admin-sidebar.css extends it to all Barangay Admin pages. */
+.table-wrap,
+.reg-table-wrap,
+.hh-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.table-wrap::-webkit-scrollbar,
+.reg-table-wrap::-webkit-scrollbar,
+.hh-table-wrap::-webkit-scrollbar {
+  height: 7px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb,
+.reg-table-wrap::-webkit-scrollbar-thumb,
+.hh-table-wrap::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+/* ==========================================================
+   5b. Toolbar Flex Wrap
+   ========================================================== */
+
+/* Prevent filter and action toolbars from overflowing horizontally
+   on narrow screens by letting their children wrap to the next line. */
+.mgmt-toolbar {
+  flex-wrap: wrap;
+}
+
+/* ==========================================================
+   6. Inactive Navigation Buttons
+   ========================================================== */
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.68rem 0.85rem 0.68rem 1rem;
+  border-radius: var(--rbim-sidebar-radius);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #263248;
+  background: transparent;
+  border: 1px solid rgba(0, 26, 114, 0.08);
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  margin-bottom: 0.12rem;
+}
+
+.nav-link svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  opacity: 0.95;
+}
+
+/* ==========================================================
+   7. Active Navigation Buttons
+   ========================================================== */
+
+.nav-link.active {
+  background: #0038A8;
+  border-left: 3px solid #FCD116;
+  border-radius: var(--rbim-sidebar-radius);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.nav-link.active svg {
+  color: #FFFFFF;
+  opacity: 1;
+}
+
+/* ==========================================================
+   8. Hover and Focus States
+   ========================================================== */
+
+.nav-link:hover {
+  background: rgba(0, 26, 114, 0.05);
+  border-color: rgba(0, 26, 114, 0.18);
+  color: #001A72;
+  transform: translateX(2px);
+}
+
+.nav-link.active:hover {
+  background: #0038A8;
+  border-left: 3px solid #FCD116;
+  border-radius: var(--rbim-sidebar-radius);
+  color: #FFFFFF;
+  font-weight: 700;
+  box-shadow: none;
+  transform: none;
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid #FCD116;
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   9. Navigation Icons
+   ========================================================== */
+
+/* Icon styling is defined within .nav-link svg above.
+   Additional icon-specific overrides go here if needed. */
+
+/* ==========================================================
+   10. Sidebar Footer
+   ========================================================== */
+
+.sidebar-footer {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================================
+   11. Logout Button
+   ========================================================== */
+
+.sidebar-footer .logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.65rem;
+  border-radius: var(--rbim-sidebar-radius);
+  border: 1px solid rgba(206, 17, 38, 0.35);
+  background: rgba(206, 17, 38, 0.1);
+  color: var(--rbim-sidebar-white);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.sidebar-footer .logout:hover {
+  background: var(--rbim-sidebar-red);
+  border-color: #a50e1f;
+  color: var(--rbim-sidebar-white);
+}
+
+.sidebar-footer .logout:focus-visible {
+  outline: 2px solid var(--rbim-sidebar-gold);
+  outline-offset: 2px;
+}
+
+.sidebar-footer .logout svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ==========================================================
+   12. Sidebar Toggle
+   ========================================================== */
+
+.menu-btn.sidebar-toggle {
+  display: inline-flex;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: var(--rbim-sidebar-blue);
+  color: var(--rbim-sidebar-white);
+  box-shadow: none;
+  border-radius: var(--rbim-sidebar-radius);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.menu-btn.sidebar-toggle::before,
+.menu-btn.sidebar-toggle::after {
+  content: none;
+  display: none;
+}
+
+.menu-btn.sidebar-toggle .menu-btn-icon {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.menu-btn.sidebar-toggle:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: var(--rbim-sidebar-deep-blue);
+  box-shadow: none;
+  transform: none;
+  color: var(--rbim-sidebar-white);
+}
+
+.menu-btn.sidebar-toggle:focus-visible {
+  outline: 2px solid var(--rbim-sidebar-gold);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   13. Collapsed Sidebar
+   ========================================================== */
+
+.sidebar.collapsed .sidebar-brand {
+  justify-content: center;
+  padding-right: 0.6rem;
+  padding-left: 0.6rem;
+}
+
+.sidebar.collapsed .sidebar-brand-logo {
+  display: none;
+}
+
+.sidebar.collapsed .menu-btn.sidebar-toggle {
+  margin-left: 0;
+}
+
+.sidebar.collapsed .sidebar-brand-text,
+.sidebar.collapsed .nav-label {
+  display: none;
+}
+
+.sidebar.collapsed .sidebar-nav {
+  padding-right: 0.6rem;
+  padding-left: 0.6rem;
+}
+
+.sidebar.collapsed .nav-link {
+  justify-content: center;
+  gap: 0;
+  padding: 0.68rem 0.6rem;
+  font-size: 0;
+}
+
+.sidebar.collapsed .nav-link svg {
+  opacity: 1;
+}
+
+.sidebar.collapsed .nav-link.active svg {
+  color: var(--rbim-sidebar-gold);
+}
+
+/* ==========================================================
+   14. Responsive Behavior
+   ========================================================== */
+
+@media (max-width: 1024px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.15);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main {
+    margin-left: 0;
+  }
+
+  .main.sidebar-collapsed {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar-brand {
+    padding: 1rem 0.85rem;
+  }
+
+  .sidebar-brand-text strong {
+    font-size: 0.95rem;
+  }
+
+  .nav-label {
+    font-size: 0.64rem;
+    padding: 0.7rem 0.55rem 0.35rem;
+  }
+
+  .nav-link {
+    padding: 0.62rem 0.55rem 0.62rem 0.85rem;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 390px) {
+  .sidebar-brand {
+    padding: 0.95rem 0.75rem;
+  }
+
+  .sidebar-brand-text strong {
+    font-size: 0.9rem;
+  }
+
+  .nav-label {
+    font-size: 0.62rem;
+    padding: 0.65rem 0.5rem 0.3rem;
+  }
+
+  .nav-link {
+    padding: 0.58rem 0.5rem 0.58rem 0.75rem;
+    font-size: 0.78rem;
+  }
+}
+
+/* ==========================================================
+   15. Reduced-Motion Accessibility
+   ========================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .sidebar,
+  .nav-link,
+  .menu-btn.sidebar-toggle,
+  .sidebar-footer .logout {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    transition-delay: 0s;
+    animation-delay: 0s;
+  }
+
+  .nav-link:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   16. Topbar Safeguards
+   ========================================================== */
+
+/* Keep the logout button visible even when the page heading is long. */
+.topbar-right {
+  flex-shrink: 0;
+}
+
+/* Prevent long page headings from pushing the logout button off-screen. */
+.page-heading h1 {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Logout — RBIM red (all admin roles; loads after role dashboard CSS) */
+.topbar-logout-btn {
+  border: 1px solid #a50e1f;
+  background: #ce1126;
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(165, 14, 31, 0.22);
+}
+
+.topbar-logout-btn:hover {
+  border-color: #a50e1f;
+  background: #a50e1f;
+  color: #fff;
+  box-shadow: 0 3px 10px rgba(165, 14, 31, 0.28);
+}
+
+.topbar-logout-btn:active {
+  background: #8c0c1a;
+  border-color: #8c0c1a;
+}
+
+.topbar-logout-btn:focus-visible {
+  outline: 2px solid #fcd116;
+  outline-offset: 2px;
+}
+
+.sidebar-footer .logout {
+  border-color: #a50e1f;
+  background: #ce1126;
+}
+
+.sidebar-footer .logout:hover {
+  background: #a50e1f;
+  border-color: #a50e1f;
+}
+
+.sidebar-footer .logout:active {
+  background: #8c0c1a;
+  border-color: #8c0c1a;
+}
+
+.user-menu-logout {
+  color: #a50e1f;
+}
+
+.user-menu-logout:hover {
+  background: #fde8eb;
+  color: #a50e1f;
+}
+
+/* ==========================================================
+   17. Right-Side Overflow Corrections
+   ========================================================== */
+
+/* Allow .content to shrink below its min-content size as a flex child.
+   Prevents content from being pushed beyond the right viewport edge. */
+.content {
+  min-width: 0;
+}
+
+/* On narrow screens, allow selects and search fields to shrink below
+   their fixed min-widths so toolbars and filter bars do not overflow
+   the right edge of the viewport. */
+@media (max-width: 640px) {
+  .mgmt-select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .cm-barangay-stats-page .cm-barangay-filter .mgmt-select {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .household-registry-page .reg-search-bar {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .residents-search-field {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .residents-filter-field {
+    min-width: 0;
+  }
+}
+
+/* ==========================================================
+   18. Barangay Admin shell — sidebar + header (reference layout)
+   ========================================================== */
+
+body.rbim-barangay-dashboard {
+  --rbim-sidebar-topbar-h: 76px;
+}
+
+.sidebar--brgy-admin {
+  --rbim-brgy-portal-bar: #001a72;
+  --rbim-brgy-shell-surface: #e8f0ff;
+  background: var(--rbim-brgy-shell-surface);
+  border-right-color: rgba(0, 56, 168, 0.08);
+}
+
+.sidebar--brgy-admin .sidebar-brand {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: var(--rbim-sidebar-topbar-h);
+  height: var(--rbim-sidebar-topbar-h);
+  padding: 0.45rem 0.65rem 0.45rem 0.85rem;
+  gap: 0.55rem;
+  overflow: hidden;
+  background: var(--rbim-brgy-portal-bar);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.sidebar--brgy-admin .sidebar-brand img {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  border-color: rgba(255, 255, 255, 0.35);
+  background: #fff;
+}
+
+.sidebar--brgy-admin .sidebar-brand-text strong {
+  color: #fff;
+  font-size: 0.94rem;
+  line-height: 1.15;
+}
+
+.sidebar--brgy-admin .sidebar-brand-text span {
+  color: rgba(255, 255, 255, 0.88);
+  margin-top: 0.08rem;
+  font-size: 0.625rem;
+  font-weight: 650;
+  line-height: 1.18;
+  letter-spacing: 0.015em;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+.sidebar--brgy-admin::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+  height: min(248px, 48vh);
+  pointer-events: none;
+  opacity: 1;
+  background:
+    radial-gradient(ellipse 88% 52% at 50% 100%, rgba(0, 56, 168, 0.07) 0%, rgba(0, 26, 114, 0.02) 52%, transparent 78%),
+    url("../img/admin-sidebar-community-silhouette.svg") center bottom / min(336px, 112%) auto no-repeat;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 64%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 64%, transparent 100%);
+}
+
+.sidebar--brgy-admin .sidebar-nav {
+  padding-bottom: 6.5rem;
+}
+
+.sidebar--brgy-admin > .sidebar-brand,
+.sidebar--brgy-admin > .sidebar-nav {
+  position: relative;
+  z-index: 1;
+}
+
+.sidebar.collapsed.sidebar--brgy-admin::before {
+  height: min(188px, 40vh);
+  opacity: 0.92;
+  background:
+    radial-gradient(ellipse 88% 52% at 50% 100%, rgba(0, 56, 168, 0.06) 0%, transparent 72%),
+    url("../img/admin-sidebar-community-silhouette.svg") center bottom / min(272px, 124%) auto no-repeat;
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 56%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 0%, #000 56%, transparent 100%);
+}
+
+.sidebar.collapsed.sidebar--brgy-admin .sidebar-nav {
+  padding-bottom: 4.5rem;
+}
+
+.topbar.topbar--brgy-admin {
+  position: sticky;
+  overflow: hidden;
+  height: var(--rbim-sidebar-topbar-h);
+  min-height: var(--rbim-sidebar-topbar-h);
+  background: var(--rbim-brgy-portal-bar, #001a72);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.topbar.topbar--brgy-admin .topbar-left,
+.topbar.topbar--brgy-admin .topbar-right {
+  position: relative;
+  z-index: 1;
+}
+
+.topbar.topbar--brgy-admin .page-heading h1 {
+  color: #fff;
+}
+
+.topbar.topbar--brgy-admin .page-subheading {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.topbar.topbar--brgy-admin .page-heading-icon {
+  background: #fff;
+}
+
+.topbar.topbar--brgy-admin .page-heading-icon svg {
+  stroke: #001a72;
+}
+
+.topbar.topbar--brgy-admin .topbar-back,
+.topbar.topbar--brgy-admin .topbar-fullscreen-btn,
+.topbar.topbar--brgy-admin .topbar-cross-graph-btn,
+.topbar.topbar--brgy-admin .user-menu-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+.topbar.topbar--brgy-admin .topbar-back:hover,
+.topbar.topbar--brgy-admin .topbar-fullscreen-btn:hover,
+.topbar.topbar--brgy-admin .topbar-cross-graph-btn:hover,
+.topbar.topbar--brgy-admin .user-menu-toggle:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+.topbar.topbar--brgy-admin .topbar-back svg,
+.topbar.topbar--brgy-admin .topbar-fullscreen-btn svg,
+.topbar.topbar--brgy-admin .topbar-cross-graph-btn svg,
+.topbar.topbar--brgy-admin .user-menu-toggle svg {
+  stroke: #fff;
+}
+
+.topbar.topbar--brgy-admin .topbar-logout-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-left: 0.5rem;
+  padding: 0 1rem;
+  min-height: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 10px;
+  background: #e31b23;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.topbar.topbar--brgy-admin .topbar-logout-btn::before {
+  content: "";
+  position: absolute;
+  left: -0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 30px;
+  background: rgba(255, 255, 255, 0.4);
+  pointer-events: none;
+}
+
+.topbar.topbar--brgy-admin .topbar-logout-btn svg {
+  width: 17px;
+  height: 17px;
+  stroke: #fff;
+  opacity: 1;
+}
+
+.topbar.topbar--brgy-admin .topbar-logout-btn:hover {
+  background: #ce1126;
+  border: none;
+  color: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+}
+
+.topbar.topbar--brgy-admin .topbar-logout-btn:active {
+  background: #b91820;
+  border: none;
+  color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.topbar.topbar--brgy-admin .topbar-logout-btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.95);
+  outline-offset: 2px;
+}
+
+.topbar.topbar--brgy-admin .topbar-brgy-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-right: 0.15rem;
+}
+
+.topbar.topbar--brgy-admin .topbar-notify-btn {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.topbar.topbar--brgy-admin .topbar-notify-btn:hover,
+.topbar.topbar--brgy-admin .topbar-notify-btn:focus-visible {
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+}
+
+.topbar.topbar--brgy-admin .topbar-notify-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topbar.topbar--brgy-admin .topbar-notify-badge {
+  position: absolute;
+  top: 8px;
+  right: 9px;
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid #001a72;
+  border-radius: 50%;
+  background: #f97316;
+}
+
+.topbar.topbar--brgy-admin .topbar-brgy-actions .user-menu-toggle {
+  gap: 0.6rem;
+  padding: 0.2rem 0.35rem 0.2rem 0.15rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+}
+
+.topbar.topbar--brgy-admin .topbar-brgy-actions .user-menu-toggle:hover,
+.topbar.topbar--brgy-admin .topbar-brgy-actions .user-menu.open .user-menu-toggle {
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  box-shadow: none;
+}
+
+.topbar.topbar--brgy-admin .user-avatar--brgy-logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 3px;
+  background: #fff;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+
+.topbar.topbar--brgy-admin .user-avatar--brgy-logo .topbar-brgy-logo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.topbar.topbar--brgy-admin .user-avatar--profile {
+  width: 38px;
+  height: 38px;
+  background: #fff;
+  color: #0038a8;
+}
+
+.topbar.topbar--brgy-admin .user-avatar--profile .user-avatar-icon {
+  width: 19px;
+  height: 19px;
+  stroke: #0038a8;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topbar.topbar--brgy-admin .topbar-brgy-actions .user-meta strong {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.topbar.topbar--brgy-admin .topbar-brgy-actions .user-meta > span {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  line-height: 1.25;
+}
+
+.topbar.topbar--brgy-admin .topbar-brgy-actions .user-menu-chevron {
+  color: rgba(255, 255, 255, 0.9);
+  margin-left: 0.05rem;
+}
+
+.sidebar--brgy-admin .nav-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1.15rem 1rem 0.5rem;
+  padding: 0;
+  border: none;
+  border-bottom: none;
+  border-radius: 0;
+  background: none;
+  color: #d58b12;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.sidebar--brgy-admin .nav-label::before {
+  content: "";
+  flex-shrink: 0;
+  width: 4px;
+  height: 1.05em;
+  min-height: 15px;
+  border-radius: 2px;
+  background: #f5ad3c;
+}
+
+.sidebar--brgy-admin .nav-label--overview {
+  margin-top: 0.4rem;
+}
+
+.sidebar--brgy-admin .nav-label .nav-label-icon {
+  color: #d58b12;
+}
+
+.sidebar--brgy-admin .sidebar-nav-bottom--brgy-logo,
+.sidebar--brgy-admin .sidebar-nav-admin {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.sidebar--brgy-admin .menu-btn.sidebar-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  box-shadow: none;
+}
+
+.sidebar--brgy-admin .menu-btn.sidebar-toggle:hover,
+.sidebar--brgy-admin .menu-btn.sidebar-toggle:active,
+.sidebar--brgy-admin .menu-btn.sidebar-toggle[aria-expanded="true"] {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.sidebar--brgy-admin .menu-btn.sidebar-toggle:focus-visible {
+  outline: 2px solid #fcd116;
+  outline-offset: 2px;
+}
+
+.sidebar--brgy-admin .menu-btn.sidebar-toggle .menu-btn-icon path {
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+}

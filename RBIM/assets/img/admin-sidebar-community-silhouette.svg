@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" fill="none" aria-hidden="true">
+  <defs>
+    <linearGradient id="rbimFigure" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0%" stop-color="#6E94CC"/>
+      <stop offset="46%" stop-color="#3D6299"/>
+      <stop offset="100%" stop-color="#001A72"/>
+    </linearGradient>
+    <radialGradient id="rbimWarmLift" gradientUnits="userSpaceOnUse" cx="300" cy="118" r="200">
+      <stop offset="0%" stop-color="#FCD116" stop-opacity="0.09"/>
+      <stop offset="42%" stop-color="#0038A8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#001A72" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="rbimGroundShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <symbol id="rbim-person" viewBox="0 0 166 248">
+      <circle cx="83" cy="74" r="23"/>
+      <path d="M53 119c-13 8-20 23-23 42l-10 67c-2 14 8 22 20 18l11-4 7 61h27l7-59 8 59h27l5-62 12 4c12 4 22-4 20-18l-10-66c-3-19-11-34-24-42l-17-10H69z"/>
+    </symbol>
+  </defs>
+  <ellipse cx="298" cy="172" rx="268" ry="138" fill="url(#rbimWarmLift)"/>
+  <ellipse cx="286" cy="272" rx="212" ry="18" fill="#001A72" fill-opacity="0.11" filter="url(#rbimGroundShadow)"/>
+  <g transform="translate(0 262) skewY(-4)" opacity="0.16">
+    <rect width="640" height="5" fill="#0038A8"/>
+    <rect y="5" width="640" height="4" fill="#FCD116"/>
+    <rect y="9" width="640" height="4" fill="#CE1126"/>
+  </g>
+  <path
+    fill="#AFC0D6"
+    fill-opacity="0.38"
+    d="M0 254c62-14 118-3 176 4 66 8 114-5 174-5 56 0 100 12 154 5 46-6 84-15 136-7v49H0z"/>
+  <path
+    fill="#8FA6C4"
+    fill-opacity="0.22"
+    d="M0 260c74-10 132 2 190 8 58 6 106-3 162-3 54 0 98 10 150 3 40-5 76-12 148-4v38H0z"/>
+  <path
+    fill="none"
+    stroke="#0038A8"
+    stroke-opacity="0.16"
+    stroke-width="1.5"
+    d="M0 254c62-14 118-3 176 4 66 8 114-5 174-5 56 0 100 12 154 5 46-6 84-15 136-7"/>
+  <path
+    fill="none"
+    stroke="#FCD116"
+    stroke-opacity="0.22"
+    stroke-width="1"
+    d="M0 256c62-14 118-3 176 4 66 8 114-5 174-5 56 0 100 12 154 5 46-6 84-15 136-7"/>
+  <g transform="translate(468 88) scale(0.62)" fill="url(#rbimFigure)" fill-opacity="0.4">
+    <use href="#rbim-person" width="166" height="248"/>
+  </g>
+  <g transform="translate(312 16) scale(0.88)" fill="url(#rbimFigure)" fill-opacity="0.48">
+    <use href="#rbim-person" width="166" height="248"/>
+  </g>
+  <g transform="translate(152 -4) scale(1.02)" fill="url(#rbimFigure)" fill-opacity="0.5">
+    <use href="#rbim-person" width="166" height="248"/>
+  </g>
+  <g transform="translate(6 8) scale(1.06)" fill="url(#rbimFigure)" fill-opacity="0.54">
+    <use href="#rbim-person" width="166" height="248"/>
+  </g>
+</svg>

@@ -14,6 +14,16 @@ $navRole = (string) ($navUser['role'] ?? '');
 $isSuperAdmin = $navRole === 'super_admin';
 $isMuniAdmin = $navRole === 'muni_admin';
 $isBarangayAdmin = $navRole === 'admin';
+$sidebarBrgyLogoCsrf = '';
+$sidebarBrgyId = 0;
+
+if ($isBarangayAdmin) {
+    if (!function_exists('rbim_barangay_logo_csrf_token')) {
+        require_once __DIR__ . '/barangay_logo_upload.php';
+    }
+    $sidebarBrgyLogoCsrf = rbim_barangay_logo_csrf_token();
+    $sidebarBrgyId = (int) ($navUser['barangay_id'] ?? 0);
+}
 
 if (!isset($sidebarPortalLabel) || $sidebarPortalLabel === '') {
     if ($isMuniAdmin) {
@@ -29,7 +39,7 @@ if (!isset($sidebarPortalLabel) || $sidebarPortalLabel === '') {
     }
 }
 ?>
-<aside class="sidebar" id="sidebar" aria-label="<?php echo $isSuperAdmin ? 'Super admin navigation' : 'Admin navigation'; ?>">
+<aside class="sidebar<?php echo $isBarangayAdmin ? ' sidebar--brgy-admin' : ''; ?>" id="sidebar" aria-label="<?php echo $isSuperAdmin ? 'Super admin navigation' : 'Admin navigation'; ?>">
   <div class="sidebar-brand">
     <img class="sidebar-brand-logo<?php echo $logoClass !== '' ? ' ' . htmlspecialchars($logoClass) : ''; ?>" src="<?php echo htmlspecialchars($logo); ?>" alt="<?php echo htmlspecialchars($logoAlt); ?>" width="40" height="40">
     <div class="sidebar-brand-text">
@@ -142,6 +152,25 @@ if (!isset($sidebarPortalLabel) || $sidebarPortalLabel === '') {
         <svg viewBox="0 0 24 24"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg>
         Household List
       </a>
+
+      <?php if ($isBarangayAdmin && $sidebarBrgyId > 0): ?>
+        <p class="nav-label nav-label--admin"><span>Admin</span></p>
+        <div class="sidebar-nav-admin sidebar-nav-bottom--brgy-logo">
+          <span
+            id="sidebar-brgy-logo-meta"
+            hidden
+            data-upload-url="<?php echo htmlspecialchars(app_url('pages/barangay/logo_upload.php')); ?>"
+            data-barangay-id="<?php echo $sidebarBrgyId; ?>"
+          ></span>
+          <input type="hidden" id="brgy-logo-csrf" value="<?php echo htmlspecialchars($sidebarBrgyLogoCsrf); ?>">
+          <input type="file" id="brgy-logo-file" accept="image/png,image/jpeg,image/webp" hidden>
+          <button type="button" class="nav-link nav-link--button" id="brgy-logo-change">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.375 2.625a2.121 2.121 0 1 1 3 3L12 15l-4 1 1-4Z"/></svg>
+            Edit logo
+          </button>
+          <p class="sidebar-brgy-logo-status" id="brgy-logo-status" role="status" aria-live="polite"></p>
+        </div>
+      <?php endif; ?>
     <?php endif; ?>
   </nav>
 </aside>

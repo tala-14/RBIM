@@ -23,28 +23,26 @@ $showSignin = $loginError !== null || (isset($_GET['signin']) && $_GET['signin']
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RBIM Siquijor — Registry of Barangay Inhabitants and Migrants</title>
-  <meta name="description" content="Explore the Registry of Barangay Inhabitants and Migrants (RBIM) for Siquijor Province, supported by the Commission on Population and Development – Negros Island Region.">
+  <meta name="description" content="Explore the Registry of Barangay Inhabitants and Migrants (RBIM) for Siquijor Province, supported by the Commission on Population and Development, Negros Island Region.">
   <link rel="stylesheet" href="maps/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="assets/css/tabler.min.css">
-  <link rel="stylesheet" href="assets/css/landing-tabler.css?v=3">
-  <link rel="stylesheet" href="assets/css/landing.css?v=54">
+  <link rel="stylesheet" href="assets/css/landing.css?v=62">
   <link rel="stylesheet" href="assets/css/landing-map.css?v=18">
 </head>
 <body class="rbim-landing theme-light">
   <div class="page-shell">
-    <header class="site-header rbim-landing-header navbar navbar-expand-md sticky-top">
+    <header class="site-header rbim-landing-header sticky-top">
       <div class="container-xl">
-        <a class="header-brand navbar-brand" href="#home" aria-label="RBIM home">
+        <a class="header-brand" href="#home" aria-label="RBIM home">
           <img class="rbim-logo" src="assets/img/siquijor-provincial-seal.png" alt="Province of Siquijor official seal" width="58" height="58" fetchpriority="high">
           <span class="header-brand-copy">
             <span class="header-brand-name">RBIM Siquijor</span>
             <span class="header-brand-tagline">Registry of Barangay Inhabitants &amp; Migrants</span>
           </span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#rbimLandingNav" aria-controls="rbimLandingNav" aria-expanded="false" aria-label="Toggle navigation">
+        <button class="navbar-toggler" type="button" aria-controls="rbimLandingNav" aria-expanded="false" aria-label="Toggle navigation">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <nav class="collapse navbar-collapse rbim-landing-nav" id="rbimLandingNav" aria-label="Main navigation">
+        <nav class="rbim-landing-nav" id="rbimLandingNav" aria-label="Main navigation">
           <ul class="navbar-nav ms-md-auto align-items-md-center gap-md-1">
             <li class="nav-item">
               <a class="nav-link header-home" href="#home">Home</a>
@@ -81,7 +79,7 @@ $showSignin = $loginError !== null || (isset($_GET['signin']) && $_GET['signin']
                     <span class="landing-title-line3">and Migrants (RBIM)</span>
                   </h1>
                 </div>
-                <p class="agency">Siquijor Province · Commission on Population and Development – Negros Island Region</p>
+                <p class="agency">Siquijor Province, Commission on Population and Development, Negros Island Region</p>
               </div>
               <div class="col-lg-7 landing-map-col">
                 <figure class="landing-map-card landing-map-card--hero" aria-label="Map of Siquijor">
@@ -152,7 +150,7 @@ $showSignin = $loginError !== null || (isset($_GET['signin']) && $_GET['signin']
                 <div class="landing-about-copy">
                   <p class="landing-about-eyebrow">Our purpose</p>
                   <h2 class="landing-about-title" id="landing-about-title">Accurate records.<br><span>Informed decisions.</span></h2>
-                  <p class="landing-description">A secure digital registry for accurate barangay population and migrant records— supporting local planning, service delivery, and evidence-based governance across CPD-NIR.</p>
+                  <p class="landing-description">A secure digital registry for accurate barangay population and migrant records, supporting local planning, service delivery, and evidence-based governance across CPD-NIR.</p>
                 </div>
               </div>
               <div class="col-12">
@@ -225,7 +223,7 @@ $showSignin = $loginError !== null || (isset($_GET['signin']) && $_GET['signin']
                 <div class="feature-copy">
                   <h3>Household &amp; Member Registry</h3>
                   <p>Keep household profiles and member details organized by barangay.</p>
-                  <span class="feature-context">Households · members</span>
+                  <span class="feature-context">Households, members</span>
                 </div>
               </li>
               <li class="col-md-6">
@@ -251,7 +249,7 @@ $showSignin = $loginError !== null || (isset($_GET['signin']) && $_GET['signin']
                 <div class="feature-copy">
                   <h3>Geographic Coverage</h3>
                   <p>Explore municipality and barangay coverage alongside household statistics.</p>
-                  <span class="feature-context">Municipality · barangay</span>
+                  <span class="feature-context">Municipality, barangay</span>
                 </div>
               </li>
               <li class="col-md-6">
@@ -343,10 +341,12 @@ $showSignin = $loginError !== null || (isset($_GET['signin']) && $_GET['signin']
                     <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                   </span>
                   <input type="password" class="form-control" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
-                  <button type="button" class="trailing-btn" id="toggle-password" aria-label="Show password">
-                    <svg id="eye-icon" viewBox="0 0 24 24">
-                      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
-                      <circle cx="12" cy="12" r="3"/>
+                  <button type="button" class="trailing-btn password-toggle-btn" id="toggle-password" aria-label="Show password" aria-pressed="false">
+                    <svg class="eye-icon" id="password-eye-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path class="eye-path-show" d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                      <circle class="eye-path-show" cx="12" cy="12" r="3"/>
+                      <path class="eye-path-hide" d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/>
+                      <path class="eye-path-hide" d="M1 1l22 22"/>
                     </svg>
                   </button>
                 </div>
@@ -368,7 +368,6 @@ $showSignin = $loginError !== null || (isset($_GET['signin']) && $_GET['signin']
     </dialog>
   </div>
 
-  <script defer src="assets/js/tabler.min.js"></script>
   <script defer src="maps/vendor/leaflet/leaflet.js"></script>
   <script defer src="maps/landing-map.js?v=20"></script>
   <script>
@@ -412,23 +411,36 @@ $showSignin = $loginError !== null || (isset($_GET['signin']) && $_GET['signin']
     (function () {
       var toggle = document.getElementById('toggle-password');
       var input = document.getElementById('password');
-      var eye = document.getElementById('eye-icon');
-      if (!toggle || !input || !eye) return;
+      if (!toggle || !input) return;
 
-      toggle.addEventListener('click', function () {
-        var show = input.type === 'password';
-        input.type = show ? 'text' : 'password';
-        toggle.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
-        eye.innerHTML = show
-          ? '<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>'
-          : '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>';
+      function syncPasswordEye(revealed) {
+        input.type = revealed ? 'text' : 'password';
+        toggle.classList.toggle('is-revealed', revealed);
+        toggle.setAttribute('aria-label', revealed ? 'Hide password' : 'Show password');
+        toggle.setAttribute('aria-pressed', revealed ? 'true' : 'false');
+      }
+
+      syncPasswordEye(false);
+
+      toggle.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        syncPasswordEye(input.type === 'password');
       });
     })();
 
     (function () {
       var main = document.querySelector('.rbim-landing-main');
       var navRoot = document.getElementById('rbimLandingNav');
+      var navToggle = document.querySelector('.navbar-toggler');
       if (!main) return;
+
+      if (navToggle && navRoot) {
+        navToggle.addEventListener('click', function () {
+          var isOpen = navRoot.classList.toggle('is-open');
+          navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      }
 
       var panelLinks = document.querySelectorAll(
         '.rbim-landing-main a[href^="#"], .rbim-landing-nav a[href^="#"]'
@@ -453,22 +465,12 @@ $showSignin = $loginError !== null || (isset($_GET['signin']) && $_GET['signin']
           var id = href.slice(1);
           if (sectionIds.indexOf(id) === -1) return;
           event.preventDefault();
-          var closeNav = navRoot && navRoot.classList.contains('show');
-          if (closeNav && typeof bootstrap !== 'undefined' && bootstrap.Collapse) {
-            var onNavClosed = function () {
-              navRoot.removeEventListener('hidden.bs.collapse', onNavClosed);
-              scrollToHash(href, true);
-            };
-            navRoot.addEventListener('hidden.bs.collapse', onNavClosed);
-            bootstrap.Collapse.getOrCreateInstance(navRoot).hide();
-          } else {
-            if (closeNav) {
-              navRoot.classList.remove('show');
-              var navToggle = document.querySelector('[data-bs-target="#rbimLandingNav"]');
-              if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
-            }
-            scrollToHash(href, true);
+          var closeNav = navRoot && navRoot.classList.contains('is-open');
+          if (closeNav) {
+            navRoot.classList.remove('is-open');
+            if (navToggle) navToggle.setAttribute('aria-expanded', 'false');
           }
+          scrollToHash(href, true);
           if (window.history && window.history.replaceState) {
             window.history.replaceState(null, '', href);
           }

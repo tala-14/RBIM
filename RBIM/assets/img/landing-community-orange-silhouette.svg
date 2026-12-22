@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" fill="none">
+  <defs>
+    <linearGradient id="silhouette" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb52e" stop-opacity="0.08"/>
+      <stop offset="0.55" stop-color="#ffb52e" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#ffd166" stop-opacity="0.82"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#silhouette)">
+    <path d="M0 282c63-18 113-7 165 2 69 12 119-8 184-8 73 0 121 18 174 8 42-8 79-19 117-6v42H0z"/>
+    <g transform="translate(22 4)">
+      <circle cx="83" cy="74" r="23"/>
+      <path d="M53 119c-13 8-20 23-23 42l-10 67c-2 14 8 22 20 18l11-4 7 61h27l7-59 8 59h27l5-62 12 4c12 4 22-4 20-18l-10-66c-3-19-11-34-24-42l-17-10H69z"/>
+    </g>
+    <g transform="translate(169 -10) scale(1.08)">
+      <circle cx="83" cy="74" r="23"/>
+      <path d="M53 119c-13 8-20 23-23 42l-10 67c-2 14 8 22 20 18l11-4 7 61h27l7-59 8 59h27l5-62 12 4c12 4 22-4 20-18l-10-66c-3-19-11-34-24-42l-17-10H69z"/>
+    </g>
+    <g transform="translate(341 12) scale(.9)">
+      <circle cx="83" cy="74" r="23"/>
+      <path d="M53 119c-13 8-20 23-23 42l-10 67c-2 14 8 22 20 18l11-4 7 61h27l7-59 8 59h27l5-62 12 4c12 4 22-4 20-18l-10-66c-3-19-11-34-24-42l-17-10H69z"/>
+    </g>
+    <g transform="translate(472 84) scale(.65)">
+      <circle cx="83" cy="74" r="23"/>
+      <path d="M53 119c-13 8-20 23-23 42l-10 67c-2 14 8 22 20 18l11-4 7 61h27l7-59 8 59h27l5-62 12 4c12 4 22-4 20-18l-10-66c-3-19-11-34-24-42l-17-10H69z"/>
+    </g>
+  </g>
+</svg>

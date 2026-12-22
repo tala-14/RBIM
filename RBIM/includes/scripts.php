@@ -107,3 +107,5 @@
     });
   })();
 </script>
+
+<?php require __DIR__ . '/barangay_sidebar_logo_bind.php'; ?>

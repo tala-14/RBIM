@@ -108,16 +108,26 @@
     if (!options || !options.uploadUrl) return;
 
     var fileInput = document.getElementById(options.fileInputId || 'brgy-logo-file');
-    var changeButton = document.getElementById(options.changeButtonId || 'brgy-logo-change');
-    if (!fileInput || !changeButton) return;
+    var changeSelector = options.changeButtonSelector || (options.changeButtonId ? '#' + options.changeButtonId : '#brgy-logo-change');
+    var changeButtons = document.querySelectorAll(changeSelector);
+    if (!fileInput || !changeButtons.length) return;
 
-    var previewEl = document.getElementById(options.previewId || 'brgy-branding-preview');
+    var previewSelector = options.previewSelector || options.previewId || '#brgy-branding-preview';
     var csrfEl = document.getElementById(options.csrfId || 'brgy-logo-csrf');
     var statusEl = document.getElementById(options.statusId || 'brgy-logo-status');
     var barangayId = options.barangayId || 0;
 
-    changeButton.addEventListener('click', function () {
-      fileInput.click();
+    function updatePreviewNodes(url) {
+      if (!url) return;
+      document.querySelectorAll(previewSelector).forEach(function (node) {
+        if (node && node.tagName === 'IMG') node.src = url;
+      });
+    }
+
+    changeButtons.forEach(function (changeButton) {
+      changeButton.addEventListener('click', function () {
+        fileInput.click();
+      });
     });
 
     fileInput.addEventListener('change', function () {
@@ -142,8 +152,10 @@
       formData.append('barangay_id', String(barangayId));
       formData.append('barangay_logo', file);
 
-      changeButton.disabled = true;
-      changeButton.setAttribute('aria-busy', 'true');
+      changeButtons.forEach(function (btn) {
+        btn.disabled = true;
+        btn.setAttribute('aria-busy', 'true');
+      });
       if (statusEl) statusEl.textContent = 'Uploading logo…';
 
       fetch(options.uploadUrl, {
@@ -160,7 +172,9 @@
           });
         })
         .then(function (data) {
-          if (previewEl) previewEl.src = data.logo_url;
+          updatePreviewNodes(data.logo_url);
+          var editPreview = document.getElementById('brgy-branding-preview-edit');
+          if (editPreview && data.logo_url) editPreview.src = data.logo_url;
           if (statusEl) statusEl.textContent = 'Logo updated successfully.';
           if (typeof options.onSuccess === 'function') options.onSuccess(data);
         })
@@ -168,8 +182,10 @@
           if (statusEl) statusEl.textContent = error.message || 'The logo could not be uploaded.';
         })
         .then(function () {
-          changeButton.disabled = false;
-          changeButton.removeAttribute('aria-busy');
+          changeButtons.forEach(function (btn) {
+            btn.disabled = false;
+            btn.removeAttribute('aria-busy');
+          });
           fileInput.value = '';
         });
     });

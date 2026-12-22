@@ -1,0 +1,1487 @@
+
+.brgy-purok-panel {
+  margin: 1rem 0 1.35rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 14px 36px rgba(0, 26, 114, 0.075);
+}
+
+.brgy-purok-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-bottom: 1px solid #e7ebf2;
+  background: radial-gradient(circle at 96% 0%, rgba(252, 209, 22, 0.2), transparent 24%), linear-gradient(110deg, #fff 0%, #f6f8fd 100%);
+}
+
+.brgy-purok-header h2 {
+  margin: 0.12rem 0 0;
+  color: #001a72;
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.brgy-purok-header p {
+  margin: 0.25rem 0 0;
+  color: #64748b;
+  font-size: 0.8rem;
+}
+
+.brgy-purok-scope {
+  flex: 0 0 auto;
+  padding: 0.42rem 0.7rem;
+  border: 1px solid rgba(0, 56, 168, 0.12);
+  border-radius: 999px;
+  color: #0038a8;
+  background: #e8eef9;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.brgy-purok-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(270px, 0.75fr);
+  min-height: 440px;
+}
+
+.brgy-purok-map {
+  z-index: 0;
+  width: 100%;
+  min-height: 440px;
+  background: #dce9ed;
+}
+
+.brgy-purok-map--pending {
+  display: grid;
+  place-items: center;
+  background: #edf3f5;
+}
+
+.brgy-purok-map--pending::after {
+  content: "Map loads as you scroll";
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d5e0e5;
+  border-radius: 999px;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.brgy-purok-map--error {
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: #64748b;
+  background: repeating-linear-gradient(135deg, #f7f9fc, #f7f9fc 12px, #f0f3f8 12px, #f0f3f8 24px);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.brgy-purok-sidebar {
+  display: flex;
+  min-width: 0;
+  max-height: 560px;
+  flex-direction: column;
+  padding: 1rem;
+  border-left: 1px solid #e7ebf2;
+}
+
+.brgy-purok-form {
+  display: grid;
+  gap: 0.45rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid #e7ebf2;
+}
+
+.brgy-purok-form label,
+.brgy-purok-list-heading h3 {
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.brgy-purok-form input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #d7dfeb;
+  border-radius: 9px;
+  color: #0f172a;
+  background: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+}
+
+.brgy-purok-form input:focus {
+  outline: none;
+  border-color: #0038a8;
+  box-shadow: 0 0 0 3px rgba(0, 56, 168, 0.12);
+}
+
+.brgy-purok-instruction,
+.brgy-purok-note {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.brgy-purok-selected {
+  min-height: 1.1rem;
+  margin: 0;
+  color: #8a6318;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.brgy-purok-form .brgy-dashboard-button {
+  width: 100%;
+  min-height: 39px;
+  padding: 0.5rem 0.75rem;
+}
+
+.brgy-purok-form .brgy-dashboard-button:disabled {
+  transform: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.brgy-purok-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 0 0.45rem;
+}
+
+.brgy-purok-count {
+  display: grid;
+  min-width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  border-radius: 999px;
+  color: #0038a8;
+  background: #e8eef9;
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.brgy-purok-status {
+  margin: 0 0 0.4rem;
+  color: #64748b;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.brgy-purok-status[data-state="error"] {
+  color: #a50e1f;
+}
+
+.brgy-purok-status[data-state="success"] {
+  color: #166534;
+}
+
+.brgy-purok-list {
+  display: grid;
+  gap: 0.35rem;
+  min-height: 0;
+  margin: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.brgy-purok-item {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.35rem;
+  border: 1px solid #e8edf4;
+  border-radius: 9px;
+  background: #fbfcfe;
+}
+
+.brgy-purok-view,
+.brgy-purok-delete {
+  min-height: 32px;
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.brgy-purok-view {
+  flex: 1;
+  min-width: 0;
+  padding: 0.35rem 0.45rem;
+  overflow: hidden;
+  color: #0038a8;
+  background: transparent;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.brgy-purok-view:hover {
+  background: #e8eef9;
+}
+
+.brgy-purok-delete {
+  flex: 0 0 auto;
+  padding: 0.35rem 0.5rem;
+  color: #a50e1f;
+  background: #fde8eb;
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.brgy-purok-delete:hover {
+  background: #fbd4da;
+}
+
+.brgy-purok-note {
+  margin-top: auto;
+  padding-top: 0.65rem;
+}
+
+.brgy-purok-popup {
+  color: #001a72;
+  font-weight: 800;
+}
+
+.brgy-purok-tooltip.leaflet-tooltip {
+  padding: 3px 7px;
+  border: 1px solid rgba(0, 26, 114, 0.18);
+  border-radius: 6px;
+  color: #001a72;
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  font-size: 0.68rem;
+  font-weight: 800;
+}
+
+@media (max-width: 850px) {
+  .brgy-purok-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .brgy-purok-map {
+    min-height: 360px;
+  }
+
+  .brgy-purok-sidebar {
+    max-height: none;
+    border-top: 1px solid #e7ebf2;
+    border-left: 0;
+  }
+
+  .brgy-purok-list {
+    max-height: 230px;
+  }
+}
+
+@media (max-width: 520px) {
+  .brgy-purok-header {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 0.9rem;
+  }
+
+  .brgy-purok-layout {
+    display: block;
+  }
+
+  .brgy-purok-map {
+    min-height: 310px;
+  }
+
+  .brgy-purok-sidebar {
+    padding: 0.85rem;
+  }
+}
+
+/* Barangay dashboard map uses the superadmin map panel with a single-area scope. */
+.rbim-map-panel--brgy {
+  margin-top: 1.25rem;
+}
+
+.rbim-map-panel--brgy .rbim-map-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+}
+
+.rbim-map-panel--brgy a.rbim-map-bing-link {
+  text-decoration: none;
+}
+
+.rbim-map-panel--brgy .rbim-map-head h2 {
+  color: var(--bp-blue);
+}
+
+.rbim-map-panel--brgy .rbim-map-float--brgy {
+  min-height: 170px;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-head {
+  background: linear-gradient(165deg, #073b89 0%, #052e70 52%, #041a49 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 -2px 0 rgba(252, 209, 22, 0.48);
+}
+
+.rbim-map-panel--brgy .rbim-map-float-kicker {
+  color: rgba(252, 209, 22, 0.95);
+}
+
+.rbim-map-panel--brgy .rbim-map-float-head h3 {
+  color: #fff;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-close {
+  border-color: rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(252, 209, 22, 0.45);
+  color: #fff;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-head h3 {
+  font-size: 1.08rem;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-metrics {
+  background: #fff;
+  border-bottom: 1px solid #e8eef6;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-metrics div {
+  background: #f8fafc;
+  border-color: #e2e8f0;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-metrics span {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: #001a72;
+  letter-spacing: 0.04em;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-metrics strong {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-list-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #001a72;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-brgy {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-counts em {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #94a3b8;
+  font-style: normal;
+}
+
+.rbim-map-panel--brgy .rbim-map-float-counts strong {
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* Map sidebar — titles dominate supporting text */
+.rbim-map-panel--brgy .rbim-map-selected {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  box-shadow: 0 8px 22px rgba(0, 26, 114, 0.08);
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-map-selected-label {
+  display: flex;
+  align-items: center;
+  min-height: 2.5rem;
+  margin: 0;
+  padding: 0 1rem;
+  line-height: 1;
+  background: var(--cpd-gold);
+  color: #00133e;
+  box-shadow: inset 0 -2px 0 rgba(0, 26, 114, 0.2);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.rbim-map-panel--brgy .rbim-map-selected h3 {
+  margin: 0;
+  padding: 0.85rem 1rem 0.2rem;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #001a72;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.rbim-map-panel--brgy .rbim-map-selected > p,
+.rbim-map-panel--brgy #rbim-map-selected-sub {
+  margin: 0;
+  padding: 0 1rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.4;
+}
+
+.rbim-map-panel--brgy .rbim-map-selected-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0.75rem 0.65rem 0.9rem;
+  gap: 0.4rem;
+  border-top: 1px solid #eef2f7;
+  background: #f4f7fc;
+}
+
+.rbim-map-panel--brgy .rbim-map-selected-grid div {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #dce4ef;
+  border-radius: 10px;
+  padding: 0.5rem 0.35rem;
+  text-align: center;
+}
+
+.rbim-map-panel--brgy .rbim-map-selected-grid span {
+  display: block;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #334155;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+}
+
+.rbim-map-panel--brgy .rbim-map-selected-grid strong {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #001a72;
+  font-variant-numeric: tabular-nums;
+}
+
+.rbim-map-panel--brgy .rbim-map-side-title {
+  margin: 0.65rem 0 0.5rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: 8px;
+  background: var(--cpd-gold);
+  border: 1px solid rgba(0, 26, 114, 0.2);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #00133e;
+}
+
+.rbim-map-panel--brgy .rbim-map-legend-item {
+  border-color: #e8eef6;
+  background: #fff;
+}
+
+.rbim-map-panel--brgy .rbim-map-legend-text strong {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #001a72;
+  line-height: 1.3;
+}
+
+.rbim-map-panel--brgy .rbim-map-legend-text span {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.rbim-map-panel--brgy .rbim-map-legend-item.is-active .rbim-map-legend-text strong {
+  color: #0038a8;
+}
+
+.rbim-map-panel--brgy .rbim-map-legend-arrow {
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.rbim-map-panel--brgy .rbim-map-layout {
+  grid-template-columns: minmax(0, 1fr) 300px;
+  min-height: 560px;
+}
+
+.rbim-map-panel--brgy .rbim-map-stage {
+  min-height: 560px;
+}
+
+.rbim-map-panel--brgy .rbim-map-side {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rbim-map-panel--brgy .rbim-map-selected {
+  width: 100%;
+}
+
+.rbim-map-panel--brgy .rbim-map-side-title {
+  margin-top: 0.1rem;
+}
+
+.rbim-map-panel--brgy .brgy-purok-status {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.7rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.rbim-map-panel--brgy .brgy-purok-status[data-state="error"] {
+  color: #a50e1f;
+}
+
+.rbim-map-panel--brgy .brgy-purok-status[data-state="success"] {
+  color: #166534;
+}
+
+.rbim-map-panel--brgy .rbim-map-legend {
+  flex: 1;
+  min-height: 0;
+  max-height: none;
+  overflow-y: auto;
+}
+
+.rbim-map-panel--brgy .brgy-purok-float-actions {
+  padding: 0 0.85rem 0.85rem;
+}
+
+.rbim-map-panel--brgy .brgy-purok-float-actions .brgy-dashboard-button {
+  width: 100%;
+  justify-content: center;
+}
+
+.rbim-map-panel--brgy .brgy-purok-form {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  padding: 0.75rem;
+  border: 1px solid #e8eef6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.rbim-map-panel--brgy .brgy-purok-form label {
+  color: #0f172a;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.rbim-map-panel--brgy .brgy-purok-form input {
+  width: 100%;
+  min-height: 38px;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid #d7dfeb;
+  border-radius: 8px;
+  color: #0f172a;
+  background: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+}
+
+.rbim-map-panel--brgy .brgy-purok-form input:focus {
+  outline: none;
+  border-color: #0038a8;
+  box-shadow: 0 0 0 3px rgba(0, 56, 168, 0.12);
+}
+
+.rbim-map-panel--brgy .brgy-purok-instruction,
+.rbim-map-panel--brgy .brgy-purok-selected,
+.rbim-map-panel--brgy .brgy-purok-note {
+  margin: 0;
+  font-size: 0.67rem;
+  line-height: 1.45;
+}
+
+.rbim-map-panel--brgy .brgy-purok-instruction,
+.rbim-map-panel--brgy .brgy-purok-note {
+  color: #64748b;
+}
+
+.rbim-map-panel--brgy .brgy-purok-selected {
+  min-height: 1em;
+  color: #8a6318;
+  font-weight: 700;
+}
+
+.rbim-map-panel--brgy .brgy-purok-form .brgy-dashboard-button {
+  width: 100%;
+  min-height: 38px;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.74rem;
+}
+
+.rbim-map-panel--brgy .brgy-purok-form .brgy-dashboard-button:disabled {
+  transform: none;
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.rbim-map-panel--brgy .brgy-purok-note {
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+.rbim-map-panel--brgy .brgy-purok-map--pending {
+  display: grid;
+  place-items: center;
+  background: #edf3f5;
+}
+
+.rbim-map-panel--brgy .brgy-purok-map--pending::after {
+  content: "Map loads as you scroll";
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d5e0e5;
+  border-radius: 999px;
+  color: #64748b;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.rbim-map-panel--brgy .brgy-purok-map--error {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  color: #64748b;
+  background: #edf3f5;
+  text-align: center;
+}
+
+.rbim-map-panel--brgy .rbim-map-hint {
+  max-width: calc(100% - 1rem);
+}
+
+@media (max-width: 960px) {
+  .rbim-map-panel--brgy .rbim-map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .rbim-map-panel--brgy .rbim-map-stage {
+    min-height: 440px;
+  }
+
+  .rbim-map-panel--brgy .rbim-map-side {
+    border-left: 0;
+    border-top: 1px solid #eef2f7;
+  }
+}
+
+@media (max-width: 520px) {
+  .rbim-map-panel--brgy .rbim-map-stage {
+    min-height: 360px;
+  }
+}
+
+/* =========================================================
+   BARANGAY COVERAGE AND PUROK COVERAGE NAVIGATION
+   ========================================================= */
+
+.brgy-map-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+}
+
+.brgy-map-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0.6rem 1rem;
+  border: 1px solid #d7dfeb;
+  border-radius: 9px;
+  color: #334155;
+  background: #fff;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.brgy-map-nav-button:hover {
+  border-color: #0038a8;
+  color: #0038a8;
+  background: #f1f5fb;
+}
+
+.brgy-map-nav-button.is-active {
+  border-color: #0038a8;
+  color: #fff;
+  background: #0038a8;
+  box-shadow: 0 3px 9px rgba(0, 56, 168, 0.16);
+}
+
+.brgy-map-nav-button:focus-visible,
+#brgy-map-open-puroks:focus-visible,
+#brgy-map-back:focus-visible {
+  outline: 3px solid rgba(0, 56, 168, 0.25);
+  outline-offset: 2px;
+}
+
+/* Barangay overview panel */
+#brgy-map-barangay-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+#brgy-map-barangay-panel[hidden],
+#brgy-map-purok-panel[hidden] {
+  display: none !important;
+}
+
+.brgy-map-overview-copy {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+
+.brgy-map-overview-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e3eaf3;
+  border-radius: 12px;
+  background: #f8fafc;
+}
+
+.brgy-map-overview-count span {
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.brgy-map-overview-count strong {
+  display: grid;
+  min-width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  color: #0038a8;
+  background: #e8eef9;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* Open Purok Coverage button */
+#brgy-map-open-puroks,
+#brgy-map-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-height: 42px;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid #0038a8;
+  border-radius: 9px;
+  color: #fff;
+  background: #0038a8;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#brgy-map-open-puroks:hover,
+#brgy-map-back:hover {
+  background: #001f70;
+  transform: translateY(-1px);
+}
+
+/* Back button */
+#brgy-map-back {
+  justify-content: flex-start;
+  margin-bottom: 0.45rem;
+  border-color: #d7dfeb;
+  color: #0038a8;
+  background: #f8fafc;
+}
+
+#brgy-map-back:hover {
+  border-color: #0038a8;
+  color: #fff;
+}
+
+/* Purok panel */
+#brgy-map-purok-panel {
+  min-width: 0;
+}
+
+@media (max-width: 960px) {
+  .brgy-map-navigation {
+    gap: 0.5rem;
+  }
+
+  .brgy-map-nav-button {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .brgy-map-navigation {
+    gap: 0.45rem;
+  }
+
+  .brgy-map-nav-button {
+    min-height: 38px;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.72rem;
+  }
+
+  .brgy-map-overview-count {
+    padding: 0.75rem;
+  }
+}
+
+/* Purok registry panel (no map) */
+.rbim-purok-panel--no-map .rbim-map-layout--purok-only {
+  display: block;
+  min-height: 0;
+}
+
+.rbim-purok-panel--no-map .rbim-map-side--full {
+  width: 100%;
+  max-width: none;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-form {
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-title {
+  margin: 0 0 0.55rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #001a72;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8.25rem, auto) auto;
+  gap: 0.3rem 0.85rem;
+  align-items: start;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-field--submit {
+  flex: 0 0 auto;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-label-spacer {
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  visibility: hidden;
+  user-select: none;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-field span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #52627d;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-field input,
+.rbim-purok-panel--no-map .brgy-purok-add-field select {
+  min-height: 42px;
+  padding: 0.45rem 0.75rem;
+  border: none;
+  border-radius: 10px;
+  background: #f0f3f9;
+  box-shadow: inset 0 0 0 1px rgba(0, 26, 114, 0.06);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #263248;
+  transition: background 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-field input::placeholder {
+  color: #94a3b8;
+  font-weight: 500;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-field input:focus,
+.rbim-purok-panel--no-map .brgy-purok-add-field select:focus {
+  background: #fff;
+  box-shadow: inset 0 0 0 2px #0038a8;
+  outline: none;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-field--kind select {
+  width: 100%;
+  min-width: 8.25rem;
+  padding-right: 2rem;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 5.5rem;
+  height: 42px;
+  min-height: 42px;
+  padding: 0 1.15rem;
+  border: none;
+  border-radius: 10px;
+  background: #0038a8;
+  color: #fff;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 56, 168, 0.22);
+  transition: background 0.16s ease, transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-btn:hover {
+  background: #00287a;
+  transform: translateY(-1px);
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-status {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #047857;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-add-status.is-error {
+  color: #a50e1f;
+}
+
+.rbim-purok-panel--no-map .brgy-purok-empty {
+  margin: 0.35rem 0 0;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  background: #f8fafc;
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .rbim-purok-panel--no-map .brgy-purok-add-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .rbim-map-panel--brgy .rbim-map-selected-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.3rem;
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+
+  .rbim-map-panel--brgy .rbim-map-selected-grid span {
+    font-size: 0.58rem;
+  }
+}
+
+/* Polished three-metric overview row on the barangay dashboard (flat — no nested card borders) */
+#dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0;
+  border-top: none;
+  background: transparent;
+}
+
+#dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid > div {
+  --overview-metric-accent: #0038a8;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 76px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 0.75rem 0.7rem 0.95rem;
+  border: none;
+  border-radius: 12px;
+  background: #f5f8ff;
+  box-shadow: none;
+  text-align: center;
+  overflow: hidden;
+}
+
+#dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid > div::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 5px;
+  border-radius: 12px 0 0 12px;
+  background: var(--overview-metric-accent);
+}
+
+#dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid > div:nth-child(1) {
+  --overview-metric-accent: #0038a8;
+  background: #f5f8ff;
+}
+
+#dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid > div:nth-child(2) {
+  --overview-metric-accent: #f5ad3c;
+  background: #fffbea;
+}
+
+#dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid > div:nth-child(3) {
+  --overview-metric-accent: #ce1126;
+  background: #fff6f7;
+}
+
+#dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid span {
+  color: #475569;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.045em;
+  line-height: 1.25;
+}
+
+#dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid strong {
+  margin-top: 0.35rem;
+  color: #001a72;
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+@media (max-width: 560px) {
+  #dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0;
+  }
+
+  #dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid > div {
+    min-height: 58px;
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.65rem 0.85rem 0.65rem 1rem;
+    text-align: left;
+  }
+
+  #dashboard-main .rbim-map-panel--brgy #rbim-map-selected-grid strong {
+    margin: 0;
+  }
+}
+
+/* Zone registry — one outer card only; overview with safe inset spacing */
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-brgy-dashboard-tab-panel--overview {
+  padding: 0.4rem 0.35rem 0.35rem;
+  overflow: visible;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-map-selected {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+  padding: 0.15rem 0.25rem 0.2rem;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-map-selected h3 {
+  margin: 0;
+  padding: 0.2rem 0.45rem 0.22rem 0.5rem;
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #001a72;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-map-selected > p,
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-sub {
+  margin: 0;
+  padding: 0 0.45rem 0.75rem 0.5rem;
+  border-bottom: none;
+  color: #64748b;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-map-selected-grid,
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid {
+  margin: 0 0.45rem 0.15rem 0.5rem;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 14px;
+  background: #e8edf5;
+  box-shadow: none;
+  gap: 0.7rem;
+}
+
+/* Zone registry overview — rich summary tiles (distinct from KPI row) */
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > div,
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > .rbim-overview-metric {
+  --overview-metric-accent: #0038a8;
+  --overview-metric-tint: #eef3fc;
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 106px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 0.32rem;
+  padding: 1rem 1.05rem 0.95rem;
+  border: 1px solid #d6e0f0;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(0, 26, 114, 0.07);
+  text-align: left;
+  overflow: hidden;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > div::before,
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > .rbim-overview-metric::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--overview-metric-accent);
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > div:nth-child(1),
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > .rbim-overview-metric:nth-child(1) {
+  --overview-metric-accent: #0038a8;
+  --overview-metric-tint: #eef3fc;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > div:nth-child(2),
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > .rbim-overview-metric:nth-child(2) {
+  --overview-metric-accent: #c47d08;
+  --overview-metric-tint: #fff8e8;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > div:nth-child(3),
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > .rbim-overview-metric:nth-child(3) {
+  --overview-metric-accent: #ce1126;
+  --overview-metric-tint: #fff0f2;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-overview-metric-glyph {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.8rem;
+  width: 34px;
+  height: 34px;
+  padding: 6px;
+  border-radius: 9px;
+  box-sizing: border-box;
+  color: var(--overview-metric-accent);
+  background: var(--overview-metric-tint);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.85;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid strong {
+  display: block;
+  margin: 0;
+  color: var(--overview-metric-accent);
+  font-size: 2.15rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid span {
+  display: block;
+  color: #3d4f68;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  line-height: 1.3;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid span::before {
+  content: none;
+  display: none;
+}
+
+@media (max-width: 560px) {
+  #dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid {
+    margin-left: 0.4rem;
+    margin-right: 0.4rem;
+    padding: 0.65rem;
+    gap: 0.55rem;
+  }
+
+  #dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > div,
+  #dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid > .rbim-overview-metric {
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 0.95rem;
+  }
+
+  #dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-overview-metric-glyph {
+    position: static;
+    order: -1;
+    width: 30px;
+    height: 30px;
+    padding: 5px;
+    flex-shrink: 0;
+  }
+
+  #dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui #rbim-map-selected-grid strong {
+    font-size: 1.75rem;
+  }
+}
+/* Accessible Barangay dashboard tabs for overview, add, and purok list */
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  padding: 0.85rem 0.9rem 0;
+  border-bottom: 1px solid #e5eaf2;
+  background: #f8fafc;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab {
+  min-width: 0;
+  min-height: 46px;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d6dfec;
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 750;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab:hover {
+  border-color: #c98a12;
+  color: #001a72;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab[aria-selected="true"] {
+  border-color: #001a72;
+  background: #001a72;
+  color: #fff;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab:focus-visible,
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab-panel:focus-visible {
+  outline: 3px solid rgba(245, 173, 60, 0.55);
+  outline-offset: 2px;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab-panel {
+  min-width: 0;
+  padding: 0.9rem;
+  background: #fff;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab-panel[hidden] {
+  display: none !important;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab-panel--overview {
+  padding: 0.9rem;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab-panel--add {
+  padding: 0;
+  background: transparent;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab-panel--add .brgy-purok-add-form {
+  margin: 0;
+  padding: 0;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab-panel--puroks {
+  display: flex;
+  min-height: 150px;
+  flex-direction: column;
+}
+
+#dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab-panel--puroks .rbim-map-legend {
+  flex: 0 1 auto;
+  max-height: 420px;
+  overflow-y: auto;
+}
+
+@media (max-width: 720px) {
+  #dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tabs {
+    gap: 0.35rem;
+    padding: 0.65rem 0.65rem 0;
+  }
+
+  #dashboard-main .rbim-map-panel--brgy .rbim-brgy-dashboard-tab {
+    min-height: 48px;
+    padding: 0.55rem 0.4rem;
+    font-size: 0.72rem;
+  }
+}
+
+/* Barangay no-map panel — give the section a cohesive card container.
+   The shared --stream modifier renders the panel transparent/borderless;
+   this rule (loaded last, scoped to the barangay no-map variant only)
+   restores a subtle card so tabs, metrics and the add form read as one unit.
+   Super Admin and Municipality Admin panels are unaffected. */
+#dashboard-main .rbim-map-panel--brgy.rbim-purok-panel--no-map {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+  background: #fff;
+  border: 1px solid rgba(0, 26, 114, 0.1);
+  border-radius: 16px;
+  box-shadow: 0 8px 26px rgba(0, 26, 114, 0.07);
+  overflow: hidden;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-purok-panel--no-map > .rbim-map-head {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e7ebf2;
+  background: linear-gradient(110deg, #ffffff 0%, #f7f9fe 100%);
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-purok-panel--no-map > .rbim-map-layout {
+  padding: 1.1rem 1.25rem 1.25rem;
+}
+
+@media (max-width: 720px) {
+  #dashboard-main .rbim-map-panel--brgy.rbim-purok-panel--no-map > .rbim-map-head {
+    padding: 0.9rem 1rem;
+  }
+
+  #dashboard-main .rbim-map-panel--brgy.rbim-purok-panel--no-map > .rbim-map-layout {
+    padding: 0.95rem 1rem 1.1rem;
+  }
+}
+
+/* Zone registry hero — light banner (override generic no-map map-head chrome) */
+#dashboard-main .rbim-map-panel--brgy.rbim-purok-panel--no-map.rbim-zone-registry-ui > .rbim-map-head.rbim-zone-registry-hero {
+  padding: 0;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  border-bottom: 1px solid rgba(0, 26, 114, 0.12);
+  background: linear-gradient(118deg, #edf4ff 0%, #e5efff 48%, #d7e8ff 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-zone-registry-hero-text h2 {
+  color: #001a72;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-zone-registry-hero-lead {
+  color: #1a3870;
+}
+
+/* Pill tabs — no underline strip under tab row */
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-brgy-dashboard-tabs.rbim-zone-registry-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  grid-template-columns: unset;
+  gap: 0.55rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: none;
+  border-bottom: none;
+  background: transparent;
+}
+
+#dashboard-main .rbim-map-panel--brgy.rbim-zone-registry-ui .rbim-brgy-dashboard-tab-panel {
+  border-top: none;
+}

@@ -2,8 +2,11 @@
 /**
  * Dashboard HTML shell start (through opening <main class="content">).
  */
+$isBarangayDashboard = ((string) ($user['role'] ?? '')) === 'admin';
 $dashboardMainId = $dashboardMainId ?? 'dashboard-main';
 $dashboardIncludeMap = !empty($dashboardIncludeMap);
+$dashboardIncludeBarangayPurokMap = !empty($dashboardIncludeBarangayPurokMap);
+$dashboardIncludeBarangayPurokPanel = !empty($dashboardIncludeBarangayPurokPanel);
 $showFullscreenBtn = !empty($showFullscreenBtn);
 ?>
 <!DOCTYPE html>
@@ -16,13 +19,28 @@ $showFullscreenBtn = !empty($showFullscreenBtn);
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?php echo htmlspecialchars($css); ?>">
+  <?php if ($isBarangayDashboard): ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(app_url('assets/css/dashboard-shared.css?v=' . filemtime(__DIR__ . '/../../assets/css/dashboard-shared.css'))); ?>">
+  <?php endif; ?>
   <link rel="stylesheet" href="<?php echo htmlspecialchars(app_url('assets/css/admin-forms.css')); ?>">
   <?php if ($dashboardIncludeMap): ?>
     <link rel="stylesheet" href="<?php echo htmlspecialchars($mapLeafletCss); ?>">
     <link rel="stylesheet" href="<?php echo htmlspecialchars($mapCss); ?>">
   <?php endif; ?>
+  <?php if ($isBarangayDashboard && $dashboardIncludeBarangayPurokMap): ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($mapLeafletCss); ?>">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($barangayPurokBaseMapCss); ?>">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($barangayPurokMapCss); ?>">
+  <?php endif; ?>
+  <?php if ($isBarangayDashboard && $dashboardIncludeBarangayPurokPanel): ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($barangayPurokBaseMapCss); ?>">
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($barangayPurokMapCss); ?>">
+  <?php endif; ?>
+  <?php if ($isBarangayDashboard): ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(app_url('assets/css/admin-sidebar.css?v=' . filemtime(__DIR__ . '/../../assets/css/admin-sidebar.css'))); ?>">
+  <?php endif; ?>
 </head>
-<body>
+<body<?php echo $isBarangayDashboard ? ' class="rbim-barangay-dashboard"' : ''; ?>>
   <div class="overlay" id="sidebar-overlay"></div>
 
   <div class="app">
