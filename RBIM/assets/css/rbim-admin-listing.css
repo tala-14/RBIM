@@ -1,0 +1,208 @@
+/* Super-admin Household / Residents listing — RBIM official theme */
+
+.rbim-listing-page {
+  max-width: 1320px;
+}
+
+.rbim-listing-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.2rem;
+  overflow: hidden;
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 0 0, rgba(245, 173, 60, 0.13), transparent 34%),
+    linear-gradient(110deg, #fff 0%, #fbfcff 62%, #f5f8ff 100%);
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+}
+
+.rbim-listing-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--cpd-gold, #f5ad3c), var(--cpd-navy, #001a72));
+}
+
+.rbim-listing-intro-seal {
+  flex: 0 0 76px;
+  display: grid;
+  width: 76px;
+  height: 76px;
+  place-items: center;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 26, 114, 0.1);
+}
+
+.rbim-listing-intro-seal img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+.rbim-listing-intro-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.rbim-listing-eyebrow {
+  color: var(--cpd-gold, #f5ad3c);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.rbim-listing-intro-copy h2 {
+  margin: 0.15rem 0 0.2rem;
+  color: var(--cpd-navy, #001a72);
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.rbim-listing-intro-copy p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+.rbim-listing-page .rbim-kpi {
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.rbim-listing-page .rbim-kpi .stat-card {
+  min-height: 108px;
+  border-color: var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+}
+
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(1)::before {
+  background: linear-gradient(90deg, var(--cpd-navy, #001a72), var(--cpd-navy-mid, #1e3a8a));
+}
+
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(2)::before {
+  background: linear-gradient(90deg, var(--cpd-gold, #f5ad3c), #e89520);
+}
+
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(3)::before {
+  background: linear-gradient(90deg, #0d9488, #047857);
+}
+
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(4)::before {
+  background: linear-gradient(90deg, var(--cpd-red, #c41e3a), #9a1830);
+}
+
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(5)::before {
+  background: linear-gradient(90deg, #7c3aed, #5b21b6);
+}
+
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(6)::before {
+  background: linear-gradient(90deg, #1d4ed8, #1e3a8a);
+}
+
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(1) .stat-value { color: var(--cpd-navy, #001a72); }
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(2) .stat-value { color: #9a5c0a; }
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(3) .stat-value { color: #047857; }
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(4) .stat-value { color: var(--cpd-red, #c41e3a); }
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(5) .stat-value { color: #6d28d9; }
+.rbim-listing-page .rbim-kpi .stat-card:nth-child(6) .stat-value { color: #1d4ed8; }
+
+.rbim-chart-card {
+  margin-bottom: 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.06));
+}
+
+.rbim-chart-card-title {
+  margin: 0 0 0.85rem;
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.rbim-listing-panel {
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+  overflow: hidden;
+}
+
+.rbim-listing-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-bottom: 1px solid rgba(0, 26, 114, 0.08);
+  background: linear-gradient(110deg, #fff 0%, #f8faff 100%);
+}
+
+.rbim-listing-panel-title {
+  margin: 0;
+  color: var(--cpd-navy, #001a72);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.rbim-count-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 20px;
+  background: rgba(0, 26, 114, 0.08);
+  color: var(--cpd-navy, #001a72);
+}
+
+.rbim-listing-page .rbim-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.rbim-listing-page .rbim-toolbar .btn-primary {
+  background: linear-gradient(180deg, var(--cpd-navy, #001a72), #001456);
+  border: 1px solid rgba(245, 173, 60, 0.28);
+}
+
+.rbim-listing-page .mgmt-search-input:focus,
+.rbim-listing-page .rbim-select:focus {
+  border-color: var(--cpd-navy-mid, #1e3a8a);
+  box-shadow: 0 0 0 3px rgba(0, 26, 114, 0.12);
+}
+
+.rbim-listing-page .rbim-data thead th {
+  background: #f8faff;
+  color: #64748b;
+}
+
+.rbim-listing-page .rbim-data tbody tr:hover td {
+  background: #fbfcff;
+}
+
+.rbim-listing-page .rbim-pagination {
+  border-top: 1px solid rgba(0, 26, 114, 0.08);
+}
+
+.rbim-listing-page .rbim-page-btn.is-active {
+  background: linear-gradient(180deg, var(--cpd-navy, #001a72), #001456);
+  border-color: rgba(245, 173, 60, 0.25);
+  color: #fff;
+}

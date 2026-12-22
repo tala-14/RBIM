@@ -1,0 +1,457 @@
+/**
+ * RBIM Shared Dashboard Design Foundation
+ * Used by Super Admin, Municipality Admin, and Barangay Admin.
+ * Role-specific styling remains in the individual dashboard stylesheets.
+ */
+
+:root {
+  --rbim-page-bg: var(--panel, #f1f5f9);
+  --rbim-surface: var(--white, #ffffff);
+  --rbim-border: var(--line, #e2e8f0);
+  --rbim-radius: var(--radius, 14px);
+  --rbim-shadow: var(--shadow, 0 4px 20px rgba(0, 56, 168, 0.06));
+  --rbim-primary: var(--bp-blue, #0038a8);
+  --rbim-primary-deep: var(--bp-blue-deep, #00287a);
+  --rbim-accent: var(--bp-gold, #fcd116);
+  --rbim-text: var(--ink, #0f172a);
+  --rbim-muted: var(--muted, #64748b);
+}
+
+/* Shared layout safeguards */
+.app,
+.main,
+.content {
+  min-width: 0;
+}
+
+.topbar-left,
+.topbar-right,
+.page-heading {
+  min-width: 0;
+}
+
+.stats-grid {
+  align-items: stretch;
+}
+
+.stat-card {
+  min-width: 0;
+}
+
+/* Consistent interaction feedback */
+.nav-link,
+.topbar-back,
+.topbar-logout-btn,
+.stat-card {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ==========================================================
+   SHARED DASHBOARD QUALITY AND ACCESSIBILITY IMPROVEMENTS
+   Applies to Super Admin, Municipality Admin, Barangay Admin.
+   ========================================================== */
+
+/* Prevent long content from breaking dashboard layouts. */
+.app,
+.main,
+.content,
+.topbar,
+.topbar-left,
+.topbar-right,
+.page-heading {
+  min-width: 0;
+}
+
+.stats-grid > *,
+.kpi-stack > * {
+  min-width: 0;
+}
+
+/* Keep interactive elements visually consistent. */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Provide a consistent keyboard focus indicator. */
+:where(a, button, input, select, textarea, [role="button"], [role="tab"]):focus-visible {
+  outline: 2px solid var(--rbim-primary);
+  outline-offset: 3px;
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  .app *,
+  .app *::before,
+  .app *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================
+   SHARED TOPBAR REFINEMENTS
+   ========================================================== */
+
+/* Prevent topbar content from forcing horizontal overflow. */
+.topbar,
+.topbar-left,
+.topbar-right,
+.page-heading {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+/* Keep page headings readable when space is limited. */
+.topbar-left .page-heading {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.page-heading h1,
+.page-heading p,
+.page-heading .page-subheading {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Keep municipality logos from shrinking or distorting. */
+.topbar-muni-logo {
+  flex-shrink: 0;
+}
+
+/* Consistent sizing and alignment for topbar actions. */
+.topbar-back,
+.topbar-fullscreen-btn,
+.topbar-cross-graph-btn,
+.topbar-logout-btn {
+  min-height: 36px;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Keep icons aligned with their labels. */
+.topbar-back svg,
+.topbar-fullscreen-btn svg,
+.topbar-cross-graph-btn svg,
+.topbar-logout-btn svg {
+  flex-shrink: 0;
+}
+
+/* Preserve usable spacing on narrow screens. */
+@media (max-width: 560px) {
+  .topbar-left,
+  .topbar-right {
+    min-width: 0;
+  }
+
+  .topbar-right {
+    gap: 0.5rem;
+  }
+
+  .page-heading h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* ==========================================================
+   SHARED KPI CARD REFINEMENTS
+   ========================================================== */
+
+/* Keep KPI cards and their contents within the available grid width. */
+.stats-grid > .stat-card {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.stat-card .stat-top,
+.stat-card .stat-top > div:first-child {
+  min-width: 0;
+}
+
+/* Prevent long labels and large values from overflowing. */
+.stat-card .stat-label,
+.stat-card .stat-value {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Keep KPI icons at a consistent size. */
+.stat-card .stat-icon {
+  flex-shrink: 0;
+}
+
+/* Allow descriptions and footer actions to fit smaller cards. */
+.stat-card .stat-foot {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.stat-card .stat-foot-link {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+/* Keep interactive cards visibly keyboard-accessible. */
+.stat-card--interactive:focus-visible {
+  outline: 2px solid var(--rbim-primary, #0038a8);
+  outline-offset: 3px;
+}
+
+/* Subtle hover lift for interactive KPI cards. */
+.stat-card--interactive {
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.stat-card--interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-card--interactive {
+    transition: none;
+  }
+  .stat-card--interactive:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================
+   SHARED KPI MODAL REFINEMENTS
+   ========================================================== */
+
+/* Keep the modal usable on smaller screens. */
+.kpi-modal-backdrop {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.kpi-modal {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.kpi-modal-head > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Prevent long headings and descriptions from overflowing. */
+.kpi-modal-title,
+.kpi-modal-sub,
+.kpi-modal-summary,
+.kpi-modal-metrics dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Improve scrolling and content sizing. */
+.kpi-modal-body {
+  overscroll-behavior: contain;
+}
+
+.kpi-modal-metrics {
+  min-width: 0;
+}
+
+.kpi-modal-metrics > * {
+  min-width: 0;
+}
+
+/* Allow long names and metadata in the details list to wrap. */
+.kpi-modal-list li {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.kpi-modal-list strong {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.kpi-modal-list span {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+/* Visible keyboard focus for modal controls. */
+.kpi-modal-close:focus-visible,
+.kpi-modal-btn:focus-visible {
+  outline: 2px solid var(--rbim-primary, #0038a8);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .kpi-modal {
+    width: 100%;
+    max-height: min(92vh, 720px);
+  }
+
+  .kpi-modal-head,
+  .kpi-modal-body,
+  .kpi-modal-foot {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .kpi-modal-list li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kpi-modal-list span {
+    text-align: left;
+  }
+}
+
+/* ==========================================================
+   SHARED TABLE REFINEMENTS
+   ========================================================== */
+
+/* Consistent horizontal scrolling across table systems. */
+.table-wrap,
+.reg-table-wrap,
+.hh-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.table-wrap::-webkit-scrollbar,
+.reg-table-wrap::-webkit-scrollbar,
+.hh-table-wrap::-webkit-scrollbar {
+  height: 7px;
+}
+
+.table-wrap::-webkit-scrollbar-thumb,
+.reg-table-wrap::-webkit-scrollbar-thumb,
+.hh-table-wrap::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+/* Keep table dimensions predictable. */
+table.data,
+.hh-table {
+  box-sizing: border-box;
+}
+
+table.data th,
+table.data td,
+.hh-table th,
+.hh-table td {
+  box-sizing: border-box;
+}
+
+/* Prevent long content from breaking table layouts. */
+table.data td,
+.hh-table tbody td {
+  overflow-wrap: anywhere;
+}
+
+/* Keep sortable household table controls accessible. */
+.hh-sort:focus-visible {
+  outline: 2px solid var(--rbim-primary, #0038a8);
+  outline-offset: -2px;
+  border-radius: 4px;
+}
+
+/* Improve keyboard navigation for links and buttons inside tables. */
+.table-wrap a:focus-visible,
+.table-wrap button:focus-visible,
+.reg-table-wrap a:focus-visible,
+.reg-table-wrap button:focus-visible,
+.hh-table-wrap a:focus-visible,
+.hh-table-wrap button:focus-visible {
+  outline: 2px solid var(--rbim-primary, #0038a8);
+  outline-offset: 2px;
+}
+
+/* ==========================================================
+   SHARED FORM, SEARCH AND BUTTON REFINEMENTS
+   ========================================================== */
+
+/* Prevent form controls from exceeding their containers. */
+.admin-field,
+.admin-form-grid > *,
+.mgmt-search,
+.admin-table-toolbar {
+  min-width: 0;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea,
+.mgmt-search-input {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Keep search fields and action buttons responsive. */
+.mgmt-add-btn,
+.admin-autofill-btn,
+.btn,
+.admin-form-actions .btn {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mgmt-add-btn,
+.admin-autofill-btn {
+  max-width: 100%;
+}
+
+/* Prevent long button labels from breaking layouts. */
+.mgmt-add-btn,
+.admin-autofill-btn,
+.btn {
+  overflow-wrap: anywhere;
+}
+
+/* Consistent visible keyboard focus. */
+.mgmt-search-input:focus-visible,
+.admin-field input:focus-visible,
+.admin-field select:focus-visible,
+.admin-field textarea:focus-visible,
+.mgmt-add-btn:focus-visible,
+.admin-autofill-btn:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--rbim-primary, #0038a8);
+  outline-offset: 3px;
+}
+
+/* Allow form toolbars to adapt to narrow screens. */
+.admin-form-toolbar,
+.admin-form-actions,
+.admin-table-toolbar {
+  min-width: 0;
+}
+
+@media (max-width: 560px) {
+  .admin-form-section,
+  .admin-form-toolbar,
+  .admin-form-actions {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .admin-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-form-grid .span-2 {
+    grid-column: span 1;
+  }
+}

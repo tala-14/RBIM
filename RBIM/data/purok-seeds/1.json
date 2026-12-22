@@ -1,0 +1,84 @@
+{
+  "barangay_id": 1,
+  "barangay": "Balolong",
+  "municipality": "Enrique Villanueva",
+  "source": "OpenStreetMap contributors (ODbL) and RBIM barangay boundary",
+  "map_view": {
+    "lat": 9.264323,
+    "lng": 123.62389,
+    "zoom": 19.5,
+    "bing_place_id": "7911626518537699329"
+  },
+  "streets": [
+    {
+      "name": "Siquijor Circumferential Road",
+      "ref": "R860",
+      "coordinates": [
+        [123.62035, 9.26885],
+        [123.62245, 9.26510],
+        [123.62435, 9.26275],
+        [123.62655, 9.25940]
+      ]
+    }
+  ],
+  "areas": [
+    {
+      "id": 1001,
+      "kind": "purok",
+      "name": "Purok 1 – Barangay Proper",
+      "latitude": 9.2633893,
+      "longitude": 123.6249268,
+      "reference": "Balolong Barangay Health Station (OSM)",
+      "mapped": true
+    },
+    {
+      "id": 1002,
+      "kind": "purok",
+      "name": "Purok 2 – San Jose",
+      "latitude": 9.2626011,
+      "longitude": 123.6234224,
+      "reference": "San Jose Chapel (OSM)",
+      "mapped": true,
+      "snap_inside": true
+    },
+    {
+      "id": 1003,
+      "kind": "sitio",
+      "name": "Sitio Ponong",
+      "latitude": 9.2678380,
+      "longitude": 123.6158090,
+      "reference": "Ponong hamlet (OSM)",
+      "mapped": true,
+      "snap_inside": true
+    },
+    {
+      "id": 1004,
+      "kind": "purok",
+      "name": "Purok 3 – Upper Balolong",
+      "latitude": 9.2696329,
+      "longitude": 123.6224866,
+      "reference": "Birhen sa Pilar Chapel area (OSM)",
+      "mapped": true
+    },
+    {
+      "id": 1005,
+      "kind": "landmark",
+      "name": "Balolong Barangay Hall",
+      "latitude": 9.2629841,
+      "longitude": 123.6231782,
+      "reference": "Along Siquijor Circumferential Road (OSM)",
+      "mapped": true,
+      "snap_inside": true
+    },
+    {
+      "id": 1006,
+      "kind": "landmark",
+      "name": "Balolong Day Care Center",
+      "latitude": 9.2630662,
+      "longitude": 123.6231836,
+      "reference": "Along Siquijor Circumferential Road (OSM)",
+      "mapped": true,
+      "snap_inside": true
+    }
+  ]
+}

@@ -11,8 +11,6 @@ $user = require_role('admin');
 require __DIR__ . '/../includes/dashboard/common.php';
 require __DIR__ . '/../includes/dashboard/barangay_admin_data.php';
 
-$dashboardBarangayScripts = true;
-
 require __DIR__ . '/../includes/dashboard/layout_head.php';
 require __DIR__ . '/../includes/dashboard/views/barangay_admin_main.php';
 require __DIR__ . '/../includes/dashboard/layout_foot.php';

@@ -1,0 +1,177 @@
+/* Shared RBIM overview KPI cards (user mgmt, residents, household registry, …) */
+
+.rbim-overview-band {
+  position: relative;
+  margin-bottom: 1.15rem;
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact {
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-card {
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 112px;
+  padding: 1rem 1.05rem 0.95rem;
+  border-radius: 14px;
+  border-width: 1px;
+  border-style: solid;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.82) inset,
+    0 8px 22px rgba(0, 26, 114, 0.07);
+  transition: transform 0.2s var(--ease, ease), box-shadow 0.2s var(--ease, ease);
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-card::after {
+  display: none;
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-card::before {
+  height: 4px;
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-top {
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.75rem;
+}
+
+.stats-grid.rbim-overview-kpi .rbim-overview-metric,
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-top > div:first-child {
+  text-align: left;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-value {
+  font-size: 1.62rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.92) inset,
+    0 14px 30px rgba(0, 26, 114, 0.11);
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  box-shadow: 0 5px 12px rgba(0, 26, 114, 0.1);
+}
+
+.stats-grid.rbim-overview-kpi.kpi-compact .stat-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Gold */
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--gold {
+  border-color: rgba(245, 173, 60, 0.4);
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.92) 0%, transparent 42%),
+    linear-gradient(165deg, #fff 0%, #fffaf0 55%, rgba(245, 173, 60, 0.1) 100%);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--gold::before {
+  background: linear-gradient(90deg, var(--cpd-gold, #f5ad3c) 0%, #e89520 100%);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--gold .stat-value {
+  color: #9a5c0a;
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--gold .stat-icon {
+  background: rgba(245, 173, 60, 0.22);
+  color: #9a5c0a;
+  box-shadow: inset 0 0 0 1px rgba(245, 173, 60, 0.35);
+}
+
+/* Navy */
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--navy {
+  border-color: rgba(0, 26, 114, 0.22);
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.92) 0%, transparent 42%),
+    linear-gradient(165deg, #fff 0%, #f5f8ff 55%, rgba(0, 26, 114, 0.08) 100%);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--navy::before {
+  background: linear-gradient(90deg, var(--cpd-navy, #001a72) 0%, var(--cpd-navy-mid, #1e3a8a) 100%);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--navy .stat-value {
+  color: var(--cpd-navy, #001a72);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--navy .stat-icon {
+  background: rgba(0, 26, 114, 0.12);
+  color: var(--cpd-navy, #001a72);
+  box-shadow: inset 0 0 0 1px rgba(0, 26, 114, 0.2);
+}
+
+/* Blue (alias for navy barangay-style; icon class may be .blue) */
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--blue {
+  border-color: rgba(0, 26, 114, 0.22);
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.92) 0%, transparent 42%),
+    linear-gradient(165deg, #fff 0%, #f5f8ff 55%, rgba(0, 26, 114, 0.08) 100%);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--blue::before {
+  background: linear-gradient(90deg, var(--cpd-navy, #001a72) 0%, var(--cpd-navy-mid, #1e3a8a) 100%);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--blue .stat-value {
+  color: var(--cpd-navy, #001a72);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--blue .stat-icon {
+  background: rgba(0, 26, 114, 0.12);
+  color: var(--cpd-navy, #001a72);
+  box-shadow: inset 0 0 0 1px rgba(0, 26, 114, 0.2);
+}
+
+/* Red */
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--red {
+  border-color: rgba(196, 30, 58, 0.26);
+  background:
+    linear-gradient(128deg, rgba(255, 255, 255, 0.92) 0%, transparent 42%),
+    linear-gradient(165deg, #fff 0%, #fff5f7 55%, rgba(196, 30, 58, 0.07) 100%);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--red::before {
+  background: linear-gradient(90deg, var(--cpd-red, #c41e3a) 0%, #9a1830 100%);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--red .stat-value {
+  color: var(--cpd-red, #c41e3a);
+}
+
+.stats-grid.rbim-overview-kpi .rbim-kpi-card--red .stat-icon {
+  background: rgba(196, 30, 58, 0.12);
+  color: var(--cpd-red, #c41e3a);
+  box-shadow: inset 0 0 0 1px rgba(196, 30, 58, 0.22);
+}

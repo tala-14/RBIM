@@ -16,7 +16,6 @@
   ready(function () {
     var canvas = document.getElementById('rbim-siquijor-map');
     if (!canvas) return;
-
     if (typeof L === 'undefined') {
       showMapError(canvas, 'Map library failed to load.');
       return;
@@ -72,6 +71,22 @@
     L.control.zoom({ position: 'topright' }).addTo(map);
     canvas.style.background = '#aad3df';
 
+    var legendEl = document.getElementById('rbim-map-legend');
+    var legendSideTitleEl = document.getElementById('rbim-map-side-title');
+    var selectedNameEl = document.getElementById('rbim-map-selected-name');
+    var selectedSubEl = document.getElementById('rbim-map-selected-sub');
+    var selectedGridEl = document.getElementById('rbim-map-selected-grid');
+    var resetBtn = document.getElementById('rbim-map-reset');
+    var floatEl = document.getElementById('rbim-map-float');
+    var floatTitleEl = document.getElementById('rbim-map-float-title');
+    var floatMetricsEl = document.getElementById('rbim-map-float-metrics');
+    var floatListEl = document.getElementById('rbim-map-float-list');
+    var floatCloseBtn = document.getElementById('rbim-map-float-close');
+    var floatDragEl = document.getElementById('rbim-map-float-drag');
+    var floatResizeEl = document.getElementById('rbim-map-float-resize');
+    var hintEl = document.getElementById('rbim-map-hint');
+    var stageEl = canvas.parentElement;
+
     if (isMuniFocus) {
       map.createPane('rbimMuniBorderPane');
       map.getPane('rbimMuniBorderPane').style.zIndex = 520;
@@ -113,7 +128,7 @@
     cyclosm.addTo(map);
 
     if (hintEl && isMuniFocus) {
-      hintEl.textContent = 'CyclOSM · click a barangay';
+      hintEl.textContent = 'CyclOSM · click a barangay or pin';
     }
 
     var layerByName = {};
@@ -121,23 +136,10 @@
     var barangayGeo = null;
     var barangayLayerGroup = null;
     var brgyLayerByKey = {};
+    var brgyPinByKey = {};
+    var barangayPinGroup = null;
     var brgyLoadPromise = null;
     var activeBarangay = null;
-    var legendEl = document.getElementById('rbim-map-legend');
-    var legendSideTitleEl = document.getElementById('rbim-map-side-title');
-    var selectedNameEl = document.getElementById('rbim-map-selected-name');
-    var selectedSubEl = document.getElementById('rbim-map-selected-sub');
-    var selectedGridEl = document.getElementById('rbim-map-selected-grid');
-    var resetBtn = document.getElementById('rbim-map-reset');
-    var floatEl = document.getElementById('rbim-map-float');
-    var floatTitleEl = document.getElementById('rbim-map-float-title');
-    var floatMetricsEl = document.getElementById('rbim-map-float-metrics');
-    var floatListEl = document.getElementById('rbim-map-float-list');
-    var floatCloseBtn = document.getElementById('rbim-map-float-close');
-    var floatDragEl = document.getElementById('rbim-map-float-drag');
-    var floatResizeEl = document.getElementById('rbim-map-float-resize');
-    var hintEl = document.getElementById('rbim-map-hint');
-    var stageEl = canvas.parentElement;
     var activeName = null;
     var floatMoved = false;
 
@@ -163,9 +165,40 @@
       };
     }
 
+    function brgyPinIcon(isActive) {
+      return L.divIcon({
+        className: 'rbim-brgy-pin-host',
+        html:
+          '<span class="rbim-brgy-pin' +
+          (isActive ? ' is-active' : '') +
+          '" aria-hidden="true"></span>',
+        iconSize: [24, 30],
+        iconAnchor: [12, 28],
+        popupAnchor: [0, -26]
+      });
+    }
+
+    function refreshBarangayPins() {
+      Object.keys(brgyPinByKey).forEach(function (key) {
+        var pin = brgyPinByKey[key];
+        var name = key.split('|')[1];
+        var on = name === activeBarangay;
+        pin.setIcon(brgyPinIcon(on));
+        if (on && pin.setZIndexOffset) pin.setZIndexOffset(1400);
+        else if (pin.setZIndexOffset) pin.setZIndexOffset(1100);
+      });
+    }
+
     function clearBarangayTiles() {
       activeBarangay = null;
       brgyLayerByKey = {};
+      brgyPinByKey = {};
+      if (barangayPinGroup) {
+        try {
+          map.removeLayer(barangayPinGroup);
+        } catch (e) {}
+        barangayPinGroup = null;
+      }
       if (barangayLayerGroup) {
         try {
           map.removeLayer(barangayLayerGroup);
@@ -202,6 +235,7 @@
           el.classList.toggle('is-active', el.getAttribute('data-barangay') === activeBarangay);
         });
       }
+      refreshBarangayPins();
       if (isMuniFocus && focusMunicipalityName && layerByName[focusMunicipalityName] && layerByName[focusMunicipalityName].bringToFront) {
         layerByName[focusMunicipalityName].bringToFront();
       }
@@ -251,6 +285,40 @@
           }
         }
       ).addTo(map);
+
+      var pinMarkers = [];
+      features.forEach(function (feature) {
+        var brgyName = feature.properties && feature.properties.name;
+        if (!brgyName) return;
+        var center;
+        try {
+          center = L.geoJSON(feature).getBounds().getCenter();
+        } catch (e) {
+          return;
+        }
+        var key = brgyKey(municipality, brgyName);
+        var pin = L.marker(center, {
+          icon: brgyPinIcon(false),
+          zIndexOffset: 1100,
+          keyboard: false,
+          title: brgyName
+        });
+        pin.bindTooltip(brgyName, {
+          sticky: true,
+          direction: 'top',
+          opacity: 0.96,
+          className: 'rbim-map-brgy-tooltip'
+        });
+        pin.on('click', function (e) {
+          if (e && e.originalEvent) L.DomEvent.stopPropagation(e.originalEvent);
+          setActiveBarangay(brgyName);
+        });
+        brgyPinByKey[key] = pin;
+        pinMarkers.push(pin);
+      });
+      if (pinMarkers.length) {
+        barangayPinGroup = L.layerGroup(pinMarkers).addTo(map);
+      }
 
       // Keep municipality outline above barangay fills.
       if (layerByName[municipality] && layerByName[municipality].bringToFront) {
@@ -601,9 +669,14 @@
             setActiveBarangay(item.name);
             var key = brgyKey(name, item.name);
             var layer = brgyLayerByKey[key];
+            var pin = brgyPinByKey[key];
             if (layer) {
               try {
                 map.fitBounds(layer.getBounds(), { padding: [40, 40], maxZoom: 15 });
+              } catch (e) {}
+            } else if (pin) {
+              try {
+                map.setView(pin.getLatLng(), Math.max(map.getZoom(), 14), { animate: true });
               } catch (e) {}
             }
           });
@@ -696,21 +769,38 @@
       ensureBarangayGeo()
         .then(function () {
           showBarangayTiles(name);
+          if (barangayLayerGroup) {
+            try {
+              var pinBounds = barangayLayerGroup.getBounds();
+              if (pinBounds.isValid()) {
+                map.once('moveend', placeAfterZoom);
+                map.fitBounds(pinBounds, { padding: [52, 52], maxZoom: 15 });
+                setTimeout(placeAfterZoom, 280);
+                return;
+              }
+            } catch (e) {}
+          }
+          try {
+            map.once('moveend', placeAfterZoom);
+            map.fitBounds(layer.getBounds(), {
+              padding: [48, 48],
+              maxZoom: 14
+            });
+          } catch (e) {
+            placeAfterZoom();
+          }
         })
         .catch(function () {
-          // Municipality zoom still works without barangay tiles.
+          try {
+            map.once('moveend', placeAfterZoom);
+            map.fitBounds(layer.getBounds(), {
+              padding: [48, 48],
+              maxZoom: 14
+            });
+          } catch (e) {
+            placeAfterZoom();
+          }
         });
-
-      try {
-        map.once('moveend', placeAfterZoom);
-        map.fitBounds(layer.getBounds(), {
-          padding: [48, 48],
-          maxZoom: 14
-        });
-        setTimeout(placeAfterZoom, 280);
-      } catch (e) {
-        placeAfterZoom();
-      }
     }
 
     function buildBarangayLegend(municipality) {
@@ -735,9 +825,14 @@
           });
           var key = brgyKey(municipality, item.name);
           var layer = brgyLayerByKey[key];
+          var pin = brgyPinByKey[key];
           if (layer) {
             try {
               map.fitBounds(layer.getBounds(), { padding: [40, 40], maxZoom: 15 });
+            } catch (e) {}
+          } else if (pin) {
+            try {
+              map.setView(pin.getLatLng(), Math.max(map.getZoom(), 14), { animate: true });
             } catch (e) {}
           }
         });

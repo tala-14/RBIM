@@ -1,0 +1,58 @@
+/**
+ * RBIM — natural document scroll on long admin list/report pages.
+ * Load after admin-sidebar.css on Statistics, Household Registry, Total Residents.
+ *
+ * Root cause: overflow-x:hidden on flex wrappers forces overflow-y:auto (CSS spec),
+ * trapping scroll inside .main instead of the document.
+ */
+
+html {
+  overflow-x: clip;
+  overflow-y: auto;
+}
+
+body {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.app,
+.main,
+.content {
+  height: auto;
+  min-height: 0;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.main {
+  flex: 1 1 auto;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.content {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@supports not (overflow: clip) {
+  html {
+    overflow-x: hidden;
+    overflow-y: scroll;
+  }
+
+  body,
+  .app,
+  .main,
+  .content {
+    overflow-x: visible;
+    overflow-y: visible;
+  }
+}
+
+body.rpt-scroll-lock,
+body.kpi-modal-open {
+  overflow: hidden;
+}

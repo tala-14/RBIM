@@ -1,0 +1,430 @@
+.residents-page {
+  max-width: 1320px;
+  gap: 1rem;
+}
+
+.rbim-barangay-dashboard .residents-page .rbim-brgy-kpi-band {
+  padding: 0;
+  margin: 0 0 0.85rem;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.residents-panel {
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.residents-records-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0;
+}
+
+.residents-records-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 0 0 0.65rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.residents-records-heading {
+  min-width: 0;
+}
+
+.residents-records-heading h2 {
+  margin: 0;
+  color: var(--cpd-navy, #001a72);
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.residents-directory-count {
+  margin: 0.3rem 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.residents-directory-count strong {
+  color: var(--cpd-navy, #001a72);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.residents-directory-count-note {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.residents-panel-cap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 0.75rem;
+  padding: 0.65rem 1.25rem;
+  border-bottom: 1px solid rgba(0, 26, 114, 0.08);
+  background: linear-gradient(180deg, #fff 0%, #f7f9fd 100%);
+}
+
+.residents-panel-cap-label {
+  color: var(--cpd-navy, #001a72);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.residents-panel-cap-meta {
+  color: #64748b;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.residents-filter-form {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.residents-filter-field {
+  display: flex;
+  flex: 0 1 155px;
+  min-width: 145px;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.residents-filter-field span {
+  color: #52627d;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.residents-search-field {
+  display: flex;
+  flex: 0 1 360px;
+  min-width: 260px;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.residents-search-field .reg-search-label {
+  display: block;
+  margin: 0;
+  color: var(--cpd-navy, #001a72);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.residents-search-field .mgmt-search,
+.residents-header-filters .mgmt-select {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 10px;
+}
+
+.residents-page .mgmt-search-input:focus,
+.residents-page .mgmt-select:focus {
+  border-color: var(--cpd-navy-mid, #1e3a8a);
+  box-shadow: 0 0 0 3px rgba(0, 26, 114, 0.1);
+}
+
+.residents-table-wrap {
+  border: 0;
+  border-radius: 0;
+}
+
+.residents-panel .reg-table thead th {
+  padding: 0.72rem 1rem;
+  background: #f8faff;
+}
+
+.residents-panel .reg-table tbody td {
+  padding-top: 0.82rem;
+  padding-bottom: 0.82rem;
+}
+
+.residents-panel .reg-table tbody tr:hover td {
+  background: #f9fbff;
+}
+
+.residents-panel .reg-household-id {
+  color: #18325f;
+}
+
+.residents-panel .reg-badge {
+  padding: 0.28rem 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.residents-panel .reg-badge--inhabitant {
+  color: var(--cpd-navy, #001a72);
+  background: rgba(0, 26, 114, 0.08);
+  border: 1px solid rgba(0, 26, 114, 0.12);
+}
+
+.residents-panel .reg-badge--migrant {
+  color: #9a5c0a;
+  background: rgba(245, 173, 60, 0.16);
+  border: 1px solid rgba(245, 173, 60, 0.28);
+}
+
+.residents-panel .reg-badge--unclassified {
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+}
+
+.residents-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  max-width: 26rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.residents-empty-state--compact {
+  max-width: 22rem;
+}
+
+.residents-empty-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-bottom: 0.25rem;
+  border-radius: 12px;
+  background: rgba(0, 26, 114, 0.07);
+  color: var(--cpd-navy, #001a72);
+}
+
+.residents-empty-icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.residents-empty-title {
+  margin: 0;
+  color: #1e3358;
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.residents-empty-hint {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.residents-table-empty {
+  padding: 2.35rem 1.25rem !important;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.residents-table-empty--search {
+  padding: 1.75rem 1.25rem !important;
+}
+
+@media (max-width: 1100px) {
+  .residents-records-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .residents-header-filters {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .residents-records-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .residents-filter-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-content: stretch;
+  }
+
+  .residents-filter-field,
+  .residents-search-field {
+    min-width: 0;
+  }
+
+  .residents-search-field {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  .residents-filter-form {
+    grid-template-columns: 1fr;
+  }
+
+  .residents-search-field {
+    grid-column: auto;
+  }
+}
+
+/* Align with Household Records table; refined spacing and hierarchy. */
+.residents-page .residents-panel {
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  border-radius: 12px;
+  background: #f3f6fb;
+  box-shadow: 0 8px 22px rgba(0, 26, 114, 0.08);
+}
+
+.residents-page .residents-table-wrap {
+  border: 0;
+  border-radius: 0;
+  background: #f3f6fb;
+  max-height: min(68vh, 620px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.residents-page .residents-panel .reg-table {
+  background: #f3f6fb;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.residents-page .residents-panel .reg-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 0.9rem 1.25rem;
+  border: 0;
+  border-bottom: 3px solid #f5ad3c;
+  background: #001a72;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.residents-page .residents-panel .reg-table thead th:nth-child(1),
+.residents-page .residents-panel .reg-table tbody td:nth-child(1) {
+  padding-left: 1.35rem;
+  text-align: left;
+}
+
+.residents-page .residents-panel .reg-table thead th:nth-child(2),
+.residents-page .residents-panel .reg-table tbody td:nth-child(2) {
+  text-align: left;
+}
+
+.residents-page .residents-panel .reg-table thead th:nth-child(3),
+.residents-page .residents-panel .reg-table tbody td:nth-child(3) {
+  text-align: center;
+}
+
+.residents-page .residents-panel .reg-table thead th:nth-child(4),
+.residents-page .residents-panel .reg-table tbody td:nth-child(4) {
+  text-align: left;
+}
+
+.residents-page .residents-panel .reg-table thead th:nth-child(5),
+.residents-page .residents-panel .reg-table tbody td:nth-child(5) {
+  padding-right: 1.35rem;
+  text-align: right;
+}
+
+.residents-page .residents-panel .reg-table tbody td {
+  padding: 0.85rem 1.25rem;
+  background: #f3f6fb;
+  border-bottom: 1px solid rgba(0, 26, 114, 0.06);
+  color: #243654;
+  font-size: 0.84rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.residents-page .residents-panel .reg-table tbody td:nth-child(5) {
+  font-variant-numeric: tabular-nums;
+  color: #4a5d78;
+  font-weight: 600;
+}
+
+.residents-page .residents-panel .reg-table tbody tr.reg-res-row:nth-child(even) td {
+  background: #eef2f9;
+}
+
+.residents-page .residents-panel .reg-table tbody tr.reg-res-row:hover td {
+  background: #e6edf9;
+}
+
+.residents-page .residents-panel .reg-table tbody tr.reg-res-row:last-child td {
+  border-bottom: 0;
+}
+
+.residents-page .residents-panel .reg-household-id {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  color: #122a52;
+}
+
+.residents-page .residents-panel .reg-badge {
+  min-width: 5.5rem;
+  justify-content: center;
+  display: inline-flex;
+}
+
+.residents-page .residents-panel .reg-badge--inhabitant {
+  color: #001a72;
+  background: #e8eef9;
+  border-color: rgba(0, 56, 168, 0.16);
+}
+
+.residents-page .residents-panel .reg-badge--migrant {
+  color: #8a4f08;
+  background: #fff4e0;
+  border-color: rgba(245, 173, 60, 0.35);
+}

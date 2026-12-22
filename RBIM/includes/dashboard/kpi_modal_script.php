@@ -91,7 +91,7 @@
           var data = modalData[key];
           if (!data) return;
           setAccent(data.accent || 'blue');
-          kicker.textContent = 'Category preview';
+          kicker.textContent = 'Quick preview';
           titleEl.textContent = data.title || '—';
           subEl.textContent = data.subtitle || '';
           countEl.textContent = formatCount(data.count);

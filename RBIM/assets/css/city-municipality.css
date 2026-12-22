@@ -1,0 +1,1264 @@
+/* City / Municipality — CPD provincial theme */
+
+.cm-page {
+  max-width: 1280px;
+}
+
+.cm-province-intro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  border-radius: 16px;
+  background: linear-gradient(110deg, #fff 0%, #fbfcff 55%, rgba(245, 173, 60, 0.08) 100%);
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+}
+
+.cm-province-intro::before {
+  content: "";
+  width: 4px;
+  align-self: stretch;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--cpd-gold, #f5ad3c), var(--cpd-navy, #001a72));
+}
+
+.cm-province-intro-seal {
+  flex: 0 0 58px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(0, 26, 114, 0.12);
+  background: #fff;
+}
+
+.cm-province-intro-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.cm-province-intro-text {
+  margin: 0;
+  color: #475569;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.cm-province-intro--rbim {
+  justify-content: flex-start;
+}
+
+.cm-province-intro-copy {
+  flex: 1;
+  min-width: 0;
+}
+
+.cm-province-intro-eyebrow {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--cpd-gold, #f5ad3c);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cm-province-intro-seal--secondary {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  margin-left: auto;
+  opacity: 0.95;
+}
+
+.cm-province-intro-seal--secondary img {
+  padding: 3px;
+}
+
+.cm-muni-page .cm-muni-card {
+  border-color: var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+  position: relative;
+  overflow: hidden;
+}
+
+.cm-muni-page .cm-muni-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cpd-navy, #001a72), var(--cpd-gold, #f5ad3c));
+}
+
+.cm-muni-page .cm-muni-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(0, 26, 114, 0.18);
+  box-shadow: 0 14px 36px rgba(0, 26, 114, 0.12);
+}
+
+.cm-muni-card-logo {
+  border-color: rgba(0, 26, 114, 0.14) !important;
+  box-shadow: 0 6px 18px rgba(0, 26, 114, 0.12);
+}
+
+.cm-muni-card--no-logo {
+  padding-top: 1.15rem;
+  text-align: center;
+}
+
+.cm-muni-card-initial {
+  display: inline-grid;
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 0.65rem;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  background: linear-gradient(145deg, #fff 0%, #f3f6ff 100%);
+  box-shadow: 0 6px 16px rgba(0, 26, 114, 0.1);
+  color: var(--cpd-navy, #001a72);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.cm-muni-card-initial--brgy {
+  width: 50px;
+  height: 50px;
+  font-size: 1.15rem;
+  background: linear-gradient(145deg, #fff 0%, rgba(245, 173, 60, 0.12) 100%);
+  color: #7a4d08;
+}
+
+.cm-barangay-card {
+  padding-top: 1.1rem;
+  text-align: center;
+}
+
+.cm-barangay-card-img,
+.cm-muni-seal-img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: contain;
+  padding: 4px;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 26, 114, 0.1);
+}
+
+.cm-muni-seal-mark,
+.cm-barangay-card-mark {
+  position: relative;
+  display: inline-grid;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 0.65rem;
+  place-items: center;
+}
+
+.cm-muni-card--seal {
+  padding-top: 1.1rem;
+  text-align: center;
+}
+
+.cm-muni-page .cm-view-btn {
+  background: linear-gradient(180deg, var(--cpd-navy, #001a72), #001456);
+  box-shadow: 0 8px 18px rgba(0, 26, 114, 0.22);
+  border: 1px solid rgba(245, 173, 60, 0.35);
+}
+
+.cm-muni-page .cm-view-btn:hover {
+  background: linear-gradient(180deg, #00249a, var(--cpd-navy, #001a72));
+  transform: translateY(-2px);
+}
+
+.cm-muni-toolbar .mgmt-search-input:focus {
+  border-color: var(--cpd-navy-mid, #1e3a8a);
+  box-shadow: 0 0 0 3px rgba(0, 26, 114, 0.12);
+}
+
+.cm-muni-page .mgmt-add-btn {
+  background: linear-gradient(180deg, var(--cpd-navy, #001a72), #001456);
+  border: 1px solid rgba(245, 173, 60, 0.28);
+}
+
+/* Municipality branding (logo upload) */
+.muni-branding-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  margin-bottom: 1rem;
+  padding: 1.1rem 1.25rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 26, 114, 0.1);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 0 0, rgba(245, 173, 60, 0.13), transparent 34%),
+    linear-gradient(110deg, #fff 0%, #fbfcff 62%, #f5f8ff 100%);
+  box-shadow: 0 10px 28px rgba(0, 26, 114, 0.07);
+}
+
+.muni-branding-card::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, #f5ad3c, #001a72);
+  content: "";
+}
+
+.muni-branding-mark {
+  position: relative;
+  display: grid;
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+  place-items: center;
+  border: 1px solid rgba(0, 26, 114, 0.1);
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 7px 18px rgba(0, 26, 114, 0.1);
+}
+
+.muni-branding-mark img {
+  z-index: 1;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: contain;
+  padding: 4px;
+}
+
+.muni-branding-mark-ring {
+  position: absolute;
+  inset: -5px;
+  border: 1px solid rgba(245, 173, 60, 0.58);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.muni-branding-copy {
+  min-width: 0;
+  flex: 1;
+}
+
+.muni-branding-eyebrow {
+  color: var(--cpd-gold, #f5ad3c);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+}
+
+.muni-branding-copy h2 {
+  margin: 0.18rem 0 0.2rem;
+  color: var(--cpd-navy, #001a72);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+}
+
+.muni-branding-copy p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.82rem;
+}
+
+.muni-branding-hint {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: #8a94a5;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.muni-branding-actions {
+  display: grid;
+  justify-items: end;
+  gap: 0.42rem;
+  flex: 0 0 auto;
+}
+
+.muni-branding-button {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0 0.95rem;
+  border: 1px solid rgba(245, 173, 60, 0.5);
+  border-radius: 10px;
+  background: linear-gradient(180deg, #08277d, #001456);
+  box-shadow: 0 7px 16px rgba(0, 26, 114, 0.18);
+  color: #fff;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+
+.muni-branding-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.muni-branding-button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(0, 26, 114, 0.24);
+}
+
+.muni-branding-button:disabled {
+  cursor: wait;
+  opacity: 0.72;
+}
+
+.muni-branding-status {
+  min-height: 1em;
+  color: #64748b;
+  font-size: 0.69rem;
+  text-align: right;
+}
+
+/* Municipality view page */
+.cm-view-page {
+  max-width: 1320px;
+}
+
+.cm-view-page .view-tabs {
+  border-color: var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.05));
+}
+
+.cm-view-page .view-tab.active {
+  background: linear-gradient(180deg, var(--cpd-navy, #001a72), #001456);
+  border: 1px solid rgba(245, 173, 60, 0.25);
+}
+
+.cm-view-page .cm-kpi .stat-card {
+  border-color: var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+}
+
+.cm-view-page .cm-kpi .stat-card:nth-child(1)::before {
+  background: linear-gradient(90deg, var(--cpd-navy, #001a72), var(--cpd-navy-mid, #1e3a8a));
+}
+
+.cm-view-page .cm-kpi .stat-card:nth-child(2)::before {
+  background: linear-gradient(90deg, var(--cpd-red, #c41e3a), #9a1830);
+}
+
+.cm-view-page .cm-kpi .stat-card:nth-child(3)::before {
+  background: linear-gradient(90deg, var(--cpd-gold, #f5ad3c), #e89520);
+}
+
+.cm-view-page .cm-kpi .stat-card:nth-child(4)::before {
+  background: linear-gradient(90deg, #1d4ed8, #1e3a8a);
+}
+
+.cm-view-page .cm-kpi .stat-card:nth-child(5)::before {
+  background: linear-gradient(90deg, #0d9488, #047857);
+}
+
+.cm-view-page .cm-kpi .stat-card:nth-child(6)::before {
+  background: linear-gradient(90deg, #7c3aed, #5b21b6);
+}
+
+.cm-view-page .cm-kpi .stat-card:nth-child(1) .stat-value { color: var(--cpd-navy, #001a72); }
+.cm-view-page .cm-kpi .stat-card:nth-child(2) .stat-value { color: var(--cpd-red, #c41e3a); }
+.cm-view-page .cm-kpi .stat-card:nth-child(3) .stat-value { color: #9a5c0a; }
+.cm-view-page .cm-kpi .stat-card:nth-child(4) .stat-value { color: #1d4ed8; }
+.cm-view-page .cm-kpi .stat-card:nth-child(5) .stat-value { color: #047857; }
+.cm-view-page .cm-kpi .stat-card:nth-child(6) .stat-value { color: #6d28d9; }
+
+.cm-view-page .panel,
+.cm-view-page .pyramid-panel {
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+}
+
+.cm-view-page .panel-header h2,
+.cm-view-page .pyramid-panel .panel-header h2 {
+  color: var(--cpd-navy, #001a72);
+}
+
+.cm-barangay-grid .cm-muni-card .mgmt-card-meta {
+  color: #64748b;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+.cm-view-page .data thead th {
+  background: #f8faff;
+}
+
+.cm-tab-section {
+  margin-top: 0.35rem;
+}
+
+.cm-tab-section-head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 0.85rem;
+  padding: 0.9rem 1rem 0.9rem 1.15rem;
+  overflow: hidden;
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  border-radius: 14px;
+  background: linear-gradient(110deg, #fff 0%, #f8faff 55%, rgba(245, 173, 60, 0.06) 100%);
+  box-shadow: var(--cpd-card-shadow, 0 6px 20px rgba(0, 26, 114, 0.05));
+}
+
+.cm-tab-section-head::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--cpd-gold, #f5ad3c), var(--cpd-navy, #001a72));
+}
+
+.cm-tab-section-head--plain {
+  padding-left: 1.15rem;
+}
+
+.cm-tab-section-eyebrow {
+  display: block;
+  margin-bottom: 0.15rem;
+  color: var(--cpd-gold, #f5ad3c);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cm-tab-section-mark {
+  flex: 0 0 48px;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 26, 114, 0.08);
+}
+
+.cm-tab-section-mark img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.cm-tab-section-head h2 {
+  margin: 0 0 0.15rem;
+  color: var(--cpd-navy, #001a72);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cm-tab-section-head p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cm-tab-toolbar {
+  margin-bottom: 1rem;
+}
+
+.cm-tab-toolbar .mgmt-search-input:focus {
+  border-color: var(--cpd-navy-mid, #1e3a8a);
+  box-shadow: 0 0 0 3px rgba(0, 26, 114, 0.1);
+}
+
+/* Statistics report — RBIM logo palette (gold · navy · red) */
+.cm-stats-kpi-band {
+  position: relative;
+  margin-bottom: 1rem;
+  padding: 1rem 1.1rem 1.05rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(245, 173, 60, 0.12), transparent 40%),
+    radial-gradient(circle at 0 100%, rgba(196, 30, 58, 0.06), transparent 42%),
+    linear-gradient(145deg, #f8faff 0%, #fff 45%, #fffbeb 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.85) inset,
+    0 10px 28px rgba(0, 26, 114, 0.08);
+}
+
+.cm-stats-kpi-band::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 4px;
+  background: linear-gradient(180deg, var(--cpd-gold, #f5ad3c), var(--cpd-navy, #001a72), var(--cpd-red, #c41e3a));
+}
+
+.cm-stats-report .cm-stats-kpi--rbim {
+  gap: 0.75rem;
+  margin-bottom: 0;
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi,
+.cm-household-section .cm-household-kpi .stat-card {
+  min-height: 110px;
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+    0 8px 22px rgba(0, 26, 114, 0.07);
+  transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.9) inset,
+    0 14px 30px rgba(0, 26, 114, 0.11);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi::before,
+.cm-household-section .cm-household-kpi .stat-card::before {
+  height: 4px;
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi .stat-value {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi .stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  box-shadow: 0 5px 12px rgba(0, 26, 114, 0.1);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--gold {
+  border-color: rgba(245, 173, 60, 0.4);
+  background: linear-gradient(165deg, #fff 0%, #fffaf0 55%, rgba(245, 173, 60, 0.1) 100%);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--gold::before {
+  background: linear-gradient(90deg, var(--cpd-gold, #f5ad3c), #e89520);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--gold .stat-value {
+  color: #9a5c0a;
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--blue {
+  border-color: rgba(0, 26, 114, 0.22);
+  background: linear-gradient(165deg, #fff 0%, #f5f8ff 55%, rgba(0, 26, 114, 0.08) 100%);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--blue::before {
+  background: linear-gradient(90deg, var(--cpd-navy, #001a72), var(--cpd-navy-mid, #1e3a8a));
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--blue .stat-value {
+  color: var(--cpd-navy, #001a72);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--red {
+  border-color: rgba(196, 30, 58, 0.26);
+  background: linear-gradient(165deg, #fff 0%, #fff5f7 55%, rgba(196, 30, 58, 0.07) 100%);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--red::before {
+  background: linear-gradient(90deg, var(--cpd-red, #c41e3a), #9a1830);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--red .stat-value {
+  color: var(--cpd-red, #c41e3a);
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--demographic {
+  min-height: 102px;
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--demographic .stat-value {
+  font-size: 1.32rem;
+}
+
+.cm-stats-report .cm-stats-kpi--rbim .cm-stat-kpi--demographic::before {
+  height: 3px;
+  opacity: 0.92;
+}
+
+.cm-household-section .cm-household-kpi .stat-card:nth-child(1)::before {
+  background: linear-gradient(90deg, var(--cpd-navy, #001a72), #1e3a8a);
+}
+
+.cm-stats-report .stat-label {
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cm-stats-report .cm-stats-pyramid {
+  margin-top: 0.25rem;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.cm-stats-report .cm-stats-pyramid .panel-header {
+  background: linear-gradient(110deg, #fff 0%, #f8faff 100%);
+}
+
+.cm-stats-report .pyramid-summary-item {
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+/* Household list section */
+.cm-household-section .cm-household-kpi {
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.cm-household-section .cm-household-kpi .stat-card:nth-child(2)::before {
+  background: linear-gradient(90deg, #0d9488, #047857);
+}
+
+.cm-household-section .cm-household-kpi .stat-card:nth-child(3)::before {
+  background: linear-gradient(90deg, var(--cpd-gold, #f5ad3c), #e89520);
+}
+
+.cm-household-section .cm-household-kpi .stat-card:nth-child(2) .stat-value { color: #047857; }
+.cm-household-section .cm-household-kpi .stat-card:nth-child(3) .stat-value { color: #9a5c0a; }
+
+.cm-view-household .cm-household-panel {
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  border-radius: 16px;
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+  overflow: hidden;
+}
+
+.cm-household-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(0, 26, 114, 0.08);
+  background: linear-gradient(110deg, #fff 0%, #f8faff 100%);
+}
+
+.cm-household-count {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  background: rgba(0, 26, 114, 0.08);
+  color: var(--cpd-navy, #001a72);
+}
+
+.cm-household-table-wrap {
+  max-height: min(62vh, 640px);
+  overflow: auto;
+}
+
+.cm-household-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #f8faff;
+  color: #64748b;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.cm-household-table tbody tr:nth-child(even) td {
+  background: rgba(248, 250, 255, 0.65);
+}
+
+.cm-household-table tbody tr:hover td {
+  background: #f0f4ff;
+}
+
+.cm-hh-id {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(0, 26, 114, 0.08);
+  color: var(--cpd-navy, #001a72);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.cm-view-household .data tbody tr:hover td {
+  background: #fbfcff;
+}
+
+.cm-view-page .pill.success {
+  background: rgba(4, 120, 87, 0.12);
+  color: #047857;
+}
+
+.cm-view-page .pill.warning {
+  background: rgba(245, 173, 60, 0.16);
+  color: #9a5c0a;
+}
+
+.cm-barangay-grid .mgmt-card-logo--barangay {
+  border-color: rgba(0, 26, 114, 0.14) !important;
+}
+
+.cm-muni-page.cm-barangay-stats-page .cm-province-intro {
+  margin-bottom: 1rem;
+}
+
+/* Shared RBIM KPI highlight strip (barangay stats, etc.) */
+.rbim-kpi-highlight {
+  position: relative;
+  margin-bottom: 1.15rem;
+  padding: 1rem 1.15rem 1.1rem;
+  overflow: hidden;
+  border: 1px solid rgba(0, 26, 114, 0.14);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0, rgba(245, 173, 60, 0.14), transparent 42%),
+    radial-gradient(circle at 0 100%, rgba(0, 26, 114, 0.08), transparent 48%),
+    linear-gradient(145deg, #f8faff 0%, #fff 42%, #fffbeb 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.9) inset,
+    0 12px 32px rgba(0, 26, 114, 0.1);
+}
+
+.rbim-kpi-highlight::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: linear-gradient(180deg, var(--cpd-gold, #f5ad3c), var(--cpd-navy, #001a72), var(--cpd-red, #c41e3a));
+}
+
+.rbim-kpi-highlight-head {
+  margin-bottom: 0.75rem;
+  padding-left: 0.35rem;
+}
+
+.rbim-kpi-highlight-eyebrow {
+  display: block;
+  color: var(--cpd-navy, #001a72);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Barangay statistics — overview KPI strip */
+.cm-barangay-stats-page .brgy-overview-panel {
+  margin-bottom: 1.15rem;
+}
+
+.cm-barangay-stats-page .brgy-overview-band {
+  position: relative;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact {
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-card {
+  align-items: stretch;
+  justify-content: flex-start;
+  min-height: 112px;
+  padding: 1rem 1.05rem 0.95rem;
+  border-radius: 14px;
+  border-width: 1px;
+  border-style: solid;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.82) inset,
+    0 8px 22px rgba(0, 26, 114, 0.07);
+  transition: transform 0.2s var(--ease, ease), box-shadow 0.2s var(--ease, ease);
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-card::after {
+  display: none;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-card::before {
+  height: 4px;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-top {
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.75rem;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .brgy-overview-metric,
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-top > div:first-child {
+  text-align: left;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-label {
+  margin-bottom: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: unset;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-value {
+  font-size: 1.62rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  flex-shrink: 0;
+  box-shadow: 0 5px 12px rgba(0, 26, 114, 0.1);
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.92) inset,
+    0 14px 30px rgba(0, 26, 114, 0.11);
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .cm-stat-kpi--gold {
+  border-color: rgba(245, 173, 60, 0.4);
+  background: linear-gradient(165deg, #fff 0%, #fffaf0 55%, rgba(245, 173, 60, 0.1) 100%);
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .cm-stat-kpi--gold::before {
+  background: linear-gradient(90deg, var(--cpd-gold, #f5ad3c), #e89520);
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .cm-stat-kpi--gold .stat-value {
+  color: #9a5c0a;
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .cm-stat-kpi--blue {
+  border-color: rgba(0, 26, 114, 0.22);
+  background: linear-gradient(165deg, #fff 0%, #f5f8ff 55%, rgba(0, 26, 114, 0.08) 100%);
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .cm-stat-kpi--blue::before {
+  background: linear-gradient(90deg, var(--cpd-navy, #001a72), var(--cpd-navy-mid, #1e3a8a));
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .cm-stat-kpi--blue .stat-value {
+  color: var(--cpd-navy, #001a72);
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .cm-stat-kpi--red {
+  border-color: rgba(196, 30, 58, 0.26);
+  background: linear-gradient(165deg, #fff 0%, #fff5f7 55%, rgba(196, 30, 58, 0.07) 100%);
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .cm-stat-kpi--red::before {
+  background: linear-gradient(90deg, var(--cpd-red, #c41e3a), #9a1830);
+}
+
+.cm-barangay-stats-page .brgy-overview-kpi .cm-stat-kpi--red .stat-value {
+  color: var(--cpd-red, #c41e3a);
+}
+
+@media (max-width: 900px) {
+  .cm-barangay-stats-page .brgy-overview-kpi.kpi-compact-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .cm-barangay-stats-page .brgy-overview-kpi.kpi-compact-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact {
+    padding: 0.9rem 1rem 1rem 1.15rem;
+    gap: 0.65rem;
+  }
+
+  .cm-barangay-stats-page .brgy-overview-kpi.stats-grid.kpi-compact .stat-value {
+    font-size: 1.45rem;
+  }
+}
+
+.cm-barangay-stats-page .cm-barangay-directory-head {
+  margin-bottom: 1rem;
+}
+
+.cm-barangay-stats-page .cm-barangay-toolbar {
+  margin-bottom: 1.1rem;
+}
+
+.cm-barangay-stats-page .cm-barangay-filter .mgmt-select {
+  min-width: 12.5rem;
+}
+
+.cm-barangay-stats-page .cm-barangay-card .mgmt-card-meta {
+  color: #64748b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.cm-barangay-stats-page .cm-barangay-card-muni {
+  margin-top: -0.15rem;
+  color: var(--cpd-navy-mid, #1e3a8a);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.cm-barangay-stats-page .cm-barangay-directory-grid .mgmt-card.cm-barangay-card {
+  padding-top: 1.1rem;
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .muni-branding-card {
+    flex-wrap: wrap;
+  }
+
+  .muni-branding-actions {
+    width: 100%;
+    justify-items: stretch;
+  }
+
+  .muni-branding-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .cm-province-intro {
+    align-items: flex-start;
+  }
+}
+
+/* Add municipality modal */
+body.cm-modal-open {
+  overflow: hidden;
+}
+
+.cm-add-backdrop {
+  z-index: 1200;
+}
+
+.cm-add-modal {
+  max-width: 520px;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  box-shadow: 0 24px 60px rgba(0, 26, 114, 0.18);
+}
+
+.cm-add-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.25rem 1rem;
+  border-bottom: 1px solid rgba(0, 26, 114, 0.08);
+  background:
+    radial-gradient(circle at 100% 0, rgba(245, 173, 60, 0.14), transparent 42%),
+    linear-gradient(110deg, #fff 0%, #f8faff 100%);
+}
+
+.cm-add-modal-head-main {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.cm-add-modal-seal {
+  flex: 0 0 52px;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 26, 114, 0.12);
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 26, 114, 0.1);
+}
+
+.cm-add-modal-seal img {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.cm-add-modal-head .admin-modal-kicker {
+  color: var(--cpd-gold, #f5ad3c);
+}
+
+.cm-add-modal-head h3 {
+  color: var(--cpd-navy, #001a72);
+}
+
+.cm-add-modal-close {
+  flex-shrink: 0;
+}
+
+.cm-add-form-hint {
+  margin: 0.75rem 0 0;
+  color: #64748b;
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.cm-add-form-status {
+  min-height: 1.2em;
+  margin: 0.65rem 0 0;
+  color: #c41e3a;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.cm-add-submit {
+  background: linear-gradient(180deg, var(--cpd-navy, #001a72), #001456);
+  border: 1px solid rgba(245, 173, 60, 0.28);
+}
+
+/* Barangay stats (opened from municipality view) */
+.cm-barangay-stats .cm-barangay-hero {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  border-radius: 16px;
+  background: linear-gradient(110deg, #fff 0%, #fbfcff 55%, rgba(245, 173, 60, 0.08) 100%);
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+}
+
+.cm-barangay-stats .cm-barangay-hero::before {
+  content: "";
+  width: 4px;
+  align-self: stretch;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--cpd-gold, #f5ad3c), var(--cpd-navy, #001a72));
+}
+
+.cm-barangay-hero-logo {
+  flex: 0 0 72px;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 26, 114, 0.1);
+}
+
+.cm-barangay-hero-logo img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.cm-barangay-hero-eyebrow {
+  color: var(--cpd-gold, #f5ad3c);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cm-barangay-hero-title {
+  margin: 0.15rem 0 0.2rem;
+  color: var(--cpd-navy, #001a72);
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.cm-barangay-hero-meta {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cm-barangay-stats .cm-kpi .stat-card {
+  border-color: var(--cpd-card-border, rgba(0, 26, 114, 0.1));
+  box-shadow: var(--cpd-card-shadow, 0 8px 26px rgba(0, 26, 114, 0.07));
+}
+
+.cm-card-actions {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: 0.15rem;
+}
+
+.cm-card-actions--single {
+  grid-template-columns: 1fr;
+}
+
+.cm-card-actions .mgmt-view-btn {
+  width: 100%;
+}
+
+.cm-logo-edit-btn {
+  display: inline-flex;
+  min-height: 38px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 0.85rem;
+  border: 1px solid rgba(0, 26, 114, 0.14);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--cpd-navy, #001a72);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.cm-logo-edit-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.cm-logo-edit-btn:hover:not(:disabled) {
+  background: #f8faff;
+  border-color: rgba(0, 26, 114, 0.22);
+  transform: translateY(-1px);
+}
+
+.cm-logo-edit-btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.brgy-logo-status {
+  display: block;
+  min-height: 1em;
+  margin-top: 0.25rem;
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.cm-add-optional {
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.cm-add-logo-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.75rem;
+  border: 1px dashed rgba(0, 26, 114, 0.18);
+  border-radius: 12px;
+  background: #fbfcff;
+}
+
+.cm-add-logo-preview {
+  flex: 0 0 68px;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 26, 114, 0.12);
+  background: #fff;
+}
+
+.cm-add-logo-preview img {
+  width: 56px;
+  height: 56px;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+.cm-add-logo-controls {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.cm-add-logo-btn {
+  min-height: 38px;
+  font-size: 0.78rem;
+}
+
+.cm-add-logo-clear {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #64748b;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cm-add-logo-hint {
+  color: #8a94a5;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.cm-barangay-branding {
+  margin-bottom: 1rem;
+}

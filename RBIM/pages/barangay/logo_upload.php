@@ -25,18 +25,22 @@ $csrfToken = (string) ($_POST['csrf_token'] ?? '');
 $barangays = [];
 try {
     $pdo = db();
-    if ($isBarangayAdmin && $userBarangayId > 0) {
-        $stmt = $pdo->prepare(
-            'SELECT barangay_id, city_municipality_id FROM barangay WHERE barangay_id = :bid LIMIT 1'
-        );
-        $stmt->execute([':bid' => $userBarangayId]);
-        $barangays = $stmt->fetchAll(PDO::FETCH_ASSOC);
-    } elseif ($isMuniAdmin && $userMuniId > 0) {
-        $stmt = $pdo->prepare(
-            'SELECT barangay_id, city_municipality_id FROM barangay WHERE city_municipality_id = :mid'
-        );
-        $stmt->execute([':mid' => $userMuniId]);
-        $barangays = $stmt->fetchAll(PDO::FETCH_ASSOC);
+    if ($isBarangayAdmin) {
+        if ($userBarangayId > 0) {
+            $stmt = $pdo->prepare(
+                'SELECT barangay_id, city_municipality_id FROM barangay WHERE barangay_id = :bid LIMIT 1'
+            );
+            $stmt->execute([':bid' => $userBarangayId]);
+            $barangays = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
+    } elseif ($isMuniAdmin) {
+        if ($userMuniId > 0) {
+            $stmt = $pdo->prepare(
+                'SELECT barangay_id, city_municipality_id FROM barangay WHERE city_municipality_id = :mid'
+            );
+            $stmt->execute([':mid' => $userMuniId]);
+            $barangays = $stmt->fetchAll(PDO::FETCH_ASSOC);
+        }
     } else {
         $barangays = $pdo->query(
             'SELECT barangay_id, city_municipality_id FROM barangay ORDER BY barangay ASC'

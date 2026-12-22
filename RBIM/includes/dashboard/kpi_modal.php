@@ -2,7 +2,7 @@
       <div class="kpi-modal" id="kpi-modal" role="dialog" aria-modal="true" aria-labelledby="kpi-modal-title">
         <div class="kpi-modal-head" id="kpi-modal-head">
           <div>
-            <p class="kpi-modal-kicker" id="kpi-modal-kicker">Category preview</p>
+            <p class="kpi-modal-kicker" id="kpi-modal-kicker">Quick preview</p>
             <h2 class="kpi-modal-title" id="kpi-modal-title">—</h2>
             <p class="kpi-modal-sub" id="kpi-modal-sub"></p>
           </div>
